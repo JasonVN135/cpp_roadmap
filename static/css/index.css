@@ -69,6 +69,7 @@ section {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
 }
 
 /* Statistics */
@@ -167,4 +168,32 @@ section {
 
 .curriculum-requirement .meter {
     margin-bottom: var(--spacing-xs);
+}
+
+/* RESET BUTTON */
+
+.reset-container {
+    display: flex;
+    justify-content: right;
+    width: 100%;
+}
+
+.reset-button {
+    display: flex;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 6px 12px;
+    background-color: hsla(var(--color-delete-hsl), 0.15);
+    color: var(--color-delete);
+    transition: background-color 100ms ease-in-out, color 100ms ease-in-out;
+}
+
+.reset-button:hover {
+    background-color: var(--color-delete);
+    color: var(--color-card);
+}
+
+.reset-button:active {
+    background-color: var(--color-delete-light);
+    transition: none;
 }

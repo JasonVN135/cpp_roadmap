@@ -66,8 +66,12 @@
     --color-empty: #737373;
     --color-progress: #3B82F6;
     --color-complete-light: #3dda77;
-    --color-complete: #22C55E;
+    --color-complete: #22c55e;
     --color-complete-hsl: 142, 71%, 45%;
+    --color-delete-light: #F87171;
+    --color-delete: #EF4444;
+    --color-delete-hsl: 0, 84%, 60%;
+    
 
     /* Text Colors */
     --color-text-primary: var(--color-white-lightest);
