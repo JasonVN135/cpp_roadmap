@@ -1,0 +1,113 @@
+{
+    "difficulties": {
+        "1": "Beginner",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+    },
+    "phases": {
+        "1": "Phase 1 -- C++ Foundation",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": ""
+    },
+    "projects": [
+        {
+            "id": 1,
+            "name": "Command-Line Task Manager",
+            "status": "complete",
+            "difficulty": "1",
+            "duration": "2-4 Days",
+            "phase": "1",
+            "technical-concepts": [
+                "Functions, structs, strings, vectors",
+                ""
+            ],
+            "functional-requirements": [
+                {
+                    "id": "FR01",
+                    "name": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
+                    "status": 0
+                },
+                {
+                    "id": "FR02",
+                    "name": "Allow users to create a task with a name and description.",
+                    "status": 0
+                }
+            ],
+            "technical-requirements": [
+                {
+                    "id": "TR01",
+                    "name": "Create a `Task` struct.",
+                    "status": 0
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "Working command-line application.",
+                    "status": 0
+                }
+            ],
+            "completion-criteria": [
+                {
+                    "id": "CC01",
+                    "name": "The user can create, view, complete, and delete tasks without restarting the application. Tasks persist between sessions when the stretch requirements are implemented.",
+                    "status": 0
+                }
+            ],
+            "stretch-goals": [
+                {
+                    "id": "SG01",
+                    "name": "Save tasks to a local file.",
+                    "status": 0
+                }
+            ],
+            "development-goals": "Goals here",
+            "shared-preconditions": [
+                {
+                    "id": "SP01",
+                    "name": "Empty Task List",
+                    "description": "The following setup must be completed before executing any test case that references SP-01.",
+                    "steps": [
+                        "Ensure tasks.txt is empty or doesn't exist.",
+                        "Run the command ./main"
+                    ]
+                }
+            ],
+            "test-cases": [
+                {
+                    "id": "TC01",
+                    "name": "Open the program with no tasks.txt file",
+                    "status": 0,
+                    "description": "Description: The user must be able to open the program without a tasks.txt file.",
+                    "shared-preconditions": [
+                        "SG01"
+                    ],
+                    "preconditions": [
+                        "User is in the current project directory.",
+                        "tasks.txt file can not be present in the directory."
+                    ],
+                    "steps": [
+                        "Run the command make",
+                        "Run the command ./main",
+                        "Observe Results",
+                        "Press Ctrl + C to force close the program"
+                    ],
+                    "expected-results": [
+                        "The terminal prints out the following:"
+
+                    ],
+                    "actual-results": [
+                        "The terminal prints out the following:"
+                    ]
+
+                }
+            ]
+        }
+    ]
+}

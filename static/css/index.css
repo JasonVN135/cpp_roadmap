@@ -330,6 +330,7 @@
 
     font: var(--typography-body-small);
     white-space: nowrap;
+    font-weight: 800;
 }
 
 .project-card__status--complete {
