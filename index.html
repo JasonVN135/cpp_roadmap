@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,104 +13,239 @@
     href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
     rel="stylesheet">
 </head>
+
 <body>
   <!-- NAVIGATION BAR -->
   <nav id="navbar">
 
   </nav>
   <!-- MAIN CONTENT -->
-  <main id="main">
-    
-    <!--- DASHBOARD SECTION -->
+  <main>
 
-    <section id="section-dashboard">
-      <div class="dashboard">
-        <h1 class="title">C++ Roadmap Tracker</h1>
-        <h3 class="subheading">12 Projects - 10 Technical Milestones - 8 Project Standards</h3>
-        
-        <!-- Tracker section-->
-        <div class="tracker-container">
-          <div class="dashboard__tracker">
-            Live progress tracker
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="dashboard" aria-labelledby="dashboard-title">
+
+      <!-- DASHBOARD HEADER -->
+      <header class="dashboard__header">
+        <h1 id="dashboard-title" class="dashboard__title">
+          C++ Roadmap Tracker
+        </h1>
+
+        <p class="dashboard__subtitle">
+          12 Projects - 10 Technical Milestones - 8 Project Standards
+        </p>
+      </header>
+
+      <!-- LIVE TRACKER STATUS -->
+      <p class="dashboard__tracker" role="status">
+        Live progress tracker
+      </p>
+
+      <!-- DASHBOARD CONTENT -->
+      <div class="dashboard__content">
+
+        <!-- CURRICULUM STATISTICS -->
+        <section class="dashboard__statistics" aria-label="Curriculum statistics">
+
+          <article class="dashboard__stat dashboard__stat--completed">
+            <p class="dashboard__stat-value">4/12</p>
+            <p class="dashboard__stat-label">Projects Completed</p>
+          </article>
+
+          <article class="dashboard__stat dashboard__stat--progress">
+            <p class="dashboard__stat-value">68%</p>
+            <p class="dashboard__stat-label">Mandatory Requirements</p>
+          </article>
+
+          <article class="dashboard__stat dashboard__stat--incomplete">
+            <p class="dashboard__stat-value">32%</p>
+            <p class="dashboard__stat-label">Stretch Goals</p>
+          </article>
+
+        </section>
+
+        <!-- OVERALL CURRICULUM PROGRESS -->
+        <section class="dashboard__progress" aria-labelledby="overall-progress-title">
+
+          <h2 id="overall-progress-title" class="dashboard__section-title">
+            Overall Curriculum Progress
+          </h2>
+
+          <div class="dashboard__progress-heading">
+            <label for="mandatory-progress">
+              Completed Mandatory Requirements
+            </label>
+            <span>68%</span>
           </div>
-        </div>
-        <div class="curriculum-container">
-          <!-- Display statistics in large-->
-          <div class="curriculum-statistics">
-              <div class="statistics statistics--completed">
-                <h3 class="">4/12</h3>
-                <p class="">Projects Completed</p>
-              </div>
-              <div class="statistics statistics--progress">
-                <h3 class="">68%</h3>
-                <p class="">Mandatory requirements</p>
-              </div>
-              <div class="statistics statistics--incomplete">
-                <h3 class="">32%</h3>
-                <p class="">Stretch goals</p>
-              </div>
+
+          <progress id="mandatory-progress" class="dashboard__progress-bar dashboard__progress-bar--complete" value="68"
+            max="100">
+            68%
+          </progress>
+
+        </section>
+
+        <!-- PROJECT COMPLETION BREAKDOWN -->
+        <section class="dashboard__breakdown" aria-labelledby="completion-breakdown-title">
+
+          <h2 id="completion-breakdown-title" class="dashboard__section-title">
+            Project Completion Breakdown
+          </h2>
+
+          <div class="dashboard__breakdown-stats">
+
+            <article class="dashboard__breakdown-stat dashboard__breakdown-stat--completed">
+              <p class="dashboard__breakdown-value">4</p>
+              <p class="dashboard__breakdown-label">Completed</p>
+            </article>
+
+            <article class="dashboard__breakdown-stat dashboard__breakdown-stat--progress">
+              <p class="dashboard__breakdown-value">5</p>
+              <p class="dashboard__breakdown-label">In Progress</p>
+            </article>
+
+            <article class="dashboard__breakdown-stat dashboard__breakdown-stat--incomplete">
+              <p class="dashboard__breakdown-value">3</p>
+              <p class="dashboard__breakdown-label">Not Started</p>
+            </article>
+
           </div>
-          <!-- Display Overall Progress Bar-->
-          <div class="curriculum-progress">
-            <h3> Overall curriculum progress</h3>
-            <div class="progress-sub">
-              <p class="progress-sub--text"> Completed mandatory requirements </p>
-              <p class="progress-sub--percent">68%</p>
+
+        </section>
+
+        <!-- REQUIREMENT COMPLETION -->
+        <section class="dashboard__requirements" aria-labelledby="requirements-title">
+
+          <h2 id="requirements-title" class="dashboard__section-title">
+            Requirement Completion
+          </h2>
+
+          <!-- MANDATORY REQUIREMENTS -->
+          <div class="dashboard__requirement">
+
+            <div class="dashboard__requirement-heading">
+              <label for="mandatory-requirement-progress">
+                Mandatory Requirements
+              </label>
+              <span>68 / 100</span>
             </div>
-            <div class="meter">
-              <span class="color-complete" style="width: 68% "></span>
-            </div>
+
+            <progress id="mandatory-requirement-progress"
+              class="dashboard__progress-bar dashboard__progress-bar--complete" value="68" max="100">
+              68%
+            </progress>
+
           </div>
-          <!-- Display Completion Breakdown Numbers-->
-          <div class="curriculum-breakdown">
-            <h3>Project completion breakdown</h3>
-            <div class="breakdown-stats">
-              <div class="breakdown-stat breakdown-stat--completed">
-                <p class="breakdown-stat__value">4</p>
-                <p class="breakdown-stat__description">Completed</p>
-              </div>
-              <div class="breakdown-stat breakdown-stat--progress">
-                <p class="breakdown-stat__value">5</p>
-                <p class="breakdown-stat__description">In Progress</p>
-              </div>
-              <div class="breakdown-stat breakdown-stat--incomplete">
-                <p class="breakdown-stat__value">3</p>
-                <p class="breakdown-stat__description">Not Started</p>
-              </div>
+
+          <!-- STRETCH GOALS -->
+          <div class="dashboard__requirement">
+
+            <div class="dashboard__requirement-heading">
+              <label for="stretch-requirement-progress">
+                Stretch Goals
+              </label>
+              <span>16 / 50</span>
             </div>
+
+            <progress id="stretch-requirement-progress"
+              class="dashboard__progress-bar dashboard__progress-bar--progress" value="32" max="100">
+              32%
+            </progress>
+
           </div>
-          <!-- Display Individual Requirement Bars-->
-          <div class="curriculum-requirement">
-            <h3>Requirement Completion</h3>
-            <div class="requirement-heading">
-              <p class="requirement-heading--name">Mandatory Requirement</p>
-              <p class="requirement-heading--progress">68/100</p>
-            </div>
-            <div class="meter meter--mandatory">
-              <span class="color-complete" style="width: 68% "></span>
-            </div>
-            <div class="requirement-heading">
-              <p class="requirement-heading--name">Stretch goals</p>
-              <p class="requirement-heading--progress">16/50</p>
-            </div>
-            <div class="meter meter--stretch">
-              <span class="color-progress" style="width: 32% "></span>
-            </div>
-          </div>
-        </div>
-        <!-- Tracker section-->
-        <div class="reset-container">
-          <button class="reset-button">
-            Reset All Progress
-          </button>
-        </div>
+
+        </section>
+
       </div>
-      
+
+      <!-- DASHBOARD FOOTER -->
+      <footer class="dashboard__footer">
+        <button type="button" class="dashboard__reset-button">
+          Reset All Progress
+        </button>
+      </footer>
+
     </section>
-    <!-- PROJECT SECTION -->
-    <section id="section-projects">
+    <!-- PROJECTS SECTION -->
+    <section class="projects">
+
+      <div class="projects__list">
+
+        <!-- PROJECT CARD -->
+        <article id="project-1" class="project-card">
+
+          <header class="project-card__header">
+            <h3 class="project-card__title">
+              Project 01 - Command-Line Task Manager
+            </h3>
+
+            <span class="project-card__status project-card__status--complete">
+              Complete
+            </span>
+          </header>
+
+          <div class="project-card__content">
+
+            <p class="project-card__subtitle">
+              Phase 1 - C++ Foundations
+            </p>
+
+            <p class="project-card__description">
+              Build a command-line application that allows users
+              to create, manage, and track tasks.
+            </p>
+
+            <!-- Project Progress -->
+            <section class="project-card__progress" aria-label="Project progress">
+
+              <div class="project-card__progress-heading">
+                <label>
+                  Overall Progress
+                </label>
+                <span>6 / 10 Requirements</span>
+              </div>
+
+              <progress class="project-card__progress-bar project-card__progress-bar--complete"
+                value="68" max="100">
+                68%
+              </progress>
+
+            </section>
+
+            <section class="project-card__breakdown-stats" aria-label="Project breakdown">
+
+              <article class="project-card__breakdown-stat">
+                <p class="dashboard__breakdown-label">Core Requirements</p>
+                <p class="dashboard__breakdown-value">6 / 8</p>
+              </article>
+
+              <article class="project-card__breakdown-stat">
+                <p class="dashboard__breakdown-label">Stretch Goals</p>
+                <p class="dashboard__breakdown-value">0 / 3</p>
+              </article>
+
+              <article class="project__breakdown-stat">
+                <p class="dashboard__breakdown-label">Test Cases</p>
+                <p class="dashboard__breakdown-value">2 / 4</p>
+              </article>
+
+            </section>
+
+            <section class="project-card__navigation" aria-label="Project navigation">
+              <button class="project-card__navigation-button">
+                View Project Information
+              </button>
+            </section>
+
+          </div>
+
+        </article>
+        <!-- END PROJECT CARD -->
+
+      </div>
 
     </section>
   </main>
 </body>
+
 </html>

@@ -7,16 +7,16 @@
 
 :root {
     /* Add fallback hex colors */
-    --color-black-darkest: #0d0d0d;
-    --color-black-darkest-hsl: hsl(0, 0%, 5%);
-    --color-black-dark: #171717;
-    --color-black-dark-hsl: hsl(0, 0%, 9%);
-    --color-black-base: #212121;
-    --color-black-base-hsl: hsl(0, 0%, 13%);
-    --color-black-light: #2b2b2b;
-    --color-black-light-hsl: hsl(0, 0%, 17%);
-    --color-black-lightest: #353535;
-    --color-black-lightest-hsl: hsl(0, 0%, 21%);
+    --color-black-darkest: #0d0e11;
+    --color-black-darkest-hsl: hsl(220, 13%, 5%);
+    --color-black-dark: #17191e;
+    --color-black-dark-hsl: hsl(220, 13%, 10%);
+    --color-black-base: #21242b;
+    --color-black-base-hsl: hsl(220, 13%, 15%);
+    --color-black-light: #2b2f37;
+    --color-black-light-hsl: hsl(220, 12%, 19%);
+    --color-black-lightest: #353a43;
+    --color-black-lightest-hsl: hsl(220, 12%, 24%);
 
     --color-white-darkest: #999999;
     --color-white-darkest-hsl: hsl(0, 0%, 60%);
@@ -29,48 +29,66 @@
     --color-white-lightest: #ffffff;
     --color-white-lightest-hsl: hsl(0, 0%, 100%);
 
-    --color-primary-darkest: #0f8a7b;
-    --color-primary-darkest-hsl: hsl(173, 80%, 30%);
-    --color-primary-dark: #12a190;
-    --color-primary-dark-hsl: hsl(173, 80%, 35%);
-    --color-primary-base: #14B8A6;
-    --color-primary-base-hsl: hsl(173, 80%, 40%);
-    --color-primary-light: #17cfb9;
-    --color-primary-light-hsl: hsl(173, 80%, 45%);
-    --color-primary-lightest: #19e6ce;
-    --color-primary-lightest-hsl: hsl(173, 80%, 50%);
+    /* Teal */
+    --color-teal-900: #0f8a7b;
+    --color-teal-800: #12a190;
+    --color-teal-700: #14B8A6;
+    --color-teal-600: #17cfb9;
+    --color-teal-500: #19e6ce;
 
-    --color-accent-darkest: #8059f8;
-    --color-accent-darkest-hsl: hsl(255, 92%, 66%);
-    --color-accent-dark: #9371f9;
-    --color-accent-dark-hsl: hsl(255, 92%, 71%);
-    --color-accent-base: #A78BFA;
-    --color-accent-base-hsl: hsl(255, 92%, 76%);
-    --color-accent-light: #b8a2fb;
-    --color-accent-light-hsl: hsl(255, 92%, 81%);
-    --color-accent-lightest: #cbbafc;
-    --color-accent-lightest-hsl: hsl(255, 92%, 86%);
+    /* Purple */
+    --color-purple-900: #8059f8;
+    --color-purple-800: #9371f9;
+    --color-purple-700: #A78BFA;
+    --color-purple-600: #b8a2fb;
+    --color-purple-500: #cbbafc;
 
-    --color-secondary-darkest: #d65c05;
-    --color-secondary-darkest-hsl: hsl(25, 95%, 43%);
-    --color-secondary-dark: #ef6706;
-    --color-secondary-dark-hsl: hsl(25, 95%, 48%);
-    --color-secondary-base: #F97316;
-    --color-secondary-base-hsl: hsl(25, 95%, 53%);
-    --color-secondary-light: #fa832e;
-    --color-secondary-light-hsl: hsl(25, 95%, 58%);
-    --color-secondary-lightest: #fa9247;
-    --color-secondary-lightest-hsl: hsl(25, 95%, 63%);
+    /* Orange */
+    --color-orange-900: #d65c05;
+    --color-orange-800: #ef6706;
+    --color-orange-700: #F97316;
+    --color-orange-600: #fa832e;
+    --color-orange-500: #fa9247;
 
-    /* ITEM STATUS COLORS */
-    --color-empty: #737373;
-    --color-progress: #3B82F6;
-    --color-complete-light: #3dda77;
-    --color-complete: #22c55e;
-    --color-complete-hsl: 142, 71%, 45%;
-    --color-delete-light: #F87171;
-    --color-delete: #EF4444;
-    --color-delete-hsl: 0, 84%, 60%;
+
+    /* =====================
+          THEME COLORS
+       ===================== */
+
+    --color-primary: var(--color-teal-700);
+    --color-accent: var(--color-purple-700);
+    --color-secondary: var(--color-orange-700);
+
+
+    /* =====================
+          STATUS COLORS
+       ===================== */
+
+    --color-status-neutral: #737373;
+
+    --color-status-info: #3B82F6;
+
+    --color-status-success: #22c55e;
+    --color-status-success-light: #3dda77;
+    --color-status-success-hsl: 142, 71%, 45%;
+
+    --color-status-danger: #EF4444;
+    --color-status-danger-light: #F87171;
+    --color-status-danger-hsl: 0, 84%, 60%;
+
+
+    /* =====================
+        PROJECT COLORS
+       ===================== */
+
+    --color-project-complete: var(--color-teal-700);
+    --color-project-complete-hsl: 173, 80%, 40%;
+
+    --color-project-in-progress: var(--color-orange-700);
+    --color-project-in-progress-hsl: 25, 95%, 53%;
+
+    --color-project-not-started: var(--color-purple-700);
+    --color-project-not-started-hsl: 255, 92%, 76%;
     
 
     /* Text Colors */
@@ -140,9 +158,10 @@ a {
     color: var(--color-text-primary);
 }
 
-#main {
+main {
     margin-top: var(--navbar-height);
     padding: var(--spacing-2xl) var(--side-padding-full);
+    padding-bottom: var(--spacing-4xl);
 }
 
 /* ====================
