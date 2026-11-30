@@ -1,0 +1,50 @@
+import Project from './project.js';
+
+export default class Manager {
+
+    constructor(data = {}) {
+        this.projects = (data.projects || []).map(
+            (projectData) => new Project(projectData)
+        );
+    }
+
+    // Singleton pattern, retrive the instance of the Manager.
+    // If not found, create a new manager with the saved data if present, or no data if not present.
+    static getInstance() {
+        if (!Manager._instance) {
+            const savedData = localStorage.getItem('managerState');
+            const parsedData = savedData ? JSON.parse(savedData) : {};
+            Manager._instance = new Manager(parsedData);
+        }
+        return Manager._instance;
+    }
+
+    // Initialize Manager
+    // If the manager data is not present, load new data from the template.
+    async initialize() {
+        // Only load template if no saved data exists
+        if (!localStorage.getItem("managerState")) {
+            await this.loadTemplate();
+            this.save();
+        }
+    }
+
+    // Load default template
+    async loadTemplate() {
+        const response = await fetch("./project-data.json");
+
+        if (!response.ok) {
+            throw new Error("Fail to load project data project-data.json.");
+        }
+
+        const data = await response.json();
+
+        this.projects = data.projects.map(
+            projectData => new Project(projectData)
+        );
+    }
+
+    save() {
+        localStorage.setItem("managerState", JSON.stringify(this));
+    }
+}
