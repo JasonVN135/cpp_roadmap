@@ -1,32 +1,14 @@
 {
-    "difficulties": {
-        "1": "Beginner",
-        "2": "",
-        "3": "",
-        "4": "",
-        "5": "",
-        "6": ""
-    },
-    "phases": {
-        "1": "Phase 1 -- C++ Foundation",
-        "2": "",
-        "3": "",
-        "4": "",
-        "5": "",
-        "6": ""
-    },
     "projects": [
         {
             "id": 1,
             "name": "Command-Line Task Manager",
-            "status": "complete",
-            "difficulty": "1",
+            "status": "Complete",
+            "difficulty": "Beginner",
             "duration": "2-4 Days",
             "phase": "1",
-            "technical-concepts": [
-                "Functions, structs, strings, vectors",
-                ""
-            ],
+            "objective": "Develop a terminal-based task management application that allows users to create, view, modify, complete, and delete tasks. The application should maintain task information during execution and eventually persist it between sessions.",
+            "technical-concepts": ["Functions, structs, strings, vectors", ""],
             "functional-requirements": [
                 {
                     "id": "FR01",
@@ -85,9 +67,7 @@
                     "name": "Open the program with no tasks.txt file",
                     "status": 0,
                     "description": "Description: The user must be able to open the program without a tasks.txt file.",
-                    "shared-preconditions": [
-                        "SG01"
-                    ],
+                    "shared-preconditions": ["SG01"],
                     "preconditions": [
                         "User is in the current project directory.",
                         "tasks.txt file can not be present in the directory."
@@ -100,14 +80,212 @@
                     ],
                     "expected-results": [
                         "The terminal prints out the following:"
-
                     ],
-                    "actual-results": [
-                        "The terminal prints out the following:"
-                    ]
-
+                    "actual-results": ["The terminal prints out the following:"]
+                }
+            ],
+            "project-standards": [
+                {
+                    "id": "PS01",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
+                    "status": 0
                 }
             ]
+        },
+        {
+            "id": 2,
+            "name": "Contact Book with File Storage",
+            "status": "In Progress",
+            "difficulty": "Beginner",
+            "duration": "3-5 Days",
+            "phase": "1"
+        },
+        {
+            "id": 3,
+            "name": "Turn-Based Battle Simulator",
+            "status": "Not Started",
+            "difficulty": "Beginner / Intermediate",
+            "duration": "4-7 Days",
+            "phase": "1"
+        },
+        {
+            "id": 4,
+            "name": "Inventory and Equipment System",
+            "status": "Not Started",
+            "difficulty": "Intermediate",
+            "duration": "4-7 Days",
+            "phase": "1"
+        },
+        {
+            "id": 5,
+            "name": "Grid-Based Pathfinding",
+            "status": "Not Started",
+            "difficulty": "Intermediate",
+            "duration": "1-2 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 6,
+            "name": "Save/Load Game System",
+            "status": "Not Started",
+            "difficulty": "Intermediate",
+            "duration": "1-2 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 7,
+            "name": "2D Game with SFML",
+            "status": "Not Started",
+            "difficulty": "Intermediate",
+            "duration": "2-3 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 8,
+            "name": "Reusable Entity-Component System (ECS)",
+            "status": "Not Started",
+            "difficulty": "Advanced",
+            "duration": "2-3 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 9,
+            "name": "Multithreaded Job Queue",
+            "status": "Not Started",
+            "difficulty": "Advanced",
+            "duration": "1-2 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 10,
+            "name": "TCP Client/Server Game Lobby",
+            "status": "Not Started",
+            "difficulty": "Advanced",
+            "duration": "2-3 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 11,
+            "name": "Multiplayer Game Server",
+            "status": "Not Started",
+            "difficulty": "Advanced",
+            "duration": "3-5 Weeks",
+            "phase": "1"
+        },
+        {
+            "id": 12,
+            "name": "Mini C++ Game Engine",
+            "status": "Not Started",
+            "difficulty": "Advanced / Capstone",
+            "duration": "4-8+ Days",
+            "phase": "1"
+        }
+    ],
+    "technical-milestones": [
+        {
+            "id": 1,
+            "name": "C++ Fundamentals",
+            "description": "Functions, structs, references, const, strings, vectors, file I/O.",
+            "projects": [1, 2]
+        },
+        {
+            "id": 2,
+            "name": "Object-Oriented Programming",
+            "description": "Classes, constructors, destructors, inheritance, polymorphism, encapsulation.",
+            "projects": [3, 4]
+        },
+        {
+            "id": 3,
+            "name": "Memory Management",
+            "description": "Pointers, references, smart pointers, RAII, ownership, object lifetimes.",
+            "projects": [5, 6]
+        },
+        {
+            "id": 4,
+            "name": "Algorithms and Data Structures",
+            "description": "STL, iterators, sorting, searching, graphs, queues, algorithm complexity.",
+            "projects": [4, 5]
+        },
+        {
+            "id": 5,
+            "name": "Build Systems and Testing",
+            "description": "CMake, compiler configuration, unit tests, integration tests, debugging.",
+            "projects": [1, 2, 3, 4, 5, 6, 7, 8]
+        },
+        {
+            "id": 6,
+            "name": "Modern C++",
+            "description": "C++17/20 features, templates, lambdas, concurrency, standard library.",
+            "projects": [6, 7, 8, 9]
+        },
+        {
+            "id": 7,
+            "name": "Networking",
+            "description": "TCP, sockets, protocols, synchronization, client/server architecture.",
+            "projects": [9, 10, 11]
+        },
+        {
+            "id": 8,
+            "name": "Software Architecture",
+            "description": "Modularity, APIs, design patterns, ECS, resource management.",
+            "projects": [7, 8, 9, 10, 11, 12]
+        },
+        {
+            "id": 9,
+            "name": "Performance Engineering",
+            "description": "Profiling, optimization, memory efficiency, concurrency.",
+            "projects": [9, 10, 11, 12]
+        },
+        {
+            "id": 10,
+            "name": "Production-Quality Development",
+            "description": "Documentation, Git, error handling, automated testing, maintainability.",
+            "projects": [10, 11, 12]
+        }
+    ],
+    "curriculum-phases": [
+        {
+            "id": 1,
+            "name": "Phase 1 -- C++ Foundations",
+            "difficulty": "Beginner",
+            "projects": [1, 2],
+            "duration": "1-2 weeks"
+        },
+        {
+            "id": 2,
+            "name": "Phase 2 -- Object-Oriented Programming",
+            "difficulty": "Beginner / Intermediate",
+            "projects": [3, 4],
+            "duration": "1-2 weeks"
+        },
+        {
+            "id": 3,
+            "name": "Phase 3 -- Algorithms, Memory & Data Management",
+            "difficulty": "Intermediate",
+            "projects": [5, 6],
+            "duration": "1-2 weeks"
+        },
+        {
+            "id": 4,
+            "name": "Phase 4 -- Game Development & Software Architecture",
+            "difficulty": "Intermediate / Advanced",
+            "projects": [7, 8],
+            "duration": "1-2 weeks"
+        },
+        {
+            "id": 5,
+            "name": "Phase 5 -- Concurrency & Networking",
+            "difficulty": "Advanced",
+            "projects": [9, 10],
+            "duration": "3-5 weeks"
+        },
+        {
+            "id": 6,
+            "name": "Phase 6 -- Multiplayer Systems & Performance",
+            "difficulty": "Advanced",
+            "projects": [11, 12],
+            "duration": "7-13+ weeks"
         }
     ]
 }
