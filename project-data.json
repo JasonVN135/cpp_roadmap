@@ -8,8 +8,8 @@
             "duration": "2-4 Days",
             "phase": "1",
             "objective": "Develop a terminal-based task management application that allows users to create, view, modify, complete, and delete tasks. The application should maintain task information during execution and eventually persist it between sessions.",
-            "technical-concepts": ["Functions, structs, strings, vectors", ""],
-            "functional-requirements": [
+            "technicalConcepts": ["Functions, structs, strings, vectors", ""],
+            "functionalRequirements": [
                 {
                     "id": "FR01",
                     "name": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
@@ -21,7 +21,7 @@
                     "status": 0
                 }
             ],
-            "technical-requirements": [
+            "technicalRequirements": [
                 {
                     "id": "TR01",
                     "name": "Create a `Task` struct.",
@@ -35,22 +35,30 @@
                     "status": 0
                 }
             ],
-            "completion-criteria": [
+            "completionCriteria": [
                 {
                     "id": "CC01",
                     "name": "The user can create, view, complete, and delete tasks without restarting the application. Tasks persist between sessions when the stretch requirements are implemented.",
                     "status": 0
                 }
             ],
-            "stretch-goals": [
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
+                    "status": 0
+                }
+            ],
+            "stretchGoals": [
                 {
                     "id": "SG01",
                     "name": "Save tasks to a local file.",
                     "status": 0
                 }
             ],
-            "development-goals": "Goals here",
-            "shared-preconditions": [
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
                 {
                     "id": "SP01",
                     "name": "Empty Task List",
@@ -61,7 +69,7 @@
                     ]
                 }
             ],
-            "test-cases": [
+            "testCases": [
                 {
                     "id": "TC01",
                     "name": "Open the program with no tasks.txt file",
@@ -83,14 +91,6 @@
                     ],
                     "actual-results": ["The terminal prints out the following:"]
                 }
-            ],
-            "project-standards": [
-                {
-                    "id": "PS01",
-                    "name": "Source Control",
-                    "description": "Git repository with meaningful commits",
-                    "status": 0
-                }
             ]
         },
         {
@@ -99,7 +99,18 @@
             "status": "In Progress",
             "difficulty": "Beginner",
             "duration": "3-5 Days",
-            "phase": "1"
+            "phase": "1",
+            "objective": "Build a contact-management application that stores personal contact information and allows users to search, edit, organize, and remove contacts.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 3,
@@ -107,7 +118,18 @@
             "status": "Not Started",
             "difficulty": "Beginner / Intermediate",
             "duration": "4-7 Days",
-            "phase": "1"
+            "phase": "2",
+            "objective": "Develop a turn-based combat simulator where players and enemies fight using different attacks, abilities, and character attributes.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 4,
@@ -115,7 +137,18 @@
             "status": "Not Started",
             "difficulty": "Intermediate",
             "duration": "4-7 Days",
-            "phase": "1"
+            "phase": "2",
+            "objective": "Develop a reusable inventory and equipment-management system similar to those found in RPG games.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 5,
@@ -123,7 +156,18 @@
             "status": "Not Started",
             "difficulty": "Intermediate",
             "duration": "1-2 Weeks",
-            "phase": "1"
+            "phase": "3",
+            "objective": "Build a pathfinding application that finds routes through a 2D grid-based environment. Demonstrate common graph algorithms and how they can be applied to game navigation.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 6,
@@ -131,7 +175,18 @@
             "status": "Not Started",
             "difficulty": "Intermediate",
             "duration": "1-2 Weeks",
-            "phase": "1"
+            "phase": "3",
+            "objective": "Build a reusable save/load system capable of storing and restoring the state of a small RPG. Focus on data serialization, resource ownership, error handling, and compatibility between different versions of saved data.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 7,
@@ -139,7 +194,18 @@
             "status": "Not Started",
             "difficulty": "Intermediate",
             "duration": "2-3 Weeks",
-            "phase": "1"
+            "phase": "4",
+            "objective": "Develop a fully playable 2D arcade game using the Simple and Fast Multimedia Library (SFML). Introduce graphics programming, real-time input, game loops, and application architecture.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 8,
@@ -147,7 +213,18 @@
             "status": "Not Started",
             "difficulty": "Advanced",
             "duration": "2-3 Weeks",
-            "phase": "1"
+            "phase": "4",
+            "objective": "Design and implement a lightweight Entity-Component System similar to the architecture used in many modern game engines.Entities will be composed of reusable components. Systems will operate on entities possessing the components they require.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 9,
@@ -155,7 +232,18 @@
             "status": "Not Started",
             "difficulty": "Advanced",
             "duration": "1-2 Weeks",
-            "phase": "1"
+            "phase": "5",
+            "objective": "Develop a reusable job queue that distributes work across multiple worker threads. The system should allow tasks to be submitted, processed concurrently, and safely completed.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 10,
@@ -163,7 +251,18 @@
             "status": "Not Started",
             "difficulty": "Advanced",
             "duration": "2-3 Weeks",
-            "phase": "1"
+            "phase": "5",
+            "objective": "Create a networking application where multiple clients connect to a central server. Users should be able to join a lobby, exchange messages, and manage their connections.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 11,
@@ -171,7 +270,18 @@
             "status": "Not Started",
             "difficulty": "Advanced",
             "duration": "3-5 Weeks",
-            "phase": "1"
+            "phase": "6",
+            "objective": "Expand the networking application into a multiplayer game environment. Create a server-authoritative game simulation where multiple players interact within a shared world. The server must control the actual game state rather than trusting individual clients.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         },
         {
             "id": 12,
@@ -179,10 +289,21 @@
             "status": "Not Started",
             "difficulty": "Advanced / Capstone",
             "duration": "4-8+ Days",
-            "phase": "1"
+            "phase": "6",
+            "objective": "Design and develop a small reusable game engine that combines the systems developed throughout the previous projects.",
+            "technicalConcepts": [],
+            "functionalRequirements": [],
+            "technicalRequirements": [],
+            "deliverables": [],
+            "completionCriteria": [],
+            "projectStandards": [],
+            "stretchGoals": [],
+            "developmentNotes": "",
+            "sharedPreconditions": [],
+            "testCases": []
         }
     ],
-    "technical-milestones": [
+    "technicalMilestones": [
         {
             "id": 1,
             "name": "C++ Fundamentals",
@@ -244,7 +365,7 @@
             "projects": [10, 11, 12]
         }
     ],
-    "curriculum-phases": [
+    "curriculumPhases": [
         {
             "id": 1,
             "name": "Phase 1 -- C++ Foundations",

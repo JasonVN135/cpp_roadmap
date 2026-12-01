@@ -6,6 +6,12 @@ export default class Manager {
         this.projects = (data.projects || []).map(
             (projectData) => new Project(projectData)
         );
+
+        this.phases = Object.fromEntries(
+            (data.curriculumPhases || []).map(
+                phase => [phase.id, phase]
+            )
+        );
     }
 
     // Singleton pattern, retrive the instance of the Manager.
@@ -42,9 +48,16 @@ export default class Manager {
         this.projects = data.projects.map(
             projectData => new Project(projectData)
         );
+
+        this.phases = Object.fromEntries(
+            (data.curriculumPhases || []).map(
+                phase => [phase.id, phase]
+            )
+        );
     }
 
     save() {
         localStorage.setItem("managerState", JSON.stringify(this));
     }
+    
 }
