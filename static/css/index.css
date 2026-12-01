@@ -36,7 +36,7 @@
 }
 
 .dashboard__subtitle {
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
 }
 
@@ -46,7 +46,7 @@
 .dashboard__tracker {
     align-self: flex-start;
 
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-status-success);
 
     background-color: hsla(var(--color-status-success-hsl), 0.15);
@@ -87,7 +87,7 @@
 }
 
 .dashboard__stat-label {
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
 }
 
@@ -116,7 +116,7 @@
     justify-content: space-between;
     align-items: center;
 
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
 }
 
@@ -191,7 +191,7 @@
 }
 
 .dashboard__breakdown-label {
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
 }
 
@@ -328,7 +328,7 @@
     padding: var(--spacing-2xs) var(--spacing-xs);
     border-radius: var(--spacing-xs);
 
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     white-space: nowrap;
     font-weight: 800;
 }
@@ -354,14 +354,14 @@
    ===================== */
 
 .project-card__subtitle {
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
     margin-bottom: var(--spacing-sm);
 }
 
 .project-card__description {
-    font: var(--typography-body-base);
-    margin-bottom: var(--spacing-sm);
+    font: var(--typography-body-small);
+    margin-bottom: var(--spacing-md);
 }
 
 /* PROJECT PROGRESS */
@@ -376,9 +376,10 @@
 .project-card__progress-heading {
     display: flex;
     justify-content: space-between;
+    
     align-items: center;
 
-    font: var(--typography-body-small);
+    font: var(--typography-body-smallest);
     color: var(--color-text-muted);
 }
 
@@ -439,7 +440,6 @@
 .project-card__breakdown-stat {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2xs);
 }
 
 /* PROJECT NAVIGATION */

@@ -109,8 +109,8 @@
     --typography-body-largest: 1.4rem / 1.5em var(--font-family-secondary);
     --typography-body-large: 1.2rem / 1.5em var(--font-family-secondary);
     --typography-body-base: 1.1rem / 1.5em var(--font-family-secondary);
-    --typography-body-small: 0.8rem / 1.5em var(--font-family-secondary);
-    --typography-body-smallest: 0.6rem / 1.5em var(--font-family-secondary);
+    --typography-body-small: 1.0rem / 1.5em var(--font-family-secondary);
+    --typography-body-smallest: 0.8rem / 1.5em var(--font-family-secondary);
     --typography-heading-largest: 600 3rem/1.2em var(--font-family-secondary);
     --typography-heading-large: 600 2rem/1.2em var(--font-family-secondary);
     --typography-heading-medium: 600 1.75rem/ 1.2em var(--font-family-secondary);
