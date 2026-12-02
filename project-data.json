@@ -120,6 +120,21 @@
                     "id": "DE01",
                     "name": "Working command-line application.",
                     "status": "Not Started"
+                },
+                {
+                    "id": "DE02",
+                    "name": "Separate unit-test executable.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Sample task-storage file.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "README explaining how to compile and run the program.",
+                    "status": "Not Started"
                 }
             ],
             "completionCriteria": [
@@ -135,12 +150,79 @@
                     "name": "Source Control",
                     "description": "Git repository with meaningful commits",
                     "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
+                    "status": "Not Started"
                 }
             ],
             "stretchGoals": [
                 {
                     "id": "SG01",
                     "name": "Save tasks to a local file.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "Load existing tasks automatically when the application starts.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Preserve task IDs across application restarts.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Handle missing or corrupted save files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Add task priority levels (Low, Medium, High).",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Add the ability to search for tasks by name.",
                     "status": "Not Started"
                 }
             ],
@@ -188,78 +270,215 @@
             "duration": "3-5 Days",
             "phase": "1",
             "objective": "Build a contact-management application that stores personal contact information and allows users to search, edit, organize, and remove contacts.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [
+                "Structs and classes", 
+                "File I/O and serialization", 
+                "References and `const`", 
+                "Vectors and iterators", 
+                "Searching and sorting", 
+                "Input validation and error handling"],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create contacts with first name, last name, phone number, and email.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Assign each contact a unique identifier.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Display all stored contacts.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Search contacts by first name or last name.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Search contacts using their unique ID.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Edit an existing contact's information.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Delete a contact.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Prevent duplicate contact IDs.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "[ ] Validate email and phone-number input.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Display a message when a search returns no results.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "[ ] Sort contacts alphabetically by last name.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Support multiple contacts with the same name.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create a `Contact` struct.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Create a `ContactBook` struct.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Separate contact-management logic from the user interface.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement reusable search functions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Use file streams to save and retrieve contacts.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Handle missing or malformed contact records.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Ensure IDs remain stable after deletion.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Contact-management application.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Persistent contact-storage file.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Unit tests for CRUD operations (Create, Read, Update, Delete).",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Documentation describing the file format.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
-                    "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
+                    "name": "Users can manage a persistent contact database, search for contacts efficiently, and modify records without corrupting existing data.",
                     "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add contact categories (Personal, Work, Family).",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Allow sorting by first name, last name, or ID.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add a favorite-contact feature.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Export contacts to CSV.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Implement a confirmation step before deleting a contact.",
                     "status": "Not Started"
                 }
             ],
@@ -335,78 +554,216 @@
             "duration": "4-7 Days",
             "phase": "2",
             "objective": "Develop a turn-based combat simulator where players and enemies fight using different attacks, abilities, and character attributes.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [
+                "Classes and objects", 
+                "Constructors and destructors", 
+                "Encapsulation", 
+                "Inheritance and polymorphism", 
+                "Composition", 
+                "Enumerations", 
+                "Random number generation"],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create a player character with health, attack, and defense statistics.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Create multiple enemy types with different attributes.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Allow players to select from multiple combat actions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Implement basic attacks and special abilities.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Calculate damage using attack and defense values.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Implement turn-based combat.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Allow characters to use healing items.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Prevent characters from taking actions when defeated.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Display current health and combat status.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Detect victory and defeat conditions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Provide a way to restart a battle.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create a base `Character` class.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Implement derived player and enemy classes.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Use virtual functions where polymorphic behavior is needed.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Keep character statistics encapsulated.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Separate combat calculations from user input.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Use enums for combat actions and character states.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Implement random number generation using `<random>`.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Fully playable terminal battle simulator.",
                     "status": "Not Started"
                 },
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Character class-hierarchy diagram.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Unit tests for combat calculations.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Documentation explaining combat mechanics.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
-                    "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
+                    "name": "Multiple character and enemy types can participate in combat using reusable class structures without duplicating the core battle logic.",
                     "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add critical hits and status effects.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Implement multiple character classes.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG01",
+                    "name": "Add experience points and leveling.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "Introduce boss encounters.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG01",
+                    "name": "Implement an ability cooldown system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "Add combat logging.",
                     "status": "Not Started"
                 }
             ],
@@ -524,24 +881,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -671,24 +1059,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -818,24 +1237,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -965,24 +1415,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -1112,24 +1593,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -1259,24 +1771,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -1406,24 +1949,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -1553,24 +2127,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
@@ -1700,24 +2305,55 @@
                     "id": "CC01",
                     "name": "",
                     "status": "Not Started"
-                },
-                {
-                    "id": "CC02",
-                    "name": "",
-                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
                 {
                     "id": "PS01",
-                    "name": "",
-                    "description": "",
+                    "name": "Source Control",
+                    "description": "Git repository with meaningful commits",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "",
-                    "description": "",
+                    "name": "Code organization",
+                    "description": "Separate headers, implementations, and application entry point",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "Build system",
+                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS04",
+                    "name": "Testing",
+                    "description": "Unit tests for core functionality",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS05",
+                    "name": "Document",
+                    "description": "README with requirements, build instructions, and usage",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS06",
+                    "name": "Error handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS07",
+                    "name": "Code quality",
+                    "description": "Meaningful names, modular functions, clear ownership",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS08",
+                    "name": "Completion",
+                    "description": "All functional requirements pass testing",
                     "status": "Not Started"
                 }
             ],
