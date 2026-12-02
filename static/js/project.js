@@ -22,17 +22,63 @@ export default class Project {
 
     // Method name (no function keyword needed)
     getRequirementCount() {
-        let count = 0;
-        count += Object.keys(this.functionalRequirements).length;
-        count += Object.keys(this.technicalRequirements).length;
-        count += Object.keys(this.deliverables).length;
-        count += Object.keys(this.completionCriteria).length;
-        count += Object.keys(this.projectStandards).length;
-        console.log(count);
+        const count = this.getCoreRequirementCount() + Object.keys(this.projectStandards).length;
         return count;
     }
 
     getRequirementsCompleted() {
-
+        const completedCount = [
+            ...this.functionalRequirements,
+            ...this.technicalRequirements,
+            ...this.deliverables,
+            ...this.completionCriteria,
+            ...this.projectStandards
+        ].filter(entry => entry.status === "Complete").length;
+        return completedCount;
     }
+
+    getCoreRequirementCount() {
+        const count = [
+            ...this.functionalRequirements,
+            ...this.technicalRequirements,
+            ...this.deliverables,
+            ...this.completionCriteria
+        ].length;
+        return count;
+    }
+
+    getCoreRequirementsCompleted() {
+        const completedCount = [
+            ...this.functionalRequirements,
+            ...this.technicalRequirements,
+            ...this.deliverables,
+            ...this.completionCriteria
+        ].filter(entry => entry.status === "Complete").length;
+        return completedCount;
+    }
+
+    getStretchGoalCount() {
+        return this.stretchGoals.length;
+    }
+
+    getStretchGoalsCompleted() {
+        return Object.keys(this.stretchGoals).filter(entry => entry.status === "Complete").length;
+    }
+
+    getTestCaseCount() {
+        return this.testCases.length;
+    }
+
+    getTestCasesCompleted() {
+        return Object.keys(this.testCases).filter(entry => entry.status === "Complete").length;
+    }
+
+    getProjectStandardCount() {
+        return this.projectStandards.length;
+    }
+
+    getProjectStandardsCompleted() {
+        return Object.keys(this.projectStandards).filter(entry => entry.status === "Complete").length; 
+    }
+
 }

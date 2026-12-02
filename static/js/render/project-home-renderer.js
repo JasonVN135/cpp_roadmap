@@ -60,6 +60,8 @@ function createProjectCardContent(manager, project) {
     projectContent.appendChild(_createSubtitle(manager, project));
     projectContent.appendChild(_createDescription(project));
     projectContent.appendChild(_createProgress(project));
+    projectContent.appendChild(_createBreakdownStats(project));
+    projectContent.appendChild(_createNavigation(project));
 
     return projectContent;
 
@@ -97,11 +99,18 @@ function _createDescription(project) {
     return description
 }
 
+/**
+ * Create the project progress section for the project content
+ * 
+ * @param {*} project The project instance to retrieve the progress content from
+ * @returns The progress section element for the project content
+ */
 function _createProgress(project) {
     const section = document.createElement("section");
     section.ariaLabel = "Project progress";
     section.className = "project-card__progress";
 
+    /* HEADING */
     const progressHeading = document.createElement("div");
     progressHeading.className = "project-card__progress-heading";
     progressHeading.innerHTML = "<label>Overall Progress</label>";
@@ -109,10 +118,87 @@ function _createProgress(project) {
 
     const requirementSpan = document.createElement("span");
     const requirementCount = project.getRequirementCount();
-    const requirementsCompleted = 0;
-    requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount}`;
+    const requirementsCompleted = project.getRequirementsCompleted();
+    requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount} Requirements`;
     progressHeading.appendChild(requirementSpan);
     
     section.appendChild(progressHeading);
+    
+    /* PROGRESS BAR */
+    const progressBar = document.createElement("progress");
+    progressBar.className = "project-card__progress-bar project-card__progress-bar--complete";
+    progressBar.value = requirementsCompleted;
+    progressBar.max = requirementCount;
+    
+    section.appendChild(progressBar);
+
+    return section;
+}
+
+function _createBreakdownStats(project) {
+
+    function _createStat(statType, labelText, completed, total) {
+        const stat = document.createElement("article");
+        stat.className = `project-card__breakdown-stat project-card__breakdown-stat--${statType}`;
+        stat.appendChild(_createLabel(labelText));
+        stat.appendChild(_createValue(completed, total));
+        return stat;
+    }
+
+    function _createLabel(innerText) {
+        const label = document.createElement("p");
+        label.className = "project__breakdown-label";
+        label.innerHTML = innerText;
+        return label;
+    }
+
+    function _createValue(completed, total) {
+        const value = document.createElement("p");
+        value.className = "project__breakdown-value";
+        value.innerHTML = `${completed} / ${total}`;
+        return value;
+    }
+
+    const section = document.createElement("section");
+    section.ariaLabel = "Project breakdown";
+    section.className = "project-card__breakdown-stats";
+
+    /* Core Requirements */
+    const coreCompleted = project.getCoreRequirementsCompleted();
+    const coreCount = project.getCoreRequirementCount();
+    const statsCore = _createStat("core", "Core Requirements", coreCompleted, coreCount);
+    section.appendChild(statsCore);
+
+    /* Stretch Goals */
+    const stretchCompleted = project.getStretchGoalsCompleted();
+    const stretchCount = project.getStretchGoalCount();
+    const statsStretch = _createStat("stretch", "Stretch Goals", stretchCompleted, stretchCount);
+    section.appendChild(statsStretch);
+
+    /* Test Cases */
+    const testsCompleted = project.getTestCasesCompleted();
+    const testsCount = project.getTestCaseCount();
+    const statsTest = _createStat("test", "Test Cases", testsCompleted, testsCount);
+    section.appendChild(statsTest);
+
+    /* Project Standards */
+    const standardsCompleted = project.getProjectStandardsCompleted();
+    const standardsCount = project.getProjectStandardCount();
+    const statsStandards = _createStat("standards", "Project Standards", standardsCompleted, standardsCount);
+    section.appendChild(statsStandards);
+
+    return section;
+}
+
+function _createNavigation(project) {
+    const section = document.createElement("section");
+    section.ariaLabel = "Project navigation";
+    section.className = "project-card__navigation";
+
+    const button = document.createElement("button");
+    button.className = "project-card__navigation-button";
+    button.innerHTML = "View Project Information";
+    section.appendChild(button);
+
     return section;
 }

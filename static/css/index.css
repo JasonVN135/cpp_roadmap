@@ -442,6 +442,16 @@
     flex-direction: column;
 }
 
+.project__breakdown-value {
+    font: var(--typography-body-base);
+}
+
+.project__breakdown-label {
+    font: var(--typography-body-smallest);
+    color: var(--color-text-muted);
+}
+
+
 /* PROJECT NAVIGATION */
 
 .project-card__navigation {

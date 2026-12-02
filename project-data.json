@@ -8,38 +8,125 @@
             "duration": "2-4 Days",
             "phase": "1",
             "objective": "Develop a terminal-based task management application that allows users to create, view, modify, complete, and delete tasks. The application should maintain task information during execution and eventually persist it between sessions.",
-            "technicalConcepts": ["Functions, structs, strings, vectors", ""],
+            "technicalConcepts": [
+                "Functions, structs, strings, vectors",
+                "References and `const`",
+                "Loops and conditionals",
+                "Input validation",
+                "File streams and file I/O",
+                "Basic unit testing"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
                     "name": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
-                    "status": 0
+                    "status": "Complete"
                 },
                 {
                     "id": "FR02",
                     "name": "Allow users to create a task with a name and description.",
-                    "status": 0
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Automatically assign a unique ID to each task.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Prevent empty or whitespace-only task names.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Display all tasks with their ID, name, description, and completion status.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Mark a task as completed using its ID.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Prevent already-completed tasks from being completed again without an appropriate message.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Delete a task using its ID.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Display an appropriate message when a requested task does not exist.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Handle invalid menu selections without crashing.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Support task descriptions containing spaces.",
+                    "status": "In Progress"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Continue displaying the menu until the user chooses Exit.",
+                    "status": "In Progress"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
                     "name": "Create a `Task` struct.",
-                    "status": 0
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR02",
+                    "name": "Create a `TaskManager` struct containing a task vector and ID counter.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Separate task-management logic from terminal input/output.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Use separate `.h` and `.cpp` files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Use functions to handle individual operations.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Pass structs and vectors by reference where appropriate.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Write unit tests for adding, completing, and deleting tasks.",
+                    "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
                     "name": "Working command-line application.",
-                    "status": 0
+                    "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
                     "name": "The user can create, view, complete, and delete tasks without restarting the application. Tasks persist between sessions when the stretch requirements are implemented.",
-                    "status": 0
+                    "status": "Not Started"
                 }
             ],
             "projectStandards": [
@@ -47,14 +134,14 @@
                     "id": "PS01",
                     "name": "Source Control",
                     "description": "Git repository with meaningful commits",
-                    "status": 0
+                    "status": "Not Started"
                 }
             ],
             "stretchGoals": [
                 {
                     "id": "SG01",
                     "name": "Save tasks to a local file.",
-                    "status": 0
+                    "status": "Not Started"
                 }
             ],
             "developmentNotes": "Goals here",
@@ -73,7 +160,7 @@
                 {
                     "id": "TC01",
                     "name": "Open the program with no tasks.txt file",
-                    "status": 0,
+                    "status": "Not Started",
                     "description": "Description: The user must be able to open the program without a tasks.txt file.",
                     "shared-preconditions": ["SG01"],
                     "preconditions": [
@@ -101,16 +188,144 @@
             "duration": "3-5 Days",
             "phase": "1",
             "objective": "Build a contact-management application that stores personal contact information and allows users to search, edit, organize, and remove contacts.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 3,
@@ -120,16 +335,144 @@
             "duration": "4-7 Days",
             "phase": "2",
             "objective": "Develop a turn-based combat simulator where players and enemies fight using different attacks, abilities, and character attributes.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 4,
@@ -139,16 +482,144 @@
             "duration": "4-7 Days",
             "phase": "2",
             "objective": "Develop a reusable inventory and equipment-management system similar to those found in RPG games.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 5,
@@ -158,16 +629,144 @@
             "duration": "1-2 Weeks",
             "phase": "3",
             "objective": "Build a pathfinding application that finds routes through a 2D grid-based environment. Demonstrate common graph algorithms and how they can be applied to game navigation.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 6,
@@ -177,16 +776,144 @@
             "duration": "1-2 Weeks",
             "phase": "3",
             "objective": "Build a reusable save/load system capable of storing and restoring the state of a small RPG. Focus on data serialization, resource ownership, error handling, and compatibility between different versions of saved data.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 7,
@@ -196,16 +923,144 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Develop a fully playable 2D arcade game using the Simple and Fast Multimedia Library (SFML). Introduce graphics programming, real-time input, game loops, and application architecture.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 8,
@@ -215,16 +1070,144 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Design and implement a lightweight Entity-Component System similar to the architecture used in many modern game engines.Entities will be composed of reusable components. Systems will operate on entities possessing the components they require.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 9,
@@ -234,16 +1217,144 @@
             "duration": "1-2 Weeks",
             "phase": "5",
             "objective": "Develop a reusable job queue that distributes work across multiple worker threads. The system should allow tasks to be submitted, processed concurrently, and safely completed.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 10,
@@ -253,16 +1364,144 @@
             "duration": "2-3 Weeks",
             "phase": "5",
             "objective": "Create a networking application where multiple clients connect to a central server. Users should be able to join a lobby, exchange messages, and manage their connections.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 11,
@@ -272,16 +1511,144 @@
             "duration": "3-5 Weeks",
             "phase": "6",
             "objective": "Expand the networking application into a multiplayer game environment. Create a server-authoritative game simulation where multiple players interact within a shared world. The server must control the actual game state rather than trusting individual clients.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         },
         {
             "id": 12,
@@ -291,16 +1658,144 @@
             "duration": "4-8+ Days",
             "phase": "6",
             "objective": "Design and develop a small reusable game engine that combines the systems developed throughout the previous projects.",
-            "technicalConcepts": [],
-            "functionalRequirements": [],
-            "technicalRequirements": [],
-            "deliverables": [],
-            "completionCriteria": [],
-            "projectStandards": [],
-            "stretchGoals": [],
-            "developmentNotes": "",
-            "sharedPreconditions": [],
-            "testCases": []
+            "technicalConcepts": ["", ""],
+            "functionalRequirements": [
+                {
+                    "id": "FR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "technicalRequirements": [
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "deliverables": [
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE01",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "completionCriteria": [
+                {
+                    "id": "CC01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "CC02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "projectStandards": [
+                {
+                    "id": "PS01",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "PS02",
+                    "name": "",
+                    "description": "",
+                    "status": "Not Started"
+                }
+            ],
+            "stretchGoals": [
+                {
+                    "id": "SG01",
+                    "name": "",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG02",
+                    "name": "",
+                    "status": "Not Started"
+                }
+            ],
+            "developmentNotes": "Goals here",
+            "sharedPreconditions": [
+                {
+                    "id": "SP01",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                },
+                {
+                    "id": "SP02",
+                    "name": "",
+                    "description": "",
+                    "steps": [
+                        ""
+                    ]
+                }
+            ],
+            "testCases": [
+                {
+                    "id": "TC01",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                },
+                {
+                    "id": "TC02",
+                    "name": "",
+                    "status": "Not Started",
+                    "description": "",
+                    "shared-preconditions": [""],
+                    "preconditions": [
+                        "",
+                        ""
+                    ],
+                    "steps": [
+                        "",
+                        "",
+                        "",
+                        ""
+                    ],
+                    "expected-results": [
+                        ""
+                    ],
+                    "actual-results": [""]
+                }
+            ]
         }
     ],
     "technicalMilestones": [
