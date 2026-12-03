@@ -271,12 +271,13 @@
             "phase": "1",
             "objective": "Build a contact-management application that stores personal contact information and allows users to search, edit, organize, and remove contacts.",
             "technicalConcepts": [
-                "Structs and classes", 
-                "File I/O and serialization", 
-                "References and `const`", 
-                "Vectors and iterators", 
-                "Searching and sorting", 
-                "Input validation and error handling"],
+                "Structs and classes",
+                "File I/O and serialization",
+                "References and `const`",
+                "Vectors and iterators",
+                "Searching and sorting",
+                "Input validation and error handling"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
@@ -488,17 +489,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -508,19 +505,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -529,19 +516,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -555,13 +532,14 @@
             "phase": "2",
             "objective": "Develop a turn-based combat simulator where players and enemies fight using different attacks, abilities, and character attributes.",
             "technicalConcepts": [
-                "Classes and objects", 
-                "Constructors and destructors", 
-                "Encapsulation", 
-                "Inheritance and polymorphism", 
-                "Composition", 
-                "Enumerations", 
-                "Random number generation"],
+                "Classes and objects",
+                "Constructors and destructors",
+                "Encapsulation",
+                "Inheritance and polymorphism",
+                "Composition",
+                "Enumerations",
+                "Random number generation"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
@@ -773,17 +751,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -793,19 +767,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -814,19 +778,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -839,47 +793,134 @@
             "duration": "4-7 Days",
             "phase": "2",
             "objective": "Develop a reusable inventory and equipment-management system similar to those found in RPG games.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [
+                "STL containers",
+                "Iterators and algorithms",
+                "Operator overloading",
+                "Classes and composition",
+                "References and object ownership",
+                "Sorting and searching"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create multiple item categories (Weapons, Armor, Consumables, Materials).",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Add and remove items from an inventory.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Support stackable items.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Implement inventory-capacity limits.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Track item quantity and weight.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Equip and unequip weapons and armor.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Calculate character statistics based on equipped items.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Prevent incompatible equipment combinations.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Use consumable items.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Search inventory by item name or category.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Sort items by name, weight, and value.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create an `Item` base class or suitable item data model.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Implement specialized item types where behavior differs.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Use `std::vector`, `std::unordered_map`, and other suitable containers.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement iterators and standard algorithms.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Define appropriate comparison operators.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Keep inventory management separate from character statistics.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Write unit tests for inventory operations.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Inventory-management module.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Equipment-management module.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Unit tests.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Example character demonstrating equipment changes.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "Inventory operations work correctly, item quantities remain consistent, and equipment changes produce accurate character statistics.",
                     "status": "Not Started"
                 }
             ],
@@ -936,12 +977,27 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Implement item rarity.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Add a trading system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add item durability and repair.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Implement equipment bonuses and set bonuses.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Save and load inventory state.",
                     "status": "Not Started"
                 }
             ],
@@ -951,17 +1007,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -971,19 +1023,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -992,19 +1034,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1017,47 +1049,146 @@
             "duration": "1-2 Weeks",
             "phase": "3",
             "objective": "Build a pathfinding application that finds routes through a 2D grid-based environment. Demonstrate common graph algorithms and how they can be applied to game navigation.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [
+                "Pointers and references",
+                "Graphs and graph traversal",
+                "Breadth-first search (BFS)",
+                "A* pathfinding",
+                "Queues and priority queues",
+                "STL containers",
+                "Algorithm complexity",
+                "Memory management"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Generate or load a 2D grid map.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Represent walkable and blocked tiles.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Allow users to define a starting position.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Allow users to define a destination.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Implement breadth-first search.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Implement A* pathfinding.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Display the calculated path.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Display the number of nodes visited.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Detect when no valid path exists.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Prevent the algorithm from moving outside map boundaries.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Allow users to modify the map and calculate another path.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Compare the results of BFS and A*.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create a `Node` or `Tile` data structure.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Represent the grid using an appropriate STL container.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Implement graph traversal independently of the display logic.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Use `std::queue` and `std::priority_queue`.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Implement an appropriate A* heuristic.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Avoid unnecessary copying of large data structures.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Test pathfinding against maps with known solutions.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Pathfinding application.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Implementations of BFS and A*.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Example maps with documented solutions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Performance-comparison report.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "Unit tests for pathfinding behavior.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "The application reliably finds valid paths, handles unreachable destinations, and produces correct results across different map configurations.",
                     "status": "Not Started"
                 }
             ],
@@ -1114,12 +1245,32 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add weighted terrain.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Allow diagonal movement.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add multiple destination points.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Implement Dijkstra's algorithm.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Generate random maps.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Visualize the search process in real time.",
                     "status": "Not Started"
                 }
             ],
@@ -1129,17 +1280,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -1149,19 +1296,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -1170,19 +1307,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1195,47 +1322,146 @@
             "duration": "1-2 Weeks",
             "phase": "3",
             "objective": "Build a reusable save/load system capable of storing and restoring the state of a small RPG. Focus on data serialization, resource ownership, error handling, and compatibility between different versions of saved data.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [
+                "Serialization and deserialization",
+                "File streams and binary files",
+                "Smart pointers",
+                "RAII",
+                "Resource ownership",
+                "Exception handling",
+                "Data validation",
+                "Object lifetimes"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Save player statistics.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Save inventory and equipped items.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Save player position and current world.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Save quest progression.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Load an existing save file.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Restore the game state accurately.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Support multiple save slots.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Display available save files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Allow users to delete save files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Detect missing or corrupted save files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Handle incomplete or invalid saved data.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Notify users when saving or loading fails.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create a `SaveManager` component.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Separate serialization from game logic.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Define a consistent save-file format.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement serialization and deserialization functions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Validate loaded data before applying it.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Use RAII for file and resource management.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Avoid unsafe memory-ownership patterns.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Implement automated tests for save/load operations.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Reusable save/load module.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Sample save files.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Save-file format documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Automated serialization tests.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "A game can be saved, closed, and reopened with its state restored accurately. Invalid save files must not cause the application to crash or corrupt existing game data.",
                     "status": "Not Started"
                 }
             ],
@@ -1292,12 +1518,32 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add save-file versioning.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Support migration from older save formats.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Implement automatic saves.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Add checksums to detect accidental file corruption.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Implement atomic saving to avoid destroying an existing save if a write fails.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Encrypt or otherwise protect save data if appropriate.",
                     "status": "Not Started"
                 }
             ],
@@ -1307,17 +1553,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -1327,19 +1569,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -1348,19 +1580,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1373,47 +1595,161 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Develop a fully playable 2D arcade game using the Simple and Fast Multimedia Library (SFML). Introduce graphics programming, real-time input, game loops, and application architecture.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "CMake and build systems", 
+                "External libraries",
+                "Game loops", 
+                "Event handling",
+                "Rendering", 
+                "Collision detection",
+                "RAII and resource management", 
+                "Debugging and profiling"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create an application window.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Render a player character.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Implement keyboard-based player movement.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Implement frame-independent movement using delta time.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Add collision detection.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Create multiple enemy types.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Implement player health and damage.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Add scoring.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Implement a game-over state.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Add a restart option.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Create a start menu.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Add basic sound effects.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR13",
+                    "name": "Support different game states (Menu, Playing, Paused, Game Over).",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR14",
+                    "name": "Prevent movement outside the playable area.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Configure the project using CMake.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Integrate SFML.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Separate rendering from game logic.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Create reusable game-entity structures.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Implement an input-handling system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Implement collision detection independently.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Use appropriate resource management for textures and audio.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Ensure the game can be built from a clean checkout.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Playable 2D game.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "CMake build configuration.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Source code organized into logical modules.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Screenshots or gameplay recording.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "README with build instructions.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "The game is playable from start to finish, runs without obvious resource-management errors, and has a modular architecture that supports additional features.",
                     "status": "Not Started"
                 }
             ],
@@ -1470,12 +1806,37 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add animated sprites.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Add particle effects.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Implement multiple levels.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Add a high-score system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Implement a basic enemy AI.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Add controller support.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG07",
+                    "name": "Add a configuration file for game settings.",
                     "status": "Not Started"
                 }
             ],
@@ -1485,17 +1846,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -1505,19 +1862,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -1526,19 +1873,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1551,47 +1888,156 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Design and implement a lightweight Entity-Component System similar to the architecture used in many modern game engines.Entities will be composed of reusable components. Systems will operate on entities possessing the components they require.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "Templates and generic programming", 
+                "Type safety",
+                "Object lifetime", 
+                "Composition over inheritance",
+                "Data-oriented design", 
+                "Memory management",
+                "Architecture and API design", 
+                "STL containers and algorithms"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create and destroy entities.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Assign unique entity IDs.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Attach components to entities.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Remove components from entities.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Query entities based on their components.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Implement a position component.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Implement a movement component.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Implement a health component.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Implement a rendering component.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Create systems that process matching entities.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Update all relevant entities during a simulation tick.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Prevent invalid entity access after deletion.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR13",
+                    "name": "Support adding and removing components while the application is running.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Create an `Entity` representation.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Create a generic component-storage mechanism.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Use templates where appropriate.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Separate entity identification from component data.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Implement component lookup.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Avoid unnecessary memory allocations.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Define clear ownership and lifetime rules.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Write tests for entity creation, deletion, and component operations.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Reusable ECS library.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Component and system examples.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Unit tests.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Architecture documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "Demo application demonstrating multiple entity types.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "New entity types can be created by combining components without rewriting the core ECS architecture.",
                     "status": "Not Started"
                 }
             ],
@@ -1648,12 +2094,32 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Implement entity generation counters to prevent stale handles.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Add component grouping or archetypes.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Implement system execution ordering.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Support entity serialization.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Add performance benchmarks.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Integrate the ECS into Project 07.",
                     "status": "Not Started"
                 }
             ],
@@ -1663,17 +2129,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -1683,19 +2145,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -1704,19 +2156,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1729,47 +2171,141 @@
             "duration": "1-2 Weeks",
             "phase": "5",
             "objective": "Develop a reusable job queue that distributes work across multiple worker threads. The system should allow tasks to be submitted, processed concurrently, and safely completed.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "`std::thread`", 
+                "Mutexes and locks",
+                "Condition variables", 
+                "Atomics",
+                "Futures and promises", 
+                "Thread safety",
+                "Synchronization", 
+                "Race conditions and deadlocks"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Create a configurable number of worker threads.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Allow tasks to be submitted to a shared queue.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Process queued tasks concurrently.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Allow multiple tasks to execute simultaneously.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Track task completion.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Support returning task results.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Handle exceptions thrown by worker tasks.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Support an empty queue without unnecessary CPU usage.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Implement graceful shutdown.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Ensure pending tasks are handled according to a defined shutdown policy.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Prevent tasks from being submitted after shutdown.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Use `std::thread` for worker execution.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Protect shared queue access with mutexes.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Use condition variables to notify workers.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement safe synchronization.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Avoid holding locks while performing unrelated work.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Define worker-thread ownership and lifecycle.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Use futures/promises where appropriate.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Test concurrent execution and shutdown behavior.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Reusable job queue library.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Demonstration application.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Unit and stress tests.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Performance-benchmark report.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "Multiple worker threads can process tasks safely without deadlocks, data races, lost tasks, or uncontrolled shutdown behavior.",
                     "status": "Not Started"
                 }
             ],
@@ -1826,12 +2362,32 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Implement task priorities.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Support task cancellation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add configurable queue capacity.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Track worker utilization.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Benchmark against sequential execution.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Implement task dependencies.",
                     "status": "Not Started"
                 }
             ],
@@ -1841,17 +2397,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -1861,19 +2413,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -1882,19 +2424,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -1907,47 +2439,161 @@
             "duration": "2-3 Weeks",
             "phase": "5",
             "objective": "Create a networking application where multiple clients connect to a central server. Users should be able to join a lobby, exchange messages, and manage their connections.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "TCP/IP networking", 
+                "Sockets",
+                "Client/server architecture", 
+                "Network protocols",
+                "Serialization", 
+                "Asynchronous I/O",
+                "Concurrency", 
+                "Error handling"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Start a TCP server on a configurable port.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Allow multiple clients to connect.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Assign each connected user a unique session ID.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Allow users to select a username.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Display connected users.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Support private messages.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Support lobby-wide chat messages.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Notify users when someone connects or disconnects.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Allow users to create and join game rooms.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Allow users to leave a room.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Handle unexpected client disconnections.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Reject invalid or malformed messages.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR13",
+                    "name": "Allow the server to shut down cleanly.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Implement a client application.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Implement a server application.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Define a message protocol.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement message framing so partial TCP reads are handled correctly.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Implement serialization and deserialization.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Separate network communication from application logic.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Support concurrent client connections.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Implement connection timeouts and error handling.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR09",
+                    "name": "Test multiple simultaneous clients.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Server executable.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Client executable.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Networking protocol documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Demonstration with multiple connected clients.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "Automated tests for message encoding and decoding.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "Multiple clients can connect, communicate, and manage game rooms reliably without one client blocking the server's ability to serve others.",
                     "status": "Not Started"
                 }
             ],
@@ -2004,12 +2650,32 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Add user authentication.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Implement room passwords.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add message history.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Add basic encryption using established networking/security libraries.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Implement a server-side command system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Add connection statistics.",
                     "status": "Not Started"
                 }
             ],
@@ -2019,17 +2685,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -2039,19 +2701,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -2060,19 +2712,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -2085,47 +2727,171 @@
             "duration": "3-5 Weeks",
             "phase": "6",
             "objective": "Expand the networking application into a multiplayer game environment. Create a server-authoritative game simulation where multiple players interact within a shared world. The server must control the actual game state rather than trusting individual clients.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "Authoritativve server architecture", 
+                "Client/server synchronization",
+                "Fixed simulation time steps", 
+                "Game-state management",
+                "Network latency", 
+                "Interpolation and prediction",
+                "Concurrency", 
+                "Performance profiling"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Allow multiple players to join a game session.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Create a player entity for each connected user.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Support player movement.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Synchronize player positions between clients.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Implement a server-controlled game world.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Process player input through the server.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Implement player health and damage.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Implement basic combat.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Handle player disconnections.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Remove disconnected players from the world.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Support game-session creation and termination.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Maintain consistent game state across clients.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR13",
+                    "name": "Prevent clients from directly modifying authoritative game state.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR14",
+                    "name": "Handle unexpected network interruptions.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Implement a server-side simulation loop.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Use a fixed simulation tick rate.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Separate client rendering from server simulation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Implement client input messages.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Implement server state updates.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Handle out-of-order or delayed messages appropriately.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Implement interpolation for remote player movement.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Measure network latency.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR09",
+                    "name": "Profile server performance under multiple connections.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR10",
+                    "name": "Test synchronization with multiple clients.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Multiplayer server executable.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Multiplayer client application.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "Demonstration with multiple players.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Network-synchronization documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "Performance and latency testing report.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "Multiple clients can interact within the same game world while the server maintains authoritative control over player actions and world state.",
                     "status": "Not Started"
                 }
             ],
@@ -2182,12 +2948,37 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Implement client-side prediction.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Implement server reconciliation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Add lag compensation for combat.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Implement a matchmaking system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Add player statistics and leaderboards.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Support multiple simultaneous game sessions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG07",
+                    "name": "Add a basic anti-cheat validation layer.",
                     "status": "Not Started"
                 }
             ],
@@ -2197,17 +2988,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -2217,19 +3004,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -2238,19 +3015,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
@@ -2263,40 +3030,186 @@
             "duration": "4-8+ Days",
             "phase": "6",
             "objective": "Design and develop a small reusable game engine that combines the systems developed throughout the previous projects.",
-            "technicalConcepts": ["", ""],
+            "technicalConcepts": [                
+                "Advanced object-oriented design", 
+                "API design",
+                "Templates and generic programming", 
+                "Memory ownership and resource management",
+                "Entity-component architecture", 
+                "Rendering architecture",
+                "Scene management", 
+                "Build systems", 
+                "Profiling and optimization", 
+                "Software testing"
+            ],
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "",
+                    "name": "Initialize and shut down the engine.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "",
+                    "name": "Create and manage application windows.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR03",
+                    "name": "Implement an input-management system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR04",
+                    "name": "Implement a rendering system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR05",
+                    "name": "Support loading and managing textures.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR06",
+                    "name": "Support loading and playing audio.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR07",
+                    "name": "Implement an entity-management system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR08",
+                    "name": "Integrate the ECS from Project 08.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR09",
+                    "name": "Implement a scene-management system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR10",
+                    "name": "Support scene transitions.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR11",
+                    "name": "Implement collision detection.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR12",
+                    "name": "Implement a game loop with delta time.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR13",
+                    "name": "Support game-configuration settings.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR14",
+                    "name": "Implement resource cleanup when the engine shuts down.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "FR15",
+                    "name": "Create a demonstration game using the engine.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "",
+                    "name": "Organize the engine into independent modules.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "TR01",
-                    "name": "",
+                    "id": "TR02",
+                    "name": "Use CMake for project configuration and building.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR03",
+                    "name": "Establish clear public interfaces for engine modules.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR04",
+                    "name": "Separate engine code from game-specific code.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR05",
+                    "name": "Define resource ownership and lifetime rules.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR06",
+                    "name": "Use RAII for resource management.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR07",
+                    "name": "Implement logging and error reporting.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR08",
+                    "name": "Implement unit tests for engine subsystems.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR09",
+                    "name": "Profile performance and identify bottlenecks.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR10",
+                    "name": "Document the engine's API.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "TR11",
+                    "name": "Ensure the engine can be built independently of its demonstration game.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "",
+                    "name": "Reusable C++ game engine.",
                     "status": "Not Started"
                 },
                 {
-                    "id": "DE01",
-                    "name": "",
+                    "id": "DE02",
+                    "name": "Separate demonstration game.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE03",
+                    "name": "CMake build configuration.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE04",
+                    "name": "Engine architecture documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE05",
+                    "name": "API documentation.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE06",
+                    "name": "Unit and integration tests.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "DE07",
+                    "name": "Demonstration video or screenshots.",
                     "status": "Not Started"
                 }
             ],
@@ -2360,12 +3273,47 @@
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "",
+                    "name": "Implement a basic editor interface.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "",
+                    "name": "Add a scene hierarchy.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG03",
+                    "name": "Implement an asset manager.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG04",
+                    "name": "Add a scripting interface.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG05",
+                    "name": "Implement a basic physics system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG06",
+                    "name": "Add a particle system.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG07",
+                    "name": "Implement a plugin or extension architecture.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG08",
+                    "name": "Add an engine debugging overlay.",
+                    "status": "Not Started"
+                },
+                {
+                    "id": "SG09",
+                    "name": "Support multiple rendering backends.",
                     "status": "Not Started"
                 }
             ],
@@ -2375,17 +3323,13 @@
                     "id": "SP01",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 },
                 {
                     "id": "SP02",
                     "name": "",
                     "description": "",
-                    "steps": [
-                        ""
-                    ]
+                    "steps": [""]
                 }
             ],
             "testCases": [
@@ -2395,19 +3339,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 },
                 {
@@ -2416,19 +3350,9 @@
                     "status": "Not Started",
                     "description": "",
                     "shared-preconditions": [""],
-                    "preconditions": [
-                        "",
-                        ""
-                    ],
-                    "steps": [
-                        "",
-                        "",
-                        "",
-                        ""
-                    ],
-                    "expected-results": [
-                        ""
-                    ],
+                    "preconditions": ["", ""],
+                    "steps": ["", "", "", ""],
+                    "expected-results": [""],
                     "actual-results": [""]
                 }
             ]
