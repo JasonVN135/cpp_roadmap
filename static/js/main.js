@@ -1,7 +1,10 @@
-import Manager from './manager.js';
+import Manager from './classes/manager.js';
+import { renderDashboard } from './render/dashboard-renderer.js';
 import {
     createProjectCard
 } from "./render/project-home-renderer.js";
+
+
 
 //document.addEventListener("DOMContentLoaded", function() {
     // Remove this line if you want persistent data instead of fresh data from json everytime
@@ -14,7 +17,16 @@ async function main() {
     const page = document.body.dataset.page;
     if (page === "home") {
         renderHomePage(manager);
+        manager.addEventListener("change", () => {
+            renderDashboard(manager);
+        })
+
+        // Initial dashboard render
+        renderDashboard(manager);
     }
+
+
+
 } 
 
 

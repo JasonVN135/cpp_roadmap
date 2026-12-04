@@ -1,8 +1,10 @@
 import Project from './project.js';
 
-export default class Manager {
+export default class Manager extends EventTarget {
 
     constructor(data = {}) {
+        super();
+        
         this.projects = (data.projects || []).map(
             (projectData) => new Project(projectData)
         );
@@ -60,4 +62,18 @@ export default class Manager {
         localStorage.setItem("managerState", JSON.stringify(this));
     }
     
+    notifyChange() {
+        this.save();
+        this.dispatchEvent(new Event("change"));
+    }
+
+    updateProjectStatus(projectId, status) {
+        const project = this.getProject(projectId);
+
+        if (!project) return;
+
+        project.status = status;
+
+        this.notifyChange();
+    }
 }
