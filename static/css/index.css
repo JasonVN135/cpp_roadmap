@@ -451,6 +451,84 @@
     color: var(--color-text-muted);
 }
 
+/* PROJECT TASKS */
+
+.project-card__tasks {
+    display:flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.project-card__task {
+    min-height: 50px;
+    width: 100%;
+    display: flex;
+    
+}
+
+.project-card__task-select {
+    background-color: var(--color-input);
+    margin-right: var(--spacing-sm);
+    color: var(--color-text-primary);
+    height: 50px;
+    padding: var(--spacing-3xs);
+    border-radius: 4px;
+    font: var(--typography-body-smallest);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease-in-out,
+        border-color 120ms ease-in-out,
+        color 120ms ease-in-out;
+}
+
+.project-card__task-select:focus-visible {
+    outline: 1px solid currentColor;
+}
+
+.project-card__task-select--complete {
+    color: var(--color-status-success);
+    background-color: hsla(var(--color-status-success-hsl), 0.15);
+    border: 1px solid var(--color-status-success)
+}
+
+.project-card__task-select option {
+    background-color: var(--color-input);
+}
+
+.project-card__task-select option[value="complete"] {
+    color: var(--color-status-success);
+}
+
+.project-card__task-select--in-progress {
+    color: var(--color-status-info);
+    background-color: hsla(var(--color-status-info-hsl), 0.15);
+    border: 1px solid var(--color-status-info)
+}
+
+.project-card__task-select option[value="in-progress"] {
+    color: var(--color-status-info);
+}
+
+
+.project-card__task-select--not-started {
+    color: var(--color-status-neutral);
+    background-color: hsla(var(--color-status-neutral-hsl), 0.15);
+    border: 1px solid var(--color-status-neutral)
+}
+
+.project-card__task-select option[value="not-started"] {
+    color: var(--color-status-neutral);
+}
+
+
+.project-card__task-info {
+    font: var(--typography-body-small);  
+}
+
+.project-card__task-id {
+    font-weight: bold;
+}
 
 /* PROJECT NAVIGATION */
 

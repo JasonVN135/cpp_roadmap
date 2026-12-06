@@ -64,12 +64,16 @@
           STATUS COLORS
        ===================== */
 
-    --color-status-neutral: #737373;
+    --color-status-neutral: hsl(0, 0%, 45%);
+    --color-status-neutral: hsl(0, 0%, 55%);
+    --color-status-neutral-hsl: 0, 0%, 45%;
 
-    --color-status-info: #3B82F6;
+    --color-status-info: hsl(217, 91%, 60%);
+    --color-status-info-light: hsl(217, 88%, 70%);
+    --color-status-info-hsl: 217, 91%, 60%;
 
-    --color-status-success: #22c55e;
-    --color-status-success-light: #3dda77;
+    --color-status-success: hsl(142, 71%, 45%);
+    --color-status-success-light: hsl(142, 68%, 55%);
     --color-status-success-hsl: 142, 71%, 45%;
 
     --color-status-danger: #EF4444;
