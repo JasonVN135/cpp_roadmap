@@ -18,34 +18,6 @@ export function createProjectCard(manager, project) {
     return projectElement;
 }
 
-function updateTask(select) {
-    // Remove previous status classes
-    select.classList.remove(
-        "project-card__task-select--complete",
-        "project-card__task-select--in-progress",
-        "project-card__task-select--not-started",
-    );
-
-    // Apply new status class
-    select.classList.add(`project-card__task-select--${select.value}`);
-
-    // Parent task element
-    const taskElement = select.closest(".project-card__task");
-    taskElement.classList.add("project-card__task--hide");
-    console.log(taskElement);
-
-    const handleTransitionEnd = (event) => {
-        if (event.propertyName !== "height") return;
-
-        taskElement.removeEventListener('transitionend', handleTransitionEnd);
-        taskElement.remove();
-    };
-
-    taskElement.addEventListener('transitionend', handleTransitionEnd);
-
-
-}
-
 /**
  * Create the entire project header
  *
@@ -250,7 +222,7 @@ function _createTasks(project, count) {
         project.status === "Complete" ? "No Upcoming Tasks" : "Upcoming Tasks";
     section.appendChild(header);
 
-    const tasks = _getTasks(project, count);
+    const tasks = project.getNextTask(count);
 
     tasks.forEach((task) => {
         section.appendChild(createTaskElement(task));
@@ -259,54 +231,6 @@ function _createTasks(project, count) {
     return section;
 }
 
-function _getTasks(project, count, exclude = []) {
-    const tasks = [];
-
-    // Helper: Alternate functional and technical tasks
-    function addAlternatingTasks(status) {
-        const functional = project.functionalRequirements.filter(
-            (entry) => entry.status === status && !exclude.includes(entry.id),
-        );
-
-        const technical = project.technicalRequirements.filter(
-            (entry) => entry.status === status && !exclude.includes(entry.id),
-        );
-
-        for (
-            let i = 0;
-            i < Math.max(functional.length, technical.length);
-            i++
-        ) {
-            if (functional[i]) tasks.push(functional[i]);
-            if (technical[i]) tasks.push(technical[i]);
-        }
-    }
-
-    // Helper: Add remaining task categories in order
-    function addRemainingTasks(status) {
-        const remaining = [
-            ...project.deliverables,
-            ...project.completionCriteria,
-            ...project.projectStandards,
-        ];
-
-        tasks.push(...remaining.filter((entry) => entry.status === status));
-    }
-
-    // 1. Functional / Technical - In Progress
-    addAlternatingTasks("In Progress");
-
-    // 2. Remaining categories - In Progress
-    addRemainingTasks("In Progress");
-
-    // 3. Functional / Technical - Not Started
-    addAlternatingTasks("Not Started");
-
-    // 4. Remaining categories - Not Started
-    addRemainingTasks("Not Started");
-
-    return tasks.slice(0, count);
-}
 
 
 function _createNavigation(project) {

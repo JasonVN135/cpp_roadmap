@@ -46,6 +46,9 @@ function updateTask(manager, select) {
     // Begin collapse animation
     taskElement.classList.add("project-card__task--hide");
 
+    // Populate next task, but hidden
+    populateNextTask(manager, projectId);
+
     const handleTransitionEnd = (event) => {
         // Only respond to height transition
         if (event.propertyName !== "height") return;
@@ -58,8 +61,6 @@ function updateTask(manager, select) {
         // Remove completed task
         taskElement.remove();
 
-        // Populate next task
-        populateNextTask(manager, projectId);
     };
 
     taskElement.addEventListener(
@@ -84,16 +85,21 @@ function populateNextTask(manager, projectId) {
         taskList.querySelectorAll(".project-card__task")
     ).map(task => task.dataset.taskId);
 
-    // Retrieve next task from manager
-    const nextTask = manager.getNextTask(
-        projectId,
-        displayedTaskIds
-    );
+    // Retrieve next task
+    const project = manager.getProject(projectId);
+    const nextTask = project.getNextTask(1, displayedTaskIds)[0];
 
     if (!nextTask) return;
 
     // Create and append new task
-    const taskElement = createTaskElement(nextTask);
+    const taskElement = createTaskElement(nextTask, true);
+
 
     taskList.appendChild(taskElement);
+
+    // Expand on next animation frame
+    requestAnimationFrame(() => {
+        taskElement.classList.remove("project-card__task--hide");
+    });
+
 }

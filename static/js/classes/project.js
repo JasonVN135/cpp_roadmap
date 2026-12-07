@@ -16,8 +16,6 @@ export default class Project {
         this.developmentNotes = data.developmentNotes;
         this.sharedPreconditions = data.sharedPreconditions;
         this.testCases = data.testCases;
-        
-
     }
 
     update() {
@@ -28,23 +26,36 @@ export default class Project {
         if (completeCount == reqCount) {
             this.status = "Complete";
             return;
-        }
-        else if (inProgressCount > 0) {
+        } else if (inProgressCount > 0) {
             this.status = "In Progress";
             return;
-        }
-        else {
+        } else {
             this.status = "Not Started";
             return;
         }
-        
+    }
 
+    getTask(taskId) {
+        const taskList = [
+            ...this.functionalRequirements,
+            ...this.technicalRequirements,
+            ...this.deliverables,
+            ...this.completionCriteria,
+            ...this.projectStandards,
+            ...this.stretchGoals,
+        ].filter((entry) => entry.id === taskId);
 
+        if (taskList.length === 1) {
+            return taskList[0];
+        }
+        return null;
     }
 
     // Method name (no function keyword needed)
     getRequirementCount() {
-        const count = this.getCoreRequirementCount() + Object.keys(this.projectStandards).length;
+        const count =
+            this.getCoreRequirementCount() +
+            Object.keys(this.projectStandards).length;
         return count;
     }
 
@@ -54,8 +65,8 @@ export default class Project {
             ...this.technicalRequirements,
             ...this.deliverables,
             ...this.completionCriteria,
-            ...this.projectStandards
-        ].filter(entry => entry.status === "In Progress").length;
+            ...this.projectStandards,
+        ].filter((entry) => entry.status === "In Progress").length;
         return inProgressCount;
     }
 
@@ -65,8 +76,8 @@ export default class Project {
             ...this.technicalRequirements,
             ...this.deliverables,
             ...this.completionCriteria,
-            ...this.projectStandards
-        ].filter(entry => entry.status === "Complete").length;
+            ...this.projectStandards,
+        ].filter((entry) => entry.status === "Complete").length;
         return completedCount;
     }
 
@@ -75,7 +86,7 @@ export default class Project {
             ...this.functionalRequirements,
             ...this.technicalRequirements,
             ...this.deliverables,
-            ...this.completionCriteria
+            ...this.completionCriteria,
         ].length;
         return count;
     }
@@ -85,8 +96,8 @@ export default class Project {
             ...this.functionalRequirements,
             ...this.technicalRequirements,
             ...this.deliverables,
-            ...this.completionCriteria
-        ].filter(entry => entry.status === "Complete").length;
+            ...this.completionCriteria,
+        ].filter((entry) => entry.status === "Complete").length;
         return completedCount;
     }
 
@@ -95,7 +106,9 @@ export default class Project {
     }
 
     getStretchGoalsCompleted() {
-        return Object.keys(this.stretchGoals).filter(entry => entry.status === "Complete").length;
+        return Object.keys(this.stretchGoals).filter(
+            (entry) => entry.status === "Complete",
+        ).length;
     }
 
     getTestCaseCount() {
@@ -103,7 +116,9 @@ export default class Project {
     }
 
     getTestCasesCompleted() {
-        return Object.keys(this.testCases).filter(entry => entry.status === "Complete").length;
+        return Object.keys(this.testCases).filter(
+            (entry) => entry.status === "Complete",
+        ).length;
     }
 
     getProjectStandardCount() {
@@ -111,7 +126,59 @@ export default class Project {
     }
 
     getProjectStandardsCompleted() {
-        return Object.keys(this.projectStandards).filter(entry => entry.status === "Complete").length; 
+        return Object.keys(this.projectStandards).filter(
+            (entry) => entry.status === "Complete",
+        ).length;
     }
 
+    getNextTask(count, exclude = []) {
+        const tasks = [];
+
+        // Helper: Alternate functional and technical tasks
+        const addAlternatingTasks = (status) => {
+            const functional = this.functionalRequirements.filter(
+                (entry) =>
+                    entry.status === status && !exclude.includes(entry.id),
+            );
+
+            const technical = this.technicalRequirements.filter(
+                (entry) =>
+                    entry.status === status && !exclude.includes(entry.id),
+            );
+
+            for (
+                let i = 0;
+                i < Math.max(functional.length, technical.length);
+                i++
+            ) {
+                if (functional[i]) tasks.push(functional[i]);
+                if (technical[i]) tasks.push(technical[i]);
+            }
+        }
+
+        // Helper: Add remaining task categories in order
+        const addRemainingTasks = (status) => {
+            const remaining = [
+                ...this.deliverables,
+                ...this.completionCriteria,
+                ...this.projectStandards,
+            ];
+
+            tasks.push(...remaining.filter((entry) => entry.status === status));
+        }
+
+        // 1. Functional / Technical - In Progress
+        addAlternatingTasks("In Progress");
+
+        // 2. Remaining categories - In Progress
+        addRemainingTasks("In Progress");
+
+        // 3. Functional / Technical - Not Started
+        addAlternatingTasks("Not Started");
+
+        // 4. Remaining categories - Not Started
+        addRemainingTasks("Not Started");
+
+        return tasks.slice(0, count);
+    }
 }

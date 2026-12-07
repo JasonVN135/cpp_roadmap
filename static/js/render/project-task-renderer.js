@@ -1,7 +1,11 @@
 
-export function createTaskElement(task) {
+export function createTaskElement(task, hide = false) {
     const taskElement = document.createElement("div");
     taskElement.className = "project-card__task";
+
+    if (hide) {
+        taskElement.classList.add("project-card__task--hide");
+    }
 
     // Store task ID for controller access
     taskElement.dataset.taskId = task.id;
@@ -35,6 +39,7 @@ export function createTaskElement(task) {
     infoElement.appendChild(descriptionElement);
 
     taskElement.appendChild(infoElement);
+
 
     return taskElement;
 }

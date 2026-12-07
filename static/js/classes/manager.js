@@ -67,13 +67,41 @@ export default class Manager extends EventTarget {
         this.dispatchEvent(new Event("change"));
     }
 
-    updateProjectStatus(projectId, status) {
+    getProject(projectId) {
+
+        const project = this.projects.find(
+            project => String(project.id) === String(projectId)
+        );
+
+        return project;
+    }
+
+
+    updateTaskStatus(projectId, taskId, status) {
         const project = this.getProject(projectId);
 
-        if (!project) return;
+        if (!project) return false;
 
-        project.status = status;
+        const statusMap = {
+            "complete": "Complete",
+            "in-progress": "In Progress",
+            "not-started": "Not Started"
+        }
 
+        const newStatus = statusMap[status];
+
+        if (!newStatus) return false;
+
+        const task = project.getTask(taskId);
+
+        if (!task) return false;
+
+        task.status = newStatus;
+        project.update();
         this.notifyChange();
+
+        return true;
     }
+
+    
 }

@@ -1,5 +1,10 @@
 import Manager from './classes/manager.js';
 import { renderDashboard } from './render/dashboard-renderer.js';
+
+import {
+    initializeProjectHomeController
+} from "./controllers/project-home-controller.js";
+
 import {
     createProjectCard
 } from "./render/project-home-renderer.js";
@@ -25,7 +30,7 @@ async function main() {
         renderDashboard(manager);
     }
 
-
+    initializeProjectHomeController(manager);
 
 } 
 
@@ -47,23 +52,3 @@ function renderHomePage(manager) {
 
 localStorage.removeItem("managerState");
 main();
-
-const taskSelects = document.querySelectorAll(
-    ".project-card__task-select"
-);
-
-taskSelects.forEach(select => {
-    select.addEventListener("change", () => {
-        // Remove previous status classes
-        select.classList.remove(
-            "project-card__task-select--complete",
-            "project-card__task-select--in-progress",
-            "project-card__task-select--not-started"
-        );
-
-        // Apply new status class
-        select.classList.add(
-            `project-card__task-select--${select.value}`
-        );
-    });
-});
