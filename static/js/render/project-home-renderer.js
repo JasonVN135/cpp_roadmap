@@ -12,8 +12,12 @@ export function createProjectCard(manager, project) {
 
     projectElement.appendChild(createProjectCardHeader(project));
     projectElement.appendChild(createProjectCardContent(manager, project));
-    
+
     return projectElement;
+}
+
+export function updateTask() {
+
 }
 
 /**
@@ -35,7 +39,7 @@ function createProjectCardHeader(project) {
         projectTitle.innerHTML = `Project ${project.id} - ${project.name}`;
     }
     projectHeader.appendChild(projectTitle);
-    
+
     const projectStatus = document.createElement("span");
     projectStatus.className = "project-card__status";
     if (project.status === "Complete") {
@@ -61,6 +65,7 @@ function createProjectCardContent(manager, project) {
     projectContent.appendChild(_createDescription(project));
     projectContent.appendChild(_createProgress(project));
     projectContent.appendChild(_createBreakdownStats(project));
+    projectContent.appendChild(_createTasks(project, 3));
     projectContent.appendChild(_createNavigation(project));
 
     return projectContent;
@@ -121,15 +126,15 @@ function _createProgress(project) {
     const requirementsCompleted = project.getRequirementsCompleted();
     requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount} Requirements`;
     progressHeading.appendChild(requirementSpan);
-    
+
     section.appendChild(progressHeading);
-    
+
     /* PROGRESS BAR */
     const progressBar = document.createElement("progress");
     progressBar.className = "project-card__progress-bar project-card__progress-bar--complete";
     progressBar.value = requirementsCompleted;
     progressBar.max = requirementCount;
-    
+
     section.appendChild(progressBar);
 
     return section;
@@ -189,6 +194,148 @@ function _createBreakdownStats(project) {
 
     return section;
 }
+
+function _createTasks(project, count) {
+    const section = document.createElement("section");
+    section.className = "project-card__tasks";
+    section.ariaLabel = "Project tasks";
+
+    const header = document.createElement("h2");
+    header.className = "dashboard__section-title";
+    header.innerHTML = (project.status === "Complete") ? "No Upcoming Tasks" : "Upcoming Tasks";
+    section.appendChild(header);
+
+    const tasks = _getTasks(project, count);
+    console.log(tasks);
+
+    tasks.forEach(task => {
+        section.appendChild(_createTaskElement(task));
+    })
+
+    return section;
+}
+
+function _getTasks(project, count) {
+    const tasks = [];
+
+    // Helper: Alternate functional and technical tasks
+    function addAlternatingTasks(status) {
+        const functional = project.functionalRequirements.filter(
+            entry => entry.status === status
+        );
+
+        const technical = project.technicalRequirements.filter(
+            entry => entry.status === status
+        );
+
+        for (let i = 0; i < Math.max(functional.length, technical.length); i++) {
+            if (functional[i]) tasks.push(functional[i]);
+            if (technical[i]) tasks.push(technical[i]);
+        }
+    }
+
+    // Helper: Add remaining task categories in order
+    function addRemainingTasks(status) {
+        const remaining = [
+            ...project.deliverables,
+            ...project.completionCriteria,
+            ...project.projectStandards
+        ];
+
+        tasks.push(
+            ...remaining.filter(entry => entry.status === status)
+        );
+    }
+
+    // 1. Functional / Technical - In Progress
+    addAlternatingTasks("In Progress");
+
+    // 2. Remaining categories - In Progress
+    addRemainingTasks("In Progress");
+
+    // 3. Functional / Technical - Not Started
+    addAlternatingTasks("Not Started");
+
+    // 4. Remaining categories - Not Started
+    addRemainingTasks("Not Started");
+
+    return tasks.slice(0, count);
+}
+
+
+function _createTaskElement(task) {
+
+    function createOption(value, inner) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.innerHTML = inner;
+        console.log(option);
+        return option;
+        
+    }
+
+    function setSelectValue(select, status) {
+        if (status === "Complete") {
+            select.value = "complete";
+            select.classList.add("project-card__task-select--complete");
+        }
+        else if (status === "In Progress") {
+            select.value = "in-progress";
+            select.classList.add("project-card__task-select--in-progress");
+        }
+        else {
+            select.value = "not-started";
+            select.classList.add("project-card__task-select--not-started");
+        }
+    }
+
+    const taskElement = document.createElement("div");
+    taskElement.className = "project-card__task";
+
+    const select = document.createElement("select");
+    select.className = "project-card__task-select";
+    
+    select.appendChild(createOption("complete", "Complete"));
+    select.appendChild(createOption("in-progress", "In Progress"));
+    select.appendChild(createOption("not-started", "Not Started"));
+
+    setSelectValue(select, task.status);
+
+    // Event Listener
+    select.addEventListener("change", () => {
+        // Remove previous status classes
+        select.classList.remove(
+            "project-card__task-select--complete",
+            "project-card__task-select--in-progress",
+            "project-card__task-select--not-started"
+        );
+
+        // Apply new status class
+        select.classList.add(
+            `project-card__task-select--${select.value}`
+        );
+    });
+
+    taskElement.appendChild(select);
+
+    const infoElement = document.createElement("div");
+    infoElement.className = "project-card__task-info";
+
+    const idElement = document.createElement("p");
+    idElement.className = "project-card__task-id";
+    idElement.innerHTML = task.id;
+    infoElement.appendChild(idElement);
+
+    const descriptionElement = document.createElement("p");
+    descriptionElement.className = "project-card__task-description";
+    descriptionElement.innerHTML = task.name;
+    infoElement.appendChild(descriptionElement);
+
+    taskElement.appendChild(infoElement);
+
+    return taskElement;
+}
+
 
 function _createNavigation(project) {
     const section = document.createElement("section");

@@ -49,13 +49,14 @@ export default class Project {
     }
 
     getRequirementInProgressCount() {
-        const completedCount = [
+        const inProgressCount = [
             ...this.functionalRequirements,
             ...this.technicalRequirements,
             ...this.deliverables,
             ...this.completionCriteria,
             ...this.projectStandards
         ].filter(entry => entry.status === "In Progress").length;
+        return inProgressCount;
     }
 
     getRequirementsCompleted() {
