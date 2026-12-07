@@ -1,6 +1,8 @@
+import { createTaskElement } from "./project-task-renderer.js";
+
 /**
  * Create the entire Project Card Element
- * 
+ *
  * @param {*} manager The manager to retrieve specific data
  * @param {*} project The project to create a card on
  * @returns The HTML element for the entire project card
@@ -16,13 +18,37 @@ export function createProjectCard(manager, project) {
     return projectElement;
 }
 
-export function updateTask() {
+function updateTask(select) {
+    // Remove previous status classes
+    select.classList.remove(
+        "project-card__task-select--complete",
+        "project-card__task-select--in-progress",
+        "project-card__task-select--not-started",
+    );
+
+    // Apply new status class
+    select.classList.add(`project-card__task-select--${select.value}`);
+
+    // Parent task element
+    const taskElement = select.closest(".project-card__task");
+    taskElement.classList.add("project-card__task--hide");
+    console.log(taskElement);
+
+    const handleTransitionEnd = (event) => {
+        if (event.propertyName !== "height") return;
+
+        taskElement.removeEventListener('transitionend', handleTransitionEnd);
+        taskElement.remove();
+    };
+
+    taskElement.addEventListener('transitionend', handleTransitionEnd);
+
 
 }
 
 /**
  * Create the entire project header
- * 
+ *
  * @param {*} project The project element
  * @returns The HTML element for the header
  */
@@ -34,8 +60,7 @@ function createProjectCardHeader(project) {
     projectTitle.className = "project-card__title";
     if (project.id <= 9) {
         projectTitle.innerHTML = `Project 0${project.id} - ${project.name}`;
-    }
-    else {
+    } else {
         projectTitle.innerHTML = `Project ${project.id} - ${project.name}`;
     }
     projectHeader.appendChild(projectTitle);
@@ -69,12 +94,11 @@ function createProjectCardContent(manager, project) {
     projectContent.appendChild(_createNavigation(project));
 
     return projectContent;
-
 }
 
 /**
  * Create the subtitle element for the project content
- * 
+ *
  * @param {*} manager The Manager instance to retrieve Phase data
  * @param {*} project The Project instance
  * @returns The subtitle element for the project content
@@ -92,7 +116,7 @@ function _createSubtitle(manager, project) {
 
 /**
  * Create the description element for the project content
- * 
+ *
  * @param {*} project The project instance to retrieve the description from
  * @returns The description element for the project content
  */
@@ -101,12 +125,12 @@ function _createDescription(project) {
     description.className = "project-card__description";
     description.innerHTML = project.objective;
 
-    return description
+    return description;
 }
 
 /**
  * Create the project progress section for the project content
- * 
+ *
  * @param {*} project The project instance to retrieve the progress content from
  * @returns The progress section element for the project content
  */
@@ -131,7 +155,8 @@ function _createProgress(project) {
 
     /* PROGRESS BAR */
     const progressBar = document.createElement("progress");
-    progressBar.className = "project-card__progress-bar project-card__progress-bar--complete";
+    progressBar.className =
+        "project-card__progress-bar project-card__progress-bar--complete";
     progressBar.value = requirementsCompleted;
     progressBar.max = requirementCount;
 
@@ -141,7 +166,6 @@ function _createProgress(project) {
 }
 
 function _createBreakdownStats(project) {
-
     function _createStat(statType, labelText, completed, total) {
         const stat = document.createElement("article");
         stat.className = `project-card__breakdown-stat project-card__breakdown-stat--${statType}`;
@@ -171,25 +195,45 @@ function _createBreakdownStats(project) {
     /* Core Requirements */
     const coreCompleted = project.getCoreRequirementsCompleted();
     const coreCount = project.getCoreRequirementCount();
-    const statsCore = _createStat("core", "Core Requirements", coreCompleted, coreCount);
+    const statsCore = _createStat(
+        "core",
+        "Core Requirements",
+        coreCompleted,
+        coreCount,
+    );
     section.appendChild(statsCore);
 
     /* Stretch Goals */
     const stretchCompleted = project.getStretchGoalsCompleted();
     const stretchCount = project.getStretchGoalCount();
-    const statsStretch = _createStat("stretch", "Stretch Goals", stretchCompleted, stretchCount);
+    const statsStretch = _createStat(
+        "stretch",
+        "Stretch Goals",
+        stretchCompleted,
+        stretchCount,
+    );
     section.appendChild(statsStretch);
 
     /* Test Cases */
     const testsCompleted = project.getTestCasesCompleted();
     const testsCount = project.getTestCaseCount();
-    const statsTest = _createStat("test", "Test Cases", testsCompleted, testsCount);
+    const statsTest = _createStat(
+        "test",
+        "Test Cases",
+        testsCompleted,
+        testsCount,
+    );
     section.appendChild(statsTest);
 
     /* Project Standards */
     const standardsCompleted = project.getProjectStandardsCompleted();
     const standardsCount = project.getProjectStandardCount();
-    const statsStandards = _createStat("standards", "Project Standards", standardsCompleted, standardsCount);
+    const statsStandards = _createStat(
+        "standards",
+        "Project Standards",
+        standardsCompleted,
+        standardsCount,
+    );
     section.appendChild(statsStandards);
 
     return section;
@@ -202,33 +246,37 @@ function _createTasks(project, count) {
 
     const header = document.createElement("h2");
     header.className = "dashboard__section-title";
-    header.innerHTML = (project.status === "Complete") ? "No Upcoming Tasks" : "Upcoming Tasks";
+    header.innerHTML =
+        project.status === "Complete" ? "No Upcoming Tasks" : "Upcoming Tasks";
     section.appendChild(header);
 
     const tasks = _getTasks(project, count);
-    console.log(tasks);
 
-    tasks.forEach(task => {
-        section.appendChild(_createTaskElement(task));
-    })
+    tasks.forEach((task) => {
+        section.appendChild(createTaskElement(task));
+    });
 
     return section;
 }
 
-function _getTasks(project, count) {
+function _getTasks(project, count, exclude = []) {
     const tasks = [];
 
     // Helper: Alternate functional and technical tasks
     function addAlternatingTasks(status) {
         const functional = project.functionalRequirements.filter(
-            entry => entry.status === status
+            (entry) => entry.status === status && !exclude.includes(entry.id),
         );
 
         const technical = project.technicalRequirements.filter(
-            entry => entry.status === status
+            (entry) => entry.status === status && !exclude.includes(entry.id),
         );
 
-        for (let i = 0; i < Math.max(functional.length, technical.length); i++) {
+        for (
+            let i = 0;
+            i < Math.max(functional.length, technical.length);
+            i++
+        ) {
             if (functional[i]) tasks.push(functional[i]);
             if (technical[i]) tasks.push(technical[i]);
         }
@@ -239,12 +287,10 @@ function _getTasks(project, count) {
         const remaining = [
             ...project.deliverables,
             ...project.completionCriteria,
-            ...project.projectStandards
+            ...project.projectStandards,
         ];
 
-        tasks.push(
-            ...remaining.filter(entry => entry.status === status)
-        );
+        tasks.push(...remaining.filter((entry) => entry.status === status));
     }
 
     // 1. Functional / Technical - In Progress
@@ -260,80 +306,6 @@ function _getTasks(project, count) {
     addRemainingTasks("Not Started");
 
     return tasks.slice(0, count);
-}
-
-
-function _createTaskElement(task) {
-
-    function createOption(value, inner) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.innerHTML = inner;
-        console.log(option);
-        return option;
-        
-    }
-
-    function setSelectValue(select, status) {
-        if (status === "Complete") {
-            select.value = "complete";
-            select.classList.add("project-card__task-select--complete");
-        }
-        else if (status === "In Progress") {
-            select.value = "in-progress";
-            select.classList.add("project-card__task-select--in-progress");
-        }
-        else {
-            select.value = "not-started";
-            select.classList.add("project-card__task-select--not-started");
-        }
-    }
-
-    const taskElement = document.createElement("div");
-    taskElement.className = "project-card__task";
-
-    const select = document.createElement("select");
-    select.className = "project-card__task-select";
-    
-    select.appendChild(createOption("complete", "Complete"));
-    select.appendChild(createOption("in-progress", "In Progress"));
-    select.appendChild(createOption("not-started", "Not Started"));
-
-    setSelectValue(select, task.status);
-
-    // Event Listener
-    select.addEventListener("change", () => {
-        // Remove previous status classes
-        select.classList.remove(
-            "project-card__task-select--complete",
-            "project-card__task-select--in-progress",
-            "project-card__task-select--not-started"
-        );
-
-        // Apply new status class
-        select.classList.add(
-            `project-card__task-select--${select.value}`
-        );
-    });
-
-    taskElement.appendChild(select);
-
-    const infoElement = document.createElement("div");
-    infoElement.className = "project-card__task-info";
-
-    const idElement = document.createElement("p");
-    idElement.className = "project-card__task-id";
-    idElement.innerHTML = task.id;
-    infoElement.appendChild(idElement);
-
-    const descriptionElement = document.createElement("p");
-    descriptionElement.className = "project-card__task-description";
-    descriptionElement.innerHTML = task.name;
-    infoElement.appendChild(descriptionElement);
-
-    taskElement.appendChild(infoElement);
-
-    return taskElement;
 }
 
 
