@@ -126,11 +126,17 @@ function _createProgress(project) {
     section.appendChild(progressHeading);
 
     /* PROGRESS BAR */
-    const progressBar = document.createElement("progress");
-    progressBar.className =
-        "project-card__progress-bar project-card__progress-bar--complete";
-    progressBar.value = requirementsCompleted;
-    progressBar.max = requirementCount;
+    const progressBar = document.createElement("div");
+    progressBar.className = "project-card__progress-bar";
+    progressBar.setAttribute("role", "progressbar");
+    progressBar.setAttribute("aria-valuenow", requirementsCompleted);
+    progressBar.setAttribute("aria-valuemin", 0);
+    progressBar.setAttribute("aria-valuemax", requirementCount);
+
+    const progressFill = document.createElement("div");
+    progressFill.className = "project-card__progress-bar-fill";
+    progressFill.style.width = ((requirementsCompleted / requirementCount) * 100) + '%';
+    progressBar.appendChild(progressFill);
 
     section.appendChild(progressBar);
 
@@ -175,16 +181,16 @@ function _createBreakdownStats(project) {
     );
     section.appendChild(statsCore);
 
-    /* Stretch Goals */
-    const stretchCompleted = project.getStretchGoalsCompleted();
-    const stretchCount = project.getStretchGoalCount();
-    const statsStretch = _createStat(
-        "stretch",
-        "Stretch Goals",
-        stretchCompleted,
-        stretchCount,
+    /* Project Standards */
+    const standardsCompleted = project.getProjectStandardsCompleted();
+    const standardsCount = project.getProjectStandardCount();
+    const statsStandards = _createStat(
+        "standards",
+        "Project Standards",
+        standardsCompleted,
+        standardsCount,
     );
-    section.appendChild(statsStretch);
+    section.appendChild(statsStandards);
 
     /* Test Cases */
     const testsCompleted = project.getTestCasesCompleted();
@@ -197,16 +203,17 @@ function _createBreakdownStats(project) {
     );
     section.appendChild(statsTest);
 
-    /* Project Standards */
-    const standardsCompleted = project.getProjectStandardsCompleted();
-    const standardsCount = project.getProjectStandardCount();
-    const statsStandards = _createStat(
-        "standards",
-        "Project Standards",
-        standardsCompleted,
-        standardsCount,
+    /* Stretch Goals */
+    const stretchCompleted = project.getStretchGoalsCompleted();
+    const stretchCount = project.getStretchGoalCount();
+    const statsStretch = _createStat(
+        "stretch",
+        "Stretch Goals",
+        stretchCompleted,
+        stretchCount,
     );
-    section.appendChild(statsStandards);
+    section.appendChild(statsStretch);
+
 
     return section;
 }

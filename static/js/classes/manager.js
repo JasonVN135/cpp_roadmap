@@ -103,5 +103,21 @@ export default class Manager extends EventTarget {
         return true;
     }
 
+    getMandatoryTaskCount() {
+        return this.projects.reduce((sum, item) => sum + item.getRequirementCount(), 0);
+    }
+
+    getMandatoryTasksCompleted() {
+        return this.projects.reduce((sum, item) => sum + item.getRequirementsCompleted(), 0);
+    }
+
+    getStretchGoalCount() {
+        return this.projects.reduce((sum, item) => sum + item.getStretchGoalCount(), 0);
+    }
+
+    getStretchGoalsCompleted() {
+        return this.projects.reduce((sum, item) => sum + item.getStretchGoalsCompleted(), 0);
+    }
+
     
 }

@@ -1,6 +1,6 @@
 
 import { createTaskElement } from "../render/project-task-renderer.js";
-
+import { renderDashboard } from "../render/dashboard-renderer.js";
 
 export function initializeProjectHomeController(manager) {
     const projects = document.querySelector("#projects");
@@ -14,6 +14,8 @@ export function initializeProjectHomeController(manager) {
         if (!select) return;
 
         updateTask(manager, select);
+        updateProjectCard(manager, select);
+        renderDashboard(manager);
     });
 }
 
@@ -102,4 +104,73 @@ function populateNextTask(manager, projectId) {
         taskElement.classList.remove("project-card__task--hide");
     });
 
+}
+
+function updateProjectCard(manager, select) {
+    const projectElement = select.closest(".project-card");
+    const taskElement = select.closest(".project-card__task");
+    const projectId = projectElement.id.replace("project-", "");
+    const project = manager.getProject(projectId);
+    const taskId = taskElement.dataset.taskId;
+    
+    // Overall Progress
+    const heading = projectElement.querySelector(".project-card__progress-heading");
+    const requirementSpan = heading.querySelector("span");
+    const requirementCount = project.getRequirementCount();
+    const requirementsCompleted = project.getRequirementsCompleted();
+    requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount} Requirements`;
+
+    const projectBarFill = projectElement.querySelector(".project-card__progress-bar-fill");
+    projectBarFill.style.width = ((requirementsCompleted / requirementCount) * 100) + '%';
+
+    // Breakdown Stats
+    const breakdownSection = projectElement.querySelector(".project-card__breakdown-stats");
+
+    if (taskId.includes("FR") || taskId.includes("TR") || taskId.includes("DE") || taskId.includes("CC")) {
+        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--core");
+        const valueField = statField.querySelector(".project__breakdown-value")
+        valueField.innerHTML = `${project.getCoreRequirementsCompleted()} / ${project.getCoreRequirementCount()}`;
+    }
+    else if (taskId.includes("PS")) {
+        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--standards");
+        const valueField = statField.querySelector(".project__breakdown-value")
+        valueField.innerHTML = `${project.getProjectStandardsCompleted()} / ${project.getProjectStandardCount()}`;
+    }
+    else if (taskId.includes("SG")) {
+        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--stretch");
+        const valueField = statField.querySelector(".project__breakdown-value")
+        valueField.innerHTML = `${project.getStretchGoalsCompleted()} / ${project.getStretchGoalCount()}`;
+    }
+
+    // Project Status Badge
+    const projectStatusElement = projectElement.querySelector(".project-card__status");
+    const status = project.status;
+
+
+    if (status === "Complete") {
+        projectStatusElement.className = "project-card__status project-card__status--complete";
+        projectStatusElement.innerHTML = "Complete";
+    }
+    else if (status === "In Progress") {
+        projectStatusElement.className = "project-card__status project-card__status--in-progress";
+        projectStatusElement.innerHTML = "In Progress";
+    }
+    else {
+        projectStatusElement.className = "project-card__status project-card__status--not-started";
+        projectStatusElement.innerHTML = "Not Started";
+    }
+    
+
+}
+
+function updateDashboard(manager) {
+    const dashboard = document.getElementById("dashboard");
+    
+    // Projects completed
+
+    // Project breakdown
+
+    // Mandatory Requirements
+
+    // Stretch goals
 }

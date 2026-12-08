@@ -3,7 +3,7 @@
         {
             "id": 1,
             "name": "Command-Line Task Manager",
-            "status": "Complete",
+            "status": "Not Started",
             "difficulty": "Beginner",
             "duration": "2-4 Days",
             "phase": "1",
@@ -20,62 +20,62 @@
                 {
                     "id": "FR01",
                     "name": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
-                    "status": "Complete"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR02",
                     "name": "Allow users to create a task with a name and description.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR03",
                     "name": "Automatically assign a unique ID to each task.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR04",
                     "name": "Prevent empty or whitespace-only task names.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR05",
                     "name": "Display all tasks with their ID, name, description, and completion status.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR06",
                     "name": "Mark a task as completed using its ID.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR07",
                     "name": "Prevent already-completed tasks from being completed again without an appropriate message.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR08",
                     "name": "Delete a task using its ID.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR09",
                     "name": "Display an appropriate message when a requested task does not exist.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR10",
                     "name": "Handle invalid menu selections without crashing.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR11",
                     "name": "Support task descriptions containing spaces.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 },
                 {
                     "id": "FR12",
                     "name": "Continue displaying the menu until the user chooses Exit.",
-                    "status": "In Progress"
+                    "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
@@ -158,7 +158,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -265,7 +265,7 @@
         {
             "id": 2,
             "name": "Contact Book with File Storage",
-            "status": "In Progress",
+            "status": "Not Started",
             "difficulty": "Beginner",
             "duration": "3-5 Days",
             "phase": "1",
@@ -321,7 +321,7 @@
                 },
                 {
                     "id": "FR09",
-                    "name": "[ ] Validate email and phone-number input.",
+                    "name": "Validate email and phone-number input.",
                     "status": "Not Started"
                 },
                 {
@@ -331,7 +331,7 @@
                 },
                 {
                     "id": "FR11",
-                    "name": "[ ] Sort contacts alphabetically by last name.",
+                    "name": "Sort contacts alphabetically by last name.",
                     "status": "Not Started"
                 },
                 {
@@ -420,7 +420,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -677,7 +677,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -938,7 +938,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -1206,7 +1206,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -1479,7 +1479,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -1767,7 +1767,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -2055,7 +2055,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -2323,7 +2323,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -2611,7 +2611,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -2909,7 +2909,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"
@@ -3234,7 +3234,7 @@
                     "status": "Not Started"
                 },
                 {
-                    "id": "PS02",
+                    "id": "PS03",
                     "name": "Build system",
                     "description": "CMake for projects once dependencies and multiple source files become relevant",
                     "status": "Not Started"

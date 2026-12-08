@@ -120,18 +120,32 @@
     color: var(--color-text-muted);
 }
 
+
 .dashboard__progress-bar {
     appearance: none;
     -webkit-appearance: none;
 
     width: 100%;
     height: 10px;
+    background-color: var(--color-black-lightest);
 
     overflow: hidden;
     border: none;
     border-radius: 999px;
+}
 
-    background-color: var(--color-black-lightest);
+.dashboard__progress-bar--complete .dashboard__progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-status-success);
+    transition: width 0.4s ease-in-out;
+    width: 0%;
+}
+
+.dashboard__progress-bar--progress .dashboard__progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-status-info);
+    transition: width 0.4s ease-in-out;
+    width: 0%;
 }
 
 /* Chromium / Safari */
@@ -141,24 +155,24 @@
     border-radius: 999px;
 }
 
-.dashboard__progress-bar--complete::-webkit-progress-value {
+.dashboard__progress-bar--complete .dashboard__progress-bar-fill::-webkit-progress-value {
     background-color: var(--color-status-success);
     border-radius: 999px;
 }
 
-.dashboard__progress-bar--progress::-webkit-progress-value {
+.dashboard__progress-bar--progress .dashboard__progress-bar-fill::-webkit-progress-value {
     background-color: var(--color-status-info);
     border-radius: 999px;
 }
 
 /* Firefox */
 
-.dashboard__progress-bar--complete::-moz-progress-bar {
+.dashboard__progress-bar--complete .dashboard__progress-bar-fill::-moz-progress-bar {
     background-color: var(--color-status-success);
     border-radius: 999px;
 }
 
-.dashboard__progress-bar--progress::-moz-progress-bar {
+.dashboard__progress-bar--progress .dashboard__progress-bar-fill::-moz-progress-bar {
     background-color: var(--color-status-info);
     border-radius: 999px;
 }
@@ -391,12 +405,18 @@
 
     width: 100%;
     height: 10px;
+    background-color: var(--color-black-lightest);
 
     overflow: hidden;
     border: none;
     border-radius: 999px;
+}
 
-    background-color: var(--color-black-lightest);
+.project-card__progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-status-success);
+    transition: width 0.4s ease-in-out;
+    width: 40%;
 }
 
 /* Chromium / Safari */
@@ -406,25 +426,20 @@
     border-radius: 999px;
 }
 
-.project-card__progress-bar--complete::-webkit-progress-value {
+.project-card__progress-bar-fill::-webkit-progress-value {
     background-color: var(--color-status-success);
-    border-radius: 999px;
-}
-
-.project-card__progress-bar--progress::-webkit-progress-value {
-    background-color: var(--color-status-info);
     border-radius: 999px;
 }
 
 /* Firefox */
 
-.project-card__progress-bar--complete::-moz-progress-bar {
-    background-color: var(--color-status-success);
+.project-card__progress-bar::-moz-progress-bar {
+    background-color: var(--color-black-lightest);
     border-radius: 999px;
 }
 
-.project-card__progress-bar--progress::-moz-progress-bar {
-    background-color: var(--color-status-info);
+.project-card__progress-bar-fill::-moz-progress-bar {
+    background-color: var(--color-status-success);
     border-radius: 999px;
 }
 

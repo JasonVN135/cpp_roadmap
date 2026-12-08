@@ -26,7 +26,7 @@ export default class Project {
         if (completeCount == reqCount) {
             this.status = "Complete";
             return;
-        } else if (inProgressCount > 0) {
+        } else if (completeCount + inProgressCount > 0) {
             this.status = "In Progress";
             return;
         } else {
@@ -106,7 +106,7 @@ export default class Project {
     }
 
     getStretchGoalsCompleted() {
-        return Object.keys(this.stretchGoals).filter(
+        return this.stretchGoals.filter(
             (entry) => entry.status === "Complete",
         ).length;
     }
@@ -116,7 +116,7 @@ export default class Project {
     }
 
     getTestCasesCompleted() {
-        return Object.keys(this.testCases).filter(
+        return this.testCases.filter(
             (entry) => entry.status === "Complete",
         ).length;
     }
@@ -126,8 +126,8 @@ export default class Project {
     }
 
     getProjectStandardsCompleted() {
-        return Object.keys(this.projectStandards).filter(
-            (entry) => entry.status === "Complete",
+        return this.projectStandards.filter(
+            (entry) => entry.status === "Complete"
         ).length;
     }
 
@@ -146,15 +146,26 @@ export default class Project {
                     entry.status === status && !exclude.includes(entry.id),
             );
 
-            for (
-                let i = 0;
-                i < Math.max(functional.length, technical.length);
-                i++
-            ) {
-                if (functional[i]) tasks.push(functional[i]);
-                if (technical[i]) tasks.push(technical[i]);
+            for (let i = 0; i < Math.max(functional.length, technical.length); i++) {
+                if (functional.length > technical.length) {
+                    if (functional[i]) {
+                        tasks.push(functional[i])
+                        };
+                    if (technical[i]) {
+                        tasks.push(technical[i]);
+                    }
+                }
+                else {
+                    if (technical[i]) {
+                        tasks.push(technical[i])
+                        };
+                    if (functional[i]) {
+                        tasks.push(functional[i]);
+                    }
+                }
             }
-        }
+        };
+
 
         // Helper: Add remaining task categories in order
         const addRemainingTasks = (status) => {
@@ -162,10 +173,13 @@ export default class Project {
                 ...this.deliverables,
                 ...this.completionCriteria,
                 ...this.projectStandards,
+                ...this.stretchGoals
             ];
 
-            tasks.push(...remaining.filter((entry) => entry.status === status));
-        }
+            tasks.push(...remaining.filter((entry) => (
+                entry.status === status && !exclude.includes(entry.id)
+            )));
+        };
 
         // 1. Functional / Technical - In Progress
         addAlternatingTasks("In Progress");
