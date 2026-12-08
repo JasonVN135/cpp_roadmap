@@ -1,11 +1,13 @@
 import { createTaskElement } from "./project-task-renderer.js";
+/** @import {Manager} from "../classes/manager.js" */
+/** @import {Project} from "../classes/project.js" */
 
 /**
  * Create the entire Project Card Element
  *
- * @param {*} manager The manager to retrieve specific data
- * @param {*} project The project to create a card on
- * @returns The HTML element for the entire project card
+ * @param {Manager} manager The manager to retrieve specific data
+ * @param {Project} project The project to create a card on
+ * @returns {HTMLElement} The HTML element for the entire project card
  */
 export function createProjectCard(manager, project) {
     const projectElement = document.createElement("article");
@@ -21,8 +23,8 @@ export function createProjectCard(manager, project) {
 /**
  * Create the entire project header
  *
- * @param {*} project The project element
- * @returns The HTML element for the header
+ * @param {Project} project The project element
+ * @returns {HTMLHeadingElement} The HTML element for the header
  */
 function createProjectCardHeader(project) {
     const projectHeader = document.createElement("header");
@@ -54,6 +56,13 @@ function createProjectCardHeader(project) {
     return projectHeader;
 }
 
+/**
+ * Create the main body of the project bard.
+ * 
+ * @param {Manager} manager The manager to pull additonal data from
+ * @param {Project} project The project used to retrieve data the element is based on
+ * @returns {HTMLDivElement} The Project Card Content element.
+ */
 function createProjectCardContent(manager, project) {
     const projectContent = document.createElement("div");
     projectContent.className = "project-card__content";
@@ -69,11 +78,11 @@ function createProjectCardContent(manager, project) {
 }
 
 /**
- * Create the subtitle element for the project content
+ * Create the subtitle element for the project content.
  *
- * @param {*} manager The Manager instance to retrieve Phase data
- * @param {*} project The Project instance
- * @returns The subtitle element for the project content
+ * @param {Manager} manager The Manager instance to retrieve Phase data
+ * @param {Project} project The Project instance
+ * @returns {HTMLParagraphElement} The subtitle element for the project content
  */
 function _createSubtitle(manager, project) {
     const subtitle = document.createElement("p");
@@ -81,16 +90,17 @@ function _createSubtitle(manager, project) {
 
     // Retrieve phase here.
     const phaseData = manager.phases[project.phase];
+
     subtitle.innerHTML = phaseData.name;
 
     return subtitle;
 }
 
 /**
- * Create the description element for the project content
+ * Create the description element for the project content.
  *
- * @param {*} project The project instance to retrieve the description from
- * @returns The description element for the project content
+ * @param {Project} project The project instance to retrieve the description from
+ * @returns {HTMLParagraphElement} The description element for the project content
  */
 function _createDescription(project) {
     const description = document.createElement("p");
@@ -101,10 +111,10 @@ function _createDescription(project) {
 }
 
 /**
- * Create the project progress section for the project content
+ * Create the project progress section for the project content.
  *
- * @param {*} project The project instance to retrieve the progress content from
- * @returns The progress section element for the project content
+ * @param {Project} project The project instance to retrieve the progress content from
+ * @returns {HTMLElement} The progress section element for the project content
  */
 function _createProgress(project) {
     const section = document.createElement("section");
@@ -143,6 +153,12 @@ function _createProgress(project) {
     return section;
 }
 
+/**
+ * Create the project breakdown stats section for the project content.
+ *
+ * @param {Project} project The project instance to retrieve the project's breakdown stats from
+ * @returns {HTMLElement} The project breakdown stat section element for the project content
+ */
 function _createBreakdownStats(project) {
     function _createStat(statType, labelText, completed, total) {
         const stat = document.createElement("article");
@@ -218,6 +234,13 @@ function _createBreakdownStats(project) {
     return section;
 }
 
+/**
+ * Create the tasks section for the Project Content section.
+ * 
+ * @param {Project} project The project to create tasks for
+ * @param {number} count The number of tasks to create
+ * @returns {HTMLElement} The Tasks Section Element of the Project Content 
+ */
 function _createTasks(project, count) {
     const section = document.createElement("section");
     section.className = "project-card__tasks";
@@ -239,7 +262,12 @@ function _createTasks(project, count) {
 }
 
 
-
+/**
+ * Create the navigation section element for the project content which is used to navigate to full view of the project.
+ * 
+ * @param {Project} project The project to create the navigation for 
+ * @returns {HTMLElement} The navigation section element for the project
+ */
 function _createNavigation(project) {
     const section = document.createElement("section");
     section.ariaLabel = "Project navigation";

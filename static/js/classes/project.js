@@ -1,4 +1,13 @@
+/**
+ * Represents a project in the curriculum
+ */
 export default class Project {
+
+    /**
+     * Create a new project.
+     * 
+     * @param {Object<string, Object>} data Data contain information about the project
+     */
     constructor(data = {}) {
         this.id = data.id;
         this.name = data.name;

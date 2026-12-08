@@ -11,12 +11,13 @@ import {
 
 
 
-//document.addEventListener("DOMContentLoaded", function() {
-    // Remove this line if you want persistent data instead of fresh data from json everytime
-//    localStorage.removeItem("managerState");
-//    loadManager();
-//})
+document.addEventListener("DOMContentLoaded", function() {
+    main();
+})
 
+/**
+ * Main function. Is called whenever the page is refreshed.
+ */
 async function main() {
     const manager = await loadManager();
     const page = document.body.dataset.page;
@@ -34,7 +35,11 @@ async function main() {
 
 } 
 
-
+/**
+ * Load the manager and calls it to be initialized
+ * 
+ * @returns The manager object
+ */
 async function loadManager() {
     const manager = Manager.getInstance();
     await manager.initialize();
@@ -42,6 +47,11 @@ async function loadManager() {
     return manager;
 }
 
+/**
+ * Render the home page by populating all of the project cards.
+ * 
+ * @param {Manager} manager 
+ */
 function renderHomePage(manager) {
     const projectListDiv = document.querySelector(".projects__list");
     
@@ -49,6 +59,3 @@ function renderHomePage(manager) {
         projectListDiv.appendChild(createProjectCard(manager, project));
     });
 }
-
-localStorage.removeItem("managerState");
-main();

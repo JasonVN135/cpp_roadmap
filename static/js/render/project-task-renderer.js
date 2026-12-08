@@ -1,5 +1,13 @@
 
+/**
+ * Create the entire project task element, including select and description.
+ * 
+ * @param {Object<string, string>} task The task data
+ * @param {boolean} hide Boolean to create the element hidden or not 
+ * @returns The project task HTML element
+ */
 export function createTaskElement(task, hide = false) {
+    console.log(task);
     const taskElement = document.createElement("div");
     taskElement.className = "project-card__task";
 
@@ -44,6 +52,14 @@ export function createTaskElement(task, hide = false) {
     return taskElement;
 }
 
+/**
+ * 
+ * Create an individual option element for the select.
+ * 
+ * @param {string} value The value of the option
+ * @param {string} text The displayed text
+ * @returns 
+ */
 function createOption(value, text) {
     const option = document.createElement("option");
     option.value = value;
@@ -51,6 +67,12 @@ function createOption(value, text) {
     return option;
 }
 
+/**
+ * Update the task's select element to a new status, with correct value and class.
+ * 
+ * @param {HTMLSelectElement} select the select element
+ * @param {string} status the status of the Task's status Data, not the HTML value
+ */
 function setSelectValue(select, status) {
     if (status === "Complete") {
         select.value = "complete";

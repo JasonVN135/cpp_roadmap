@@ -9,11 +9,7 @@ export default class Manager extends EventTarget {
             (projectData) => new Project(projectData)
         );
 
-        this.phases = Object.fromEntries(
-            (data.curriculumPhases || []).map(
-                phase => [phase.id, phase]
-            )
-        );
+        this.phases = data.phases;
     }
 
     // Singleton pattern, retrive the instance of the Manager.
