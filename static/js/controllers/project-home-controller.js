@@ -49,8 +49,13 @@ function updateTask(manager, select) {
     taskElement.classList.add("project-card__task--hide");
 
     // Populate next task, but hidden
-    populateNextTask(manager, projectId);
-
+    const taskList = projectElement.querySelector(".project-card__tasks");
+    const displayedTaskIds = Array.from(
+        taskList.querySelectorAll(".project-card__task")
+    ).map(task => task.dataset.taskId);
+    
+    populateNextTask(manager, projectId, displayedTaskIds, 1);
+    
     const handleTransitionEnd = (event) => {
         // Only respond to height transition
         if (event.propertyName !== "height") return;
@@ -73,37 +78,55 @@ function updateTask(manager, select) {
 
 
 // Retrieves and displays the next available task
-function populateNextTask(manager, projectId) {
-    const projectElement = document.querySelector(
-        `#project-${projectId}`
-    );
-
-    const taskList = projectElement.querySelector(
-        ".project-card__tasks"
-    );
-
-    // Get IDs of tasks currently displayed
-    const displayedTaskIds = Array.from(
-        taskList.querySelectorAll(".project-card__task")
-    ).map(task => task.dataset.taskId);
+function populateNextTask(manager, projectId, excludeIds = [], count = 1) {
+    const projectElement = document.querySelector(`#project-${projectId}`);
+    const taskList = projectElement.querySelector(".project-card__tasks");
 
     // Retrieve next task
     const project = manager.getProject(projectId);
-    const nextTask = project.getNextTask(1, displayedTaskIds)[0];
-
+    const nextTask = project.getNextTask(count, excludeIds);
     if (!nextTask) return;
 
     // Create and append new task
-    const taskElement = createTaskElement(nextTask, true);
+    nextTask.forEach(task => {
+        const taskElement = createTaskElement(task, true);
 
+        taskList.appendChild(taskElement);
 
-    taskList.appendChild(taskElement);
+        // Expand on next animation frame
+        requestAnimationFrame(() => {
+            taskElement.classList.remove("project-card__task--hide");
+        });
+    })
 
-    // Expand on next animation frame
-    requestAnimationFrame(() => {
-        taskElement.classList.remove("project-card__task--hide");
+}
+
+/**
+ * 
+ * @param {Manager} manager 
+ */
+export function resetDisplays(manager) {
+
+    manager.projects.forEach(project => {
+        const projectElement = document.querySelector(`#project-${project.id}`);
+        // Reset Status Badge
+        setStatusBadge(projectElement, project.status);
+        
+        // Reset Breakdowns
+        setBreakdownValue(projectElement, "core", project.getCoreRequirementsCompleted(), project.getCoreRequirementCount());
+        setBreakdownValue(projectElement, "standards", project.getProjectStandardsCompleted(), project.getProjectStandardCount());
+        setBreakdownValue(projectElement, "stretch", project.getStretchGoalsCompleted(), project.getStretchGoalCount());
+
+        // Reset Progress Bar
+        setProgressBar(projectElement, project.getRequirementsCompleted(), project.getRequirementCount());
+
+        // Reset Tasks
+        resetDisplayedTasks(manager, projectElement);
+
     });
 
+
+    renderDashboard(manager);
 }
 
 function updateProjectCard(manager, select) {
@@ -114,39 +137,31 @@ function updateProjectCard(manager, select) {
     const taskId = taskElement.dataset.taskId;
     
     // Overall Progress
-    const heading = projectElement.querySelector(".project-card__progress-heading");
-    const requirementSpan = heading.querySelector("span");
-    const requirementCount = project.getRequirementCount();
-    const requirementsCompleted = project.getRequirementsCompleted();
-    requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount} Requirements`;
-
-    const projectBarFill = projectElement.querySelector(".project-card__progress-bar-fill");
-    projectBarFill.style.width = ((requirementsCompleted / requirementCount) * 100) + '%';
+    setProgressBar(projectElement, project.getRequirementsCompleted(), project.getRequirementCount());
 
     // Breakdown Stats
-    const breakdownSection = projectElement.querySelector(".project-card__breakdown-stats");
-
     if (taskId.includes("FR") || taskId.includes("TR") || taskId.includes("DE") || taskId.includes("CC")) {
-        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--core");
-        const valueField = statField.querySelector(".project__breakdown-value")
-        valueField.innerHTML = `${project.getCoreRequirementsCompleted()} / ${project.getCoreRequirementCount()}`;
+        setBreakdownValue(projectElement, "core", project.getCoreRequirementsCompleted(), project.getCoreRequirementCount());
     }
     else if (taskId.includes("PS")) {
-        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--standards");
-        const valueField = statField.querySelector(".project__breakdown-value")
-        valueField.innerHTML = `${project.getProjectStandardsCompleted()} / ${project.getProjectStandardCount()}`;
+        setBreakdownValue(projectElement, "standards", project.getProjectStandardsCompleted(), project.getProjectStandardCount());
     }
     else if (taskId.includes("SG")) {
-        const statField = breakdownSection.querySelector(".project-card__breakdown-stat--stretch");
-        const valueField = statField.querySelector(".project__breakdown-value")
-        valueField.innerHTML = `${project.getStretchGoalsCompleted()} / ${project.getStretchGoalCount()}`;
+        setBreakdownValue(projectElement, "stretch", project.getStretchGoalsCompleted(), project.getStretchGoalCount());
     }
 
     // Project Status Badge
+    setStatusBadge(projectElement, project.status);
+}
+
+function setBreakdownValue(projectElement, stat, complete, total) {
+    const statElement = projectElement.querySelector(`.project-card__breakdown-stat--${stat}`);
+    const valueElement = statElement.querySelector(".project__breakdown-value");
+    valueElement.innerHTML = `${complete} / ${total}`;
+}
+
+function setStatusBadge(projectElement, status) {
     const projectStatusElement = projectElement.querySelector(".project-card__status");
-    const status = project.status;
-
-
     if (status === "Complete") {
         projectStatusElement.className = "project-card__status project-card__status--complete";
         projectStatusElement.innerHTML = "Complete";
@@ -159,18 +174,61 @@ function updateProjectCard(manager, select) {
         projectStatusElement.className = "project-card__status project-card__status--not-started";
         projectStatusElement.innerHTML = "Not Started";
     }
-    
-
 }
 
-function updateDashboard(manager) {
-    const dashboard = document.getElementById("dashboard");
+function setProgressBar(projectElement, completed, total) {
+    const heading = projectElement.querySelector(".project-card__progress-heading");
+    const requirementSpan = heading.querySelector("span");
+    requirementSpan.innerHTML = `${completed} / ${total} Requirements`;
+
+    const projectBarFill = projectElement.querySelector(".project-card__progress-bar-fill");
+    projectBarFill.style.width = ((completed / total) * 100) + '%';
+}
+
+function resetDisplayedTasks(manager, projectElement) {
+    const taskElements = projectElement.querySelectorAll(".project-card__task");
+    const projectId = projectElement.id.replace("project-", "");
+    taskElements.forEach(taskElement => {
+        const taskId = taskElement.dataset.taskId;
+        const select = taskElement.querySelector(".project-card__task-select");
+
+        manager.updateTaskStatus(projectId, taskId, "not-started");
+
+        // Update select styling
+        select.classList.remove(
+            "project-card__task-select--complete",
+            "project-card__task-select--in-progress",
+            "project-card__task-select--not-started"
+        );
+
+        select.classList.add(
+            `project-card__task-select--not-started`
+        );
+        
+        // Begin collapse animation
+        taskElement.classList.add("project-card__task--hide");
+    });
     
-    // Projects completed
+    populateNextTask(manager, projectId, [], 3);
+    
+    taskElements.forEach(taskElement => {
+        const handleTransitionEnd = (event) => {
+            // Only respond to height transition
+            if (event.propertyName !== "height") return;
 
-    // Project breakdown
+            taskElement.removeEventListener(
+                "transitionend",
+                handleTransitionEnd
+            );
 
-    // Mandatory Requirements
+            // Remove completed task
+            taskElement.remove();
 
-    // Stretch goals
+        };
+
+        taskElement.addEventListener(
+            "transitionend",
+            handleTransitionEnd
+        );
+    });
 }

@@ -2,7 +2,8 @@ import Manager from './classes/manager.js';
 import { renderDashboard } from './render/dashboard-renderer.js';
 
 import {
-    initializeProjectHomeController
+    initializeProjectHomeController,
+    resetDisplays
 } from "./controllers/project-home-controller.js";
 
 import {
@@ -29,6 +30,10 @@ async function main() {
 
         // Initial dashboard render
         renderDashboard(manager);
+
+        // Link Reset Data button
+        const resetButton = document.getElementById("reset-button");
+        resetButton.addEventListener("click", resetData);
     }
 
     initializeProjectHomeController(manager);
@@ -58,4 +63,12 @@ function renderHomePage(manager) {
     manager.projects.forEach(project => {
         projectListDiv.appendChild(createProjectCard(manager, project));
     });
+}
+
+async function resetData() {
+    console.log("RESETING DATA");
+    const manager = Manager.getInstance();
+    await manager.resetData();
+    console.log(manager);
+    resetDisplays(manager);
 }

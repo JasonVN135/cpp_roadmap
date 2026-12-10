@@ -115,5 +115,9 @@ export default class Manager extends EventTarget {
         return this.projects.reduce((sum, item) => sum + item.getStretchGoalsCompleted(), 0);
     }
 
+    async resetData() {
+        await this.loadTemplate();
+    }
+
     
 }

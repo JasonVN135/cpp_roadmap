@@ -7,7 +7,6 @@
  * @returns The project task HTML element
  */
 export function createTaskElement(task, hide = false) {
-    console.log(task);
     const taskElement = document.createElement("div");
     taskElement.className = "project-card__task";
 
