@@ -107,20 +107,19 @@
     --color-highlight: var(--color-black-lightest);
 
     /* Typography */
-    --font-family-primary: 'Barlow', 'sans-serif';
-    --font-family-secondary: "Barlow", 'sans-serif';
+    --font-family: 'Barlow', 'sans-serif';
 
-    --typography-body-largest: 1.4rem / 1.5em var(--font-family-secondary);
-    --typography-body-large: 1.2rem / 1.5em var(--font-family-secondary);
-    --typography-body-base: 1.1rem / 1.5em var(--font-family-secondary);
-    --typography-body-small: 1.0rem / 1.5em var(--font-family-secondary);
-    --typography-body-smallest: 0.8rem / 1.5em var(--font-family-secondary);
-    --typography-heading-largest: 600 3rem/1.2em var(--font-family-secondary);
-    --typography-heading-large: 600 2rem/1.2em var(--font-family-secondary);
-    --typography-heading-medium: 600 1.75rem/ 1.2em var(--font-family-secondary);
-    --typography-heading-small: 600 1.5rem/ 1.2em var(--font-family-secondary);
-    --typography-heading-smallest: 500 1.15rem/ 1.5em var(--font-family-secondary);
-    --typography-title: 600 2.5rem/1.2em var(--font-family-secondary);
+    --typography-body-largest: 1.4rem / 1.5em var(--font-family);
+    --typography-body-large: 1.2rem / 1.5em var(--font-family);
+    --typography-body-base: 1.1rem / 1.5em var(--font-family);
+    --typography-body-small: 1.0rem / 1.5em var(--font-family);
+    --typography-body-smallest: 0.8rem / 1.5em var(--font-family);
+    --typography-heading-largest: 600 3rem/1.2em var(--font-family);
+    --typography-heading-large: 600 2rem/1.2em var(--font-family);
+    --typography-heading-medium: 600 1.75rem/ 1.2em var(--font-family);
+    --typography-heading-small: 600 1.5rem/ 1.2em var(--font-family);
+    --typography-heading-smallest: 500 1.15rem/ 1.5em var(--font-family);
+    --typography-title: 600 2.5rem/1.2em var(--font-family);
 
     /* Spacing Scale */
     --spacing-3xs: 2px;
@@ -152,6 +151,8 @@ html {
 
 body {
     background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-family);
 }
 
 button {
@@ -180,6 +181,9 @@ main {
     right: 0;
     height: var(--navbar-height);
     z-index: 500;
+
+    display: flex;
+    align-items: center;
 
     background-color: var(--color-card);
 }

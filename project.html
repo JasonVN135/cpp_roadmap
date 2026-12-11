@@ -6,6 +6,7 @@
   <title>Project Info</title>
   <link rel="stylesheet" href="static/css/base.css">
   <link rel="stylesheet" href="static/css/individual.css">
+  <link rel="stylesheet" href="static/css/icon-btn.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,15 +15,22 @@
 </head>
 <body data-page="project">
   <nav id="navbar">
-
+    <div class="nav-container">
+    <a id="toggle-sidebar-button" title="Collapse Sidebar">
+      <span class="icon-btn icon-btn--close-sidebar"></span>
+    </a>
+    <a id="home-button" href="index.html" title="Return to Dashboard">
+      <span class="icon-btn icon-btn--home"></span>
+    </a>
+    </div>
   </nav>
-  <aside class="project-sidebar">
+  <aside id="sidebar" class="project-sidebar">
     <!-- Project Nav Cards Here-->
   </aside>
   <main>
-    <div style="color: white">
-      Hello World;
-    </div>
+    <section class="page-title">
+      <h3>Project 01 - Command-Line Task Manager</h3>
+    </section>
   </main>
   
   <script type="module" src="static/js/main.js"></script>

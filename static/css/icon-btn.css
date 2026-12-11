@@ -1,0 +1,43 @@
+.icon-btn {
+    display: inline-flex;
+    width: 32px;
+    height: 32px;
+
+    background-color: var(--color-text-primary);
+    mask-image: var(--icon);
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    mask-position: center;
+    -webkit-mask-image: var(--icon);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.icon-btn.large {
+    width: 48px;
+    height: 48px;
+}
+
+.icon-btn.small {
+    width: 16px;
+    height: 16px;
+}
+
+a:hover .icon-btn {
+    background-color: var(--color-primary);
+}
+
+
+.icon-btn--home {
+    --icon: url("../images/icons/home.svg");
+}
+
+.icon-btn--close-sidebar {
+    --icon: url("../images/icons/close-sidebar.svg");
+}
+
+.icon-btn--open-sidebar {
+    --icon: url("../images/icons/open-sidebar.svg");
+}

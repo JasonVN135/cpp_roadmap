@@ -7,13 +7,17 @@ import {
 } from "./controllers/project-home-controller.js";
 
 import {
+    setToggleSidebarButton
+} from "./controllers/project-sidebar-controller.js";
+
+
+import {
     createProjectCard
 } from "./render/project-home-renderer.js";
 
 import {
     createProjectNavCard
 } from "./render/project-sidebar-renderer.js";
-
 
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -44,6 +48,7 @@ async function main() {
         const params = new URLSearchParams(window.location.search);
         const projectId = Number(params.get("id"));
         renderProjectPage(manager, projectId);
+        setToggleSidebarButton();
     }
 
 
@@ -80,6 +85,9 @@ function renderProjectPage(manager, projectId) {
     manager.projects.forEach(project => {
         projectSidebar.appendChild(createProjectNavCard(manager, project));
     })
+
+
+
 }
 
 async function resetData() {
