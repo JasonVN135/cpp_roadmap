@@ -19,62 +19,74 @@
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
+                    "name": "Display Main Menu",
+                    "description": "Display a main menu with Add, List, Complete, Delete, and Exit options.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "Allow users to create a task with a name and description.",
+                    "name": "Create Task",
+                    "description": "Allow users to create a task by providing a name and description.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR03",
-                    "name": "Automatically assign a unique ID to each task.",
+                    "name": "Unique Task IDs",
+                    "description": "Automatically assign a unique ID to each task.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR04",
-                    "name": "Prevent empty or whitespace-only task names.",
+                    "name": "Validate Task Name",
+                    "description": "Prevent users from creating tasks with empty or whitespace-only names.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR05",
-                    "name": "Display all tasks with their ID, name, description, and completion status.",
+                    "name": "List Tasks",
+                    "description": "Display all tasks, including their ID, name, description, and completion status.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR06",
-                    "name": "Mark a task as completed using its ID.",
+                    "name": "Complete Task",
+                    "description": "Allow users to mark a task as completed by entering its ID.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR07",
-                    "name": "Prevent already-completed tasks from being completed again without an appropriate message.",
+                    "name": "Prevent Duplicate Completion",
+                    "description": "Prevent users from completing an already-completed task and display an appropriate message.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR08",
-                    "name": "Delete a task using its ID.",
+                    "name": "Delete Task",
+                    "description": "Allow users to delete a task by entering its ID.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR09",
-                    "name": "Display an appropriate message when a requested task does not exist.",
+                    "name": "Handle Missing Tasks",
+                    "description": "Display an appropriate message when a requested task does not exist.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR10",
-                    "name": "Handle invalid menu selections without crashing.",
+                    "name": "Validate Menu Selection",
+                    "description": "Handle invalid menu selections without causing the program to crash.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR11",
-                    "name": "Support task descriptions containing spaces.",
+                    "name": "Support Spaced Descriptions",
+                    "description": "Allow task descriptions to contain multiple words and spaces.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR12",
-                    "name": "Continue displaying the menu until the user chooses Exit.",
+                    "name": "Menu Loop",
+                    "description": "Continue displaying the main menu until the user chooses Exit.",
                     "status": "Not Started"
                 }
             ],
@@ -1595,14 +1607,14 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Develop a fully playable 2D arcade game using the Simple and Fast Multimedia Library (SFML). Introduce graphics programming, real-time input, game loops, and application architecture.",
-            "technicalConcepts": [                
-                "CMake and build systems", 
+            "technicalConcepts": [
+                "CMake and build systems",
                 "External libraries",
-                "Game loops", 
+                "Game loops",
                 "Event handling",
-                "Rendering", 
+                "Rendering",
                 "Collision detection",
-                "RAII and resource management", 
+                "RAII and resource management",
                 "Debugging and profiling"
             ],
             "functionalRequirements": [
@@ -1888,14 +1900,14 @@
             "duration": "2-3 Weeks",
             "phase": "4",
             "objective": "Design and implement a lightweight Entity-Component System similar to the architecture used in many modern game engines.Entities will be composed of reusable components. Systems will operate on entities possessing the components they require.",
-            "technicalConcepts": [                
-                "Templates and generic programming", 
+            "technicalConcepts": [
+                "Templates and generic programming",
                 "Type safety",
-                "Object lifetime", 
+                "Object lifetime",
                 "Composition over inheritance",
-                "Data-oriented design", 
+                "Data-oriented design",
                 "Memory management",
-                "Architecture and API design", 
+                "Architecture and API design",
                 "STL containers and algorithms"
             ],
             "functionalRequirements": [
@@ -2171,14 +2183,14 @@
             "duration": "1-2 Weeks",
             "phase": "5",
             "objective": "Develop a reusable job queue that distributes work across multiple worker threads. The system should allow tasks to be submitted, processed concurrently, and safely completed.",
-            "technicalConcepts": [                
-                "`std::thread`", 
+            "technicalConcepts": [
+                "`std::thread`",
                 "Mutexes and locks",
-                "Condition variables", 
+                "Condition variables",
                 "Atomics",
-                "Futures and promises", 
+                "Futures and promises",
                 "Thread safety",
-                "Synchronization", 
+                "Synchronization",
                 "Race conditions and deadlocks"
             ],
             "functionalRequirements": [
@@ -2439,14 +2451,14 @@
             "duration": "2-3 Weeks",
             "phase": "5",
             "objective": "Create a networking application where multiple clients connect to a central server. Users should be able to join a lobby, exchange messages, and manage their connections.",
-            "technicalConcepts": [                
-                "TCP/IP networking", 
+            "technicalConcepts": [
+                "TCP/IP networking",
                 "Sockets",
-                "Client/server architecture", 
+                "Client/server architecture",
                 "Network protocols",
-                "Serialization", 
+                "Serialization",
                 "Asynchronous I/O",
-                "Concurrency", 
+                "Concurrency",
                 "Error handling"
             ],
             "functionalRequirements": [
@@ -2727,14 +2739,14 @@
             "duration": "3-5 Weeks",
             "phase": "6",
             "objective": "Expand the networking application into a multiplayer game environment. Create a server-authoritative game simulation where multiple players interact within a shared world. The server must control the actual game state rather than trusting individual clients.",
-            "technicalConcepts": [                
-                "Authoritativve server architecture", 
+            "technicalConcepts": [
+                "Authoritativve server architecture",
                 "Client/server synchronization",
-                "Fixed simulation time steps", 
+                "Fixed simulation time steps",
                 "Game-state management",
-                "Network latency", 
+                "Network latency",
                 "Interpolation and prediction",
-                "Concurrency", 
+                "Concurrency",
                 "Performance profiling"
             ],
             "functionalRequirements": [
@@ -3030,16 +3042,16 @@
             "duration": "4-8+ Days",
             "phase": "6",
             "objective": "Design and develop a small reusable game engine that combines the systems developed throughout the previous projects.",
-            "technicalConcepts": [                
-                "Advanced object-oriented design", 
+            "technicalConcepts": [
+                "Advanced object-oriented design",
                 "API design",
-                "Templates and generic programming", 
+                "Templates and generic programming",
                 "Memory ownership and resource management",
-                "Entity-component architecture", 
+                "Entity-component architecture",
                 "Rendering architecture",
-                "Scene management", 
-                "Build systems", 
-                "Profiling and optimization", 
+                "Scene management",
+                "Build systems",
+                "Profiling and optimization",
                 "Software testing"
             ],
             "functionalRequirements": [
