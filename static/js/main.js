@@ -10,6 +10,10 @@ import {
     createProjectCard
 } from "./render/project-home-renderer.js";
 
+import {
+    createProjectNavCard
+} from "./render/project-sidebar-renderer.js";
+
 
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -34,9 +38,14 @@ async function main() {
         // Link Reset Data button
         const resetButton = document.getElementById("reset-button");
         resetButton.addEventListener("click", resetData);
+        initializeProjectHomeController(manager);
+    }
+    else if (page === "project") {
+        const params = new URLSearchParams(window.location.search);
+        const projectId = Number(params.get("id"));
+        renderProjectPage(manager, projectId);
     }
 
-    initializeProjectHomeController(manager);
 
 } 
 
@@ -63,6 +72,14 @@ function renderHomePage(manager) {
     manager.projects.forEach(project => {
         projectListDiv.appendChild(createProjectCard(manager, project));
     });
+}
+
+function renderProjectPage(manager, projectId) {
+    const projectSidebar = document.querySelector(".project-sidebar");
+
+    manager.projects.forEach(project => {
+        projectSidebar.appendChild(createProjectNavCard(manager, project));
+    })
 }
 
 async function resetData() {

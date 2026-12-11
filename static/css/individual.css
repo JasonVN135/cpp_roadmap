@@ -1,0 +1,159 @@
+main {
+    margin-left: var(--sidebar-width);
+}
+
+.project-sidebar {
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--navbar-height));;
+    position: fixed;
+    top: var(--navbar-height);
+
+    overflow-y: auto;
+    padding: var(--spacing-md);
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    scrollbar-color: var(--color-input) var(--color-background);
+    scrollbar-width: initial;
+}
+
+.project-nav-card {
+    border-radius: 12px;
+    color: var(--color-text-primary);
+    background-color: var(--color-card);
+
+    border: 2px solid var(--color-border);
+    border-radius: var(--spacing-md);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.project-nav-card:hover {
+    background-color: var(--color-input);
+}
+
+.project-nav-card:active {
+    background-color: var(--color-highlight);
+    transition: background-color 0s;
+}
+
+.project-nav-card__header {
+    display: flex;
+    flex-direction: row;
+    align-items: bottom;
+}
+
+.project-nav-card__id {
+    flex: 1;
+    font: var(--typography-body-small);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+
+.project-nav-card__name {
+    font: var(--typography-body-smallest);
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-3xs);
+}
+
+
+.project-nav-card__status {
+    display: inline-flex;
+    min-width: 80px;
+    justify-content: center;
+    align-items: center;
+
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--spacing-xs);
+
+    font: var(--typography-body-smallest);
+    white-space: nowrap;
+    font-weight: 800;
+}
+
+.project-nav-card__status--complete {
+    color: var(--color-project-complete);
+    background-color: hsla(var(--color-project-complete-hsl), 0.15);
+}
+
+.project-nav-card__status--in-progress {
+    color: var(--color-project-in-progress);
+    background-color: hsla(var(--color-project-in-progress-hsl), 0.15);
+}
+
+.project-nav-card__status--not-started {
+    color: var(--color-project-not-started);
+    background-color: hsla(var(--color-project-not-started-hsl), 0.15);
+}
+
+/* PROGRESS BAR */
+
+.project-nav-card__progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xs);
+    margin: var(--spacing-xs) 0;
+}
+
+.project-nav-card__progress-heading {
+    display: flex;
+    justify-content: space-between;
+    
+    align-items: center;
+
+    font: var(--typography-body-smallest);
+    color: var(--color-text-muted);
+}
+
+
+/* PROJECT PROGRESS BAR */
+
+.project-nav-card__progress-bar {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-black-lightest);
+
+    overflow: hidden;
+    border: none;
+    border-radius: 999px;
+}
+
+.project-nav-card__progress-bar-fill {
+    height: 100%;
+    background-color: var(--color-status-success);
+    transition: width 0.4s ease-in-out;
+    width: 0%;
+}
+
+/* Chromium / Safari */
+
+.project-nav-card__progress-bar::-webkit-progress-bar {
+    background-color: var(--color-black-lightest);
+    border-radius: 999px;
+}
+
+.project-nav-card__progress-bar-fill::-webkit-progress-value {
+    background-color: var(--color-status-success);
+    border-radius: 999px;
+}
+
+/* Firefox */
+
+.project-nav-card__progress-bar::-moz-progress-bar {
+    background-color: var(--color-black-lightest);
+    border-radius: 999px;
+}
+
+.project-nav-card__progress-bar-fill::-moz-progress-bar {
+    background-color: var(--color-status-success);
+    border-radius: 999px;
+}

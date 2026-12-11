@@ -13,7 +13,7 @@ export function createProjectCard(manager, project) {
     const projectElement = document.createElement("article");
     projectElement.classList = "project-card";
     projectElement.id = "project-" + project.id;
-
+    console.log(project);
     projectElement.appendChild(createProjectCardHeader(project));
     projectElement.appendChild(createProjectCardContent(manager, project));
 
@@ -277,6 +277,10 @@ function _createNavigation(project) {
     button.className = "project-card__navigation-button";
     button.innerHTML = "View Project Information";
     section.appendChild(button);
+
+    button.addEventListener("click", () => {
+        window.location.href = `project.html?id=${project.id}`;
+    });
 
     return section;
 }

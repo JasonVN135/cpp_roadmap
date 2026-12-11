@@ -142,8 +142,8 @@
     --section-margin-full: var(--spacing-3xl);
     --section-margin-mobile: var(--spacing-2xl);
 
-    --navbar-height: var(--spacing-4xl);
-    --sidebar-width: 400px;
+    --navbar-height: var(--spacing-3xl);
+    --sidebar-width: 350px;
 }
 
 html {
