@@ -13,7 +13,6 @@ export function createProjectCard(manager, project) {
     const projectElement = document.createElement("article");
     projectElement.classList = "project-card";
     projectElement.id = "project-" + project.id;
-    console.log(project);
     projectElement.appendChild(createProjectCardHeader(project));
     projectElement.appendChild(createProjectCardContent(manager, project));
 
@@ -249,7 +248,7 @@ function _createTasks(project, count) {
     const header = document.createElement("h2");
     header.className = "dashboard__section-title";
     header.innerHTML =
-        project.status === "Complete" ? "No Upcoming Tasks" : "Upcoming Tasks";
+        project.status === "Complete" ? "All Tasks Completed" : "Upcoming Tasks";
     section.appendChild(header);
 
     const tasks = project.getNextTask(count);

@@ -63,6 +63,11 @@ export default class Manager extends EventTarget {
         this.dispatchEvent(new Event("change"));
     }
 
+    /**
+     * 
+     * @param {Number} projectId The project Id
+     * @returns The project class
+     */
     getProject(projectId) {
 
         const project = this.projects.find(
@@ -72,6 +77,15 @@ export default class Manager extends EventTarget {
         return project;
     }
 
+    /**
+     * 
+     * @param {Number} phaseId The phase Id
+     * @returns The phase data
+     */
+    getPhase(phaseId) {
+
+        return this.phases[phaseId];
+    }
 
     updateTaskStatus(projectId, taskId, status) {
         const project = this.getProject(projectId);

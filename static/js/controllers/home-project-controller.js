@@ -152,6 +152,7 @@ function updateProjectCard(manager, select) {
 
     // Project Status Badge
     setStatusBadge(projectElement, project.status);
+    updateTaskHeader(project);
 }
 
 function setBreakdownValue(projectElement, stat, complete, total) {
@@ -183,6 +184,13 @@ function setProgressBar(projectElement, completed, total) {
 
     const projectBarFill = projectElement.querySelector(".project-card__progress-bar-fill");
     projectBarFill.style.width = ((completed / total) * 100) + '%';
+}
+
+function updateTaskHeader(project) {
+    const header = document.querySelector(".dashboard__section-title");
+    const incompleteCount = project.getRemainingTaskCount();
+
+    header.innerHTML = (incompleteCount === 0) ? "All Tasks Completed" : "Upcoming Tasks";
 }
 
 function resetDisplayedTasks(manager, projectElement) {

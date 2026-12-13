@@ -200,12 +200,14 @@ main.expand {
 
 .page-header__title {
     font: var(--typography-heading-small);
+    min-height: 48px;
 }
 
 .page-header__description {
     font: var(--typography-body-small);
     color: var(--color-text-muted);
     margin-top: var(--spacing-sm);
+    min-height: 24px;
 }
 
 /* PAGE TABS */

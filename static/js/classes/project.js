@@ -204,4 +204,17 @@ export default class Project {
 
         return tasks.slice(0, count);
     }
+
+    getRemainingTaskCount() {
+        const notCompleteCount = [
+            ...this.functionalRequirements,
+            ...this.technicalRequirements,
+            ...this.deliverables,
+            ...this.completionCriteria,
+            ...this.projectStandards,
+            ...this.stretchGoals,
+            ...this.testCases
+        ].filter((entry) => entry.status !== "Complete").length;
+        return notCompleteCount;
+    }
 }

@@ -23,6 +23,10 @@ import {
     createProjectNavCard
 } from "./render/project-sidebar-renderer.js";
 
+import {
+    renderProjectPageContent
+} from "./render/project-page-renderer.js";
+
 document.addEventListener("DOMContentLoaded", function() {
     main();
 })
@@ -53,6 +57,7 @@ async function main() {
         renderProjectPage(manager, projectId);
         setToggleSidebarButton();
         onContentTabsClick();
+        setSidebarScrollPosition(projectId);
     }
 
 
@@ -83,6 +88,11 @@ function renderHomePage(manager) {
     });
 }
 
+/**
+ * 
+ * @param {Manager} manager 
+ * @param {*} projectId 
+ */
 function renderProjectPage(manager, projectId) {
     const projectSidebar = document.querySelector(".project-sidebar");
 
@@ -90,14 +100,24 @@ function renderProjectPage(manager, projectId) {
         projectSidebar.appendChild(createProjectNavCard(manager, project));
     })
 
+    const project = manager.getProject(projectId);
 
+    renderProjectPageContent(manager, project)
 
 }
 
+function setSidebarScrollPosition(projectId) {
+    const navCard = document.querySelector(`#project-${projectId}`);
+    const sidebar = document.getElementById("sidebar");
+    sidebar.scrollTop =
+        navCard.offsetTop -
+        sidebar.offsetTop -
+        (sidebar.clientHeight / 2) +
+        (navCard.clientHeight / 2);
+}
+
 async function resetData() {
-    console.log("RESETING DATA");
     const manager = Manager.getInstance();
     await manager.resetData();
-    console.log(manager);
     resetDisplays(manager);
 }
