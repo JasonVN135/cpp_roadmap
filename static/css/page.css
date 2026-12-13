@@ -194,7 +194,6 @@ main.expand {
     background-color: hsla(var(--color-project-complete-hsl), 0.15);
 }
 
-
 .page-header__phase {
     flex: 1;
 }
@@ -203,3 +202,55 @@ main.expand {
     font: var(--typography-heading-small);
 }
 
+.page-header__description {
+    font: var(--typography-body-small);
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-sm);
+}
+
+/* PAGE TABS */
+
+#tabs-section {
+    margin: var(--spacing-lg) 0;
+}
+
+.page-tabs {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    width: 100%;
+    border-bottom: 2px solid var(--color-highlight);
+}
+
+.page-tab {
+    cursor: pointer;
+    padding: var(--spacing-sm) var(--spacing-md);
+    transition: background-color 0.1s ease-in-out;
+    font-weight: 600;
+}
+
+.page-tab:hover {
+    background-color: var(--color-border);
+}
+
+.page-tab:active {
+    background-color: var(--color-highlight);
+    transition: 0s;
+}
+
+.page-tab.active {
+
+    border-bottom: 4px inset var(--color-primary);
+    color: var(--color-primary);
+    /* background-color: var(--color-input); */
+}
+
+/* CONTENT */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}

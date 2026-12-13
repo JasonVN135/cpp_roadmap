@@ -10,6 +10,10 @@ import {
     setToggleSidebarButton
 } from "./controllers/page-sidebar-controller.js";
 
+import {
+    onContentTabsClick
+} from "./controllers/page-tabs-controller.js"
+
 
 import {
     createProjectCard
@@ -18,7 +22,6 @@ import {
 import {
     createProjectNavCard
 } from "./render/project-sidebar-renderer.js";
-
 
 document.addEventListener("DOMContentLoaded", function() {
     main();
@@ -49,6 +52,7 @@ async function main() {
         const projectId = Number(params.get("id"));
         renderProjectPage(manager, projectId);
         setToggleSidebarButton();
+        onContentTabsClick();
     }
 
 
