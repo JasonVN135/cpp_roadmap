@@ -331,38 +331,6 @@
 }
 
 
-/* PROJECT STATUS */
-
-.project-card__status {
-    display: inline-flex;
-    min-width: 80px;
-    justify-content: center;
-    align-items: center;
-
-    padding: var(--spacing-2xs) var(--spacing-xs);
-    border-radius: var(--spacing-xs);
-
-    font: var(--typography-body-smallest);
-    white-space: nowrap;
-    font-weight: 800;
-}
-
-.project-card__status--complete {
-    color: var(--color-project-complete);
-    background-color: hsla(var(--color-project-complete-hsl), 0.15);
-}
-
-.project-card__status--in-progress {
-    color: var(--color-project-in-progress);
-    background-color: hsla(var(--color-project-in-progress-hsl), 0.15);
-}
-
-.project-card__status--not-started {
-    color: var(--color-project-not-started);
-    background-color: hsla(var(--color-project-not-started-hsl), 0.15);
-}
-
-
 /* =====================
       PROJECTS CONTENT
    ===================== */

@@ -14,6 +14,8 @@ main.expand {
     gap: var(--spacing-lg);
 }
 
+/* NAVIGATION BAR */
+
 #navbar a {
     display: flex;
     align-items: center;
@@ -33,6 +35,8 @@ main.expand {
     background-color: var(--color-highlight);
     border-color: var(--color-highlight);
 }
+
+/* SIDE BAR */
 
 .project-sidebar {
     width: var(--sidebar-width);
@@ -60,6 +64,8 @@ main.expand {
     transform: translateX(-100%);
     pointer-events: none;
 }
+
+/* SIDE BAR PROJECT NAVIGATION */
 
 .project-nav-card {
     border-radius: var(--spacing-md);
@@ -104,37 +110,7 @@ main.expand {
     margin-top: var(--spacing-3xs);
 }
 
-
-.project-nav-card__status {
-    display: inline-flex;
-    min-width: 80px;
-    justify-content: center;
-    align-items: center;
-
-    padding: var(--spacing-2xs) var(--spacing-xs);
-    border-radius: var(--spacing-xs);
-
-    font: var(--typography-body-smallest);
-    white-space: nowrap;
-    font-weight: 800;
-}
-
-.project-nav-card__status--complete {
-    color: var(--color-project-complete);
-    background-color: hsla(var(--color-project-complete-hsl), 0.15);
-}
-
-.project-nav-card__status--in-progress {
-    color: var(--color-project-in-progress);
-    background-color: hsla(var(--color-project-in-progress-hsl), 0.15);
-}
-
-.project-nav-card__status--not-started {
-    color: var(--color-project-not-started);
-    background-color: hsla(var(--color-project-not-started-hsl), 0.15);
-}
-
-/* PROGRESS BAR */
+/* PROJECT PROGRESS CONTAINER */
 
 .project-nav-card__progress {
     display: flex;
@@ -199,3 +175,31 @@ main.expand {
     background-color: var(--color-status-success);
     border-radius: 999px;
 }
+
+/* PAGE HEADING */
+
+.page-header__subheading {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    align-items: center;
+}
+
+.page-header__project-id {
+
+    font: var(--typography-body-small);
+    font-weight: 800;
+
+    color: var(--color-project-complete);
+    background-color: hsla(var(--color-project-complete-hsl), 0.15);
+}
+
+
+.page-header__phase {
+    flex: 1;
+}
+
+.page-header__title {
+    font: var(--typography-heading-small);
+}
+

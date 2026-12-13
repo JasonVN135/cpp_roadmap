@@ -1,4 +1,4 @@
-import { createTaskElement } from "./project-task-renderer.js";
+import { createTaskElement } from "./home-task-renderer.js";
 /** @import {Manager} from "../classes/manager.js" */
 /** @import {Project} from "../classes/project.js" */
 
@@ -40,15 +40,15 @@ function createProjectCardHeader(project) {
     projectHeader.appendChild(projectTitle);
 
     const projectStatus = document.createElement("span");
-    projectStatus.className = "project-card__status";
+    projectStatus.className = "project-card__status status-badge";
     if (project.status === "Complete") {
-        projectStatus.classList.add("project-card__status--complete");
+        projectStatus.classList.add("status-badge--complete");
         projectStatus.innerHTML = "Complete";
     } else if (project.status === "In Progress") {
-        projectStatus.classList.add("project-card__status--in-progress");
+        projectStatus.classList.add("status-badge--in-progress");
         projectStatus.innerHTML = "In Progress";
     } else {
-        projectStatus.classList.add("project-card__status--not-started");
+        projectStatus.classList.add("status-badge--not-started");
         projectStatus.innerHTML = "Not Started";
     }
     projectHeader.appendChild(projectStatus);

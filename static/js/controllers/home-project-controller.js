@@ -1,6 +1,6 @@
 
-import { createTaskElement } from "../render/project-task-renderer.js";
-import { renderDashboard } from "../render/dashboard-renderer.js";
+import { createTaskElement } from "../render/home-task-renderer.js";
+import { renderDashboard } from "../render/home-dashboard-renderer.js";
 
 export function initializeProjectHomeController(manager) {
     const projects = document.querySelector("#projects");
@@ -163,15 +163,15 @@ function setBreakdownValue(projectElement, stat, complete, total) {
 function setStatusBadge(projectElement, status) {
     const projectStatusElement = projectElement.querySelector(".project-card__status");
     if (status === "Complete") {
-        projectStatusElement.className = "project-card__status project-card__status--complete";
+        projectStatusElement.className = "project-card__status status-badge status-badge--complete";
         projectStatusElement.innerHTML = "Complete";
     }
     else if (status === "In Progress") {
-        projectStatusElement.className = "project-card__status project-card__status--in-progress";
+        projectStatusElement.className = "project-card__status status-badge status-badge--in-progress";
         projectStatusElement.innerHTML = "In Progress";
     }
     else {
-        projectStatusElement.className = "project-card__status project-card__status--not-started";
+        projectStatusElement.className = "project-card__status status-badge status-badge--not-started";
         projectStatusElement.innerHTML = "Not Started";
     }
 }

@@ -33,15 +33,15 @@ function _createProjectInfo(project) {
     header.appendChild(idElement);
 
     const projectStatus = document.createElement("span");
-    projectStatus.className = "project-nav-card__status";
+    projectStatus.className = "project-nav-card__status status-badge";
     if (project.status === "Complete") {
-        projectStatus.classList.add("project-nav-card__status--complete");
+        projectStatus.classList.add("status-badge--complete");
         projectStatus.innerHTML = "Complete";
     } else if (project.status === "In Progress") {
-        projectStatus.classList.add("project-nav-card__status--in-progress");
+        projectStatus.classList.add("status-badge--in-progress");
         projectStatus.innerHTML = "In Progress";
     } else {
-        projectStatus.classList.add("project-nav-card__status--not-started");
+        projectStatus.classList.add("status-badge--not-started");
         projectStatus.innerHTML = "Not Started";
     }
     header.appendChild(projectStatus);

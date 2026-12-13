@@ -1,19 +1,19 @@
 import Manager from './classes/manager.js';
-import { renderDashboard } from './render/dashboard-renderer.js';
+import { renderDashboard } from './render/home-dashboard-renderer.js';
 
 import {
     initializeProjectHomeController,
     resetDisplays
-} from "./controllers/project-home-controller.js";
+} from "./controllers/home-project-controller.js";
 
 import {
     setToggleSidebarButton
-} from "./controllers/project-sidebar-controller.js";
+} from "./controllers/page-sidebar-controller.js";
 
 
 import {
     createProjectCard
-} from "./render/project-home-renderer.js";
+} from "./render/home-project-renderer.js";
 
 import {
     createProjectNavCard
