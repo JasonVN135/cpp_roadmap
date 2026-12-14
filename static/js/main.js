@@ -10,7 +10,6 @@ import {
     initializeProjectPageController
 } from "./controllers/page-controller.js";
 
-
 import {
     createProjectCard
 } from "./render/home-project-renderer.js";
