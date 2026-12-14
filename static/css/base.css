@@ -50,6 +50,14 @@
     --color-orange-600: #fa832e;
     --color-orange-500: #fa9247;
 
+    --color-blue: #1D6BC4;
+    --color-pink: #D12670;
+    --color-yellow: #D19B0B;
+    --color-red: #D12A2A;
+    --color-green: #519B29;
+    --color-indigo: #5145C5;
+    --color-slate: #586B82;
+
 
     /* =====================
           THEME COLORS
@@ -93,6 +101,31 @@
 
     --color-project-not-started: var(--color-purple-700);
     --color-project-not-started-hsl: 255, 92%, 76%;
+
+    /* =====================
+        TASK TYPE COLORS
+       ===================== */
+
+    --color-task-type-functional: var(--color-blue);
+    --color-task-type-functional-hsl: 213, 74%, 44%;
+
+    --color-task-type-technical: var(--color-pink);
+    --color-task-type-technical-hsl: 336, 67%, 49%;
+
+    --color-task-type-deliverable: var(--color-yellow);
+    --color-task-type-deliverable-hsl: 44, 90%, 43%;
+
+    --color-task-type-criteria: var(--color-red);
+    --color-task-type-criteria-hsl: 0, 67%, 49%;
+
+    --color-task-type-standard: var(--color-green);
+    --color-task-type-standard-hsl: 97, 58%, 38%;
+
+    --color-task-type-stretch: var(--color-indigo);
+    --color-task-type-stretch-hsl: 244, 53%, 52%;
+
+    --color-task-type-test: var(--color-slate);
+    --color-task-type-test-hsl: 214, 19%, 43%;
     
 
     /* Text Colors */

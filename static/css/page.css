@@ -206,7 +206,6 @@ main.expand {
 .page-header__description {
     font: var(--typography-body-small);
     color: var(--color-text-muted);
-    margin-top: var(--spacing-sm);
     min-height: 24px;
 }
 
@@ -241,7 +240,6 @@ main.expand {
 }
 
 .page-tab.active {
-
     border-bottom: 4px inset var(--color-primary);
     color: var(--color-primary);
     /* background-color: var(--color-input); */

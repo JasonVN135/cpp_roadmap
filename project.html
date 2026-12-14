@@ -35,7 +35,7 @@
         <p class="page-header__phase"></p>
         <div class="page-header__status status-badge"></div>
       </div>
-      <h3 class="page-header__title"></h3>
+      <p class="page-header__title"></p>
       <p class="page-header__description"></p>
     </section>
     <section id="tabs-section">
@@ -52,6 +52,7 @@
         <p>Summary</p>
       </div>
       <div id="content-tasks" class="tab-content active">
+        <!-- Filters -->
         <div id="task-filters">
           <input id="task-search" class="search" type="text" placeholder="Search for Task">
           <div class="filter-container filter-container--task-type">
@@ -76,9 +77,51 @@
             </select>
             <button class="filter__clear-button hide" data-filter-target="#status-filter">&#10006;</button>
           </div>
-
         </div>
-        <p>Tasks</p>
+
+        <!-- Tasks -->
+        <table id="task-table" class="task-table">
+          <tr>
+            <th class="task-table__work-header">Work</th>
+            <th class="task-table__status-header">Status</th>
+            <th class="task-table__description-header">Description</th>
+            <th class="task-table__updated-header">Updated</th>
+          </tr>
+          <tr class="task-entry">
+            <td class="task-entry__work-cell">
+              <div class="task-entry__type-badge task-entry__type-badge--functional">
+                Functional
+              </div>
+              <p class="task-entry__id">
+                FR01
+              </p>
+              <p class="task-entry__name">
+                Display Main Menu
+              </p>
+            </td>
+            <td class="task-entry__status-cell">
+              <select class="task-entry__select task-entry__select--complete">
+                <option value="complete">Complete</option>
+                <option value="in-progress">In Progress</option>
+                <option value="not-started">Not Started</option>
+              </select>
+            </td>
+            <td class="task-entry__description-cell">
+              <p>
+                Display a main menu with Add, List, Complete, Delete, and Exit options.
+              </p>
+            </td>
+            <td class="task-entry__updated-cell">
+              
+            </td>
+          </tr>
+
+        </table>
+
+            <div class="task-entry__info-container">
+              <p class=""></p>
+            </div>
+          </div>
       </div>
       <div id="content-conditions" class="tab-content">
         <p>Shared Preconditions</p>

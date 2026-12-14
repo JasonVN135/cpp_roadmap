@@ -1,7 +1,7 @@
 #task-filters {
     display: flex;
     gap: var(--spacing-md);
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
 }
 
 .search {
@@ -90,4 +90,173 @@
 
 .filter:active, .filter__clear-button:active {
     background-color: var(--color-highlight);
+}
+
+.task-table {
+    min-height: 50px;
+    margin-right: var(--spacing-lg);
+    table-layout: fixed;
+    width: 100%;
+}
+
+.task-table {
+    border-collapse: collapse;
+}
+
+.task-table, .task-table th, .task-table td {
+    border: 1px solid var(--color-border);
+}
+
+.task-table th {
+    background-color: var(--color-input);
+    padding: var(--spacing-sm);
+    text-align: left;
+}
+
+.task-table td {
+    min-height: 40px;
+    padding: var(--spacing-sm);
+}
+
+.task-table .task-table__work-header {
+    width: 320px;
+}
+
+.task-table .task-table__status-header {
+    width: 120px;
+}
+
+.task-table .task-table__description-header {
+    width: 100%;
+}
+
+.task-table .task-table__updated-header {
+    width: 160px;
+}
+
+.task-entry__work-cell {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font: var(--typography-body-small);
+}
+
+.task-entry__id {
+    font-weight: 600;
+    margin: 0 var(--spacing-xs);
+}
+
+.task-entry__name {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* TASK STATUS SELECT */
+
+.task-entry__select {
+    background-color: var(--color-input);
+    color: var(--color-text-primary);
+    height: 32px;
+    width: 100%;
+    padding: var(--spacing-3xs);
+    border-radius: 4px;
+    font: var(--typography-body-smallest);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease-in-out,
+        border-color 120ms ease-in-out,
+        color 120ms ease-in-out;
+}
+
+.task-entry__select:focus-visible {
+    outline: 1px solid currentColor;
+}
+
+.task-entry__select--complete {
+    color: var(--color-status-success);
+    background-color: hsla(var(--color-status-success-hsl), 0.15);
+    border: 1px solid var(--color-status-success)
+}
+
+.task-entry__select option {
+    background-color: var(--color-input);
+}
+
+.task-entry__select option[value="complete"] {
+    color: var(--color-status-success);
+}
+
+.task-entry__select--in-progress {
+    color: var(--color-status-info);
+    background-color: hsla(var(--color-status-info-hsl), 0.15);
+    border: 1px solid var(--color-status-info)
+}
+
+.task-entry__select option[value="in-progress"] {
+    color: var(--color-status-info);
+}
+
+
+.task-entry__select--not-started {
+    color: var(--color-status-neutral);
+    background-color: hsla(var(--color-status-neutral-hsl), 0.15);
+    border: 1px solid var(--color-status-neutral)
+}
+
+.task-entry__select option[value="not-started"] {
+    color: var(--color-status-neutral);
+}
+
+/* TASK TYPE BADGE */
+
+.task-entry__type-badge {
+    display: inline-flex;
+    min-height: 32px;
+    width: 80px;
+    justify-content: center;
+    align-items: center;
+
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--spacing-2xs);
+
+    font: var(--typography-body-smallest);
+    white-space: nowrap;
+    font-weight: 800;       
+}
+
+.task-entry__type-badge--functional {
+    color: var(--color-task-type-functional);
+    background-color: hsla(var(--color-task-type-functional-hsl), 0.15);
+}
+
+.task-entry__type-badge--technical {
+    color: var(--color-task-type-technical);
+    background-color: hsla(var(--color-task-type-technical-hsl), 0.15);
+}
+
+.task-entry__type-badge--deliverable {
+    color: var(--color-task-type-deliverable);
+    background-color: hsla(var(--color-task-type-deliverable-hsl), 0.15);
+}
+
+.task-entry__type-badge--criteria {
+    color: var(--color-task-type-criteria);
+    background-color: hsla(var(--color-task-type-criteria-hsl), 0.15);
+}
+
+.task-entry__type-badge--standard {
+    color: var(--color-task-type-standard);
+    background-color: hsla(var(--color-task-type-standard-hsl), 0.15);
+}
+
+.task-entry__type-badge--stretch {
+    color: var(--color-task-type-stretch);
+    background-color: hsla(var(--color-task-type-stretch-hsl), 0.15);
+}
+
+.task-entry__type-badge--test {
+    color: var(--color-task-type-test);
+    background-color: hsla(var(--color-task-type-test-hsl), 0.15);
 }
