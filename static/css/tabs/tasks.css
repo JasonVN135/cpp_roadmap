@@ -1,0 +1,93 @@
+#task-filters {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+}
+
+.search {
+    width: 150px;
+    height: 32px;
+    color: var(--color-text-muted);
+    outline: none;
+    border-radius: 4px;
+    background-color: var(--color-input);
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-2xs);
+}
+
+.search:focus {
+    border-color: var(--color-highlight);
+}
+
+.filter-container {
+    margin: 0px;
+    display: flex;
+}
+
+
+.filter {
+    min-width: 150px;
+    height: 32px;
+    color: var(--color-text-muted);
+    outline: none;
+    border-radius: 4px;
+    background-color: var(--color-input);
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-2xs);
+    cursor: pointer;
+}
+
+.filter.selecting {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.filter--status:has(option[value="complete"]:checked) {
+    color: var(--color-status-success);
+}
+
+.filter--status:has(option[value="in-progress"]:checked) {
+    color: var(--color-status-info);
+}
+
+.filter--status:has(option[value="not-started"]:checked) {
+    color: var(--color-status-neutral);
+}
+
+.filter--status option[value="complete"] {
+    color: var(--color-status-success);
+}
+
+.filter--status option[value="in-progress"] {
+    color: var(--color-status-info);
+}
+
+.filter--status option[value="not-started"] {
+    color: var(--color-status-neutral);
+}
+
+.filter__clear-button {
+    width: 32px;
+    height: 32px;
+    color: var(--color-text-muted);
+    outline: none;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: var(--color-input);
+    border-top: 2px solid var(--color-border);
+    border-right: 2px solid var(--color-border);
+    border-bottom: 2px solid var(--color-border);
+    padding: var(--spacing-2xs);
+}
+
+.filter__clear-button.hide {
+    display: none;
+}
+
+.filter:hover, .filter__clear-button:hover {
+    background-color: var(--color-border);
+}
+
+.filter:active, .filter__clear-button:active {
+    background-color: var(--color-highlight);
+}

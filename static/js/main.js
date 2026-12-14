@@ -7,12 +7,8 @@ import {
 } from "./controllers/home-project-controller.js";
 
 import {
-    setToggleSidebarButton
-} from "./controllers/page-sidebar-controller.js";
-
-import {
-    onContentTabsClick
-} from "./controllers/page-tabs-controller.js"
+    initializeProjectPageController
+} from "./controllers/page-controller.js";
 
 
 import {
@@ -55,9 +51,8 @@ async function main() {
         const params = new URLSearchParams(window.location.search);
         const projectId = Number(params.get("id"));
         renderProjectPage(manager, projectId);
-        setToggleSidebarButton();
-        onContentTabsClick();
         setSidebarScrollPosition(projectId);
+        initializeProjectPageController(manager, projectId);
     }
 
 

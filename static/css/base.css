@@ -233,7 +233,7 @@ main {
 
     font: var(--typography-body-smallest);
     white-space: nowrap;
-    font-weight: 800;
+    font-weight: 800;       
 }
 
 .status-badge--complete {
