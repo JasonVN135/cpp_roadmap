@@ -136,6 +136,7 @@
 
 .task-entry__description {
     min-height: 20px;
+    color: var(--color-text-muted);
 }
 
 /* TASK STATUS SELECT */
@@ -248,4 +249,62 @@
 .task-entry__type-badge--test {
     color: var(--color-task-type-test);
     background-color: hsla(var(--color-task-type-test-hsl), 0.15);
+}
+
+@media (max-width: 1200px) {
+
+    main:not(.expand) .task-entry {
+        height: 100px;
+    }
+}
+
+@media (max-width: 850px) {
+
+
+    .task-entry {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+        margin-bottom: var(--spacing-sm);
+        min-height: 175px;
+        overflow: auto;
+    }
+
+    .task-entry.hide {
+        min-height: 0px;
+    }
+
+    .task-entry__info-heading {
+        display: block;
+        flex-direction: column;
+    }
+
+    .task-entry__type-badge {
+        width: 100%;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .task-entry.hide .task-entry__type-badge {
+        height: 0px;
+    }
+
+    .task-entry__id, .task-entry__name {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 700px) {
+
+    #task-filters {
+        flex-direction: column;
+        margin-bottom: var(--spacing-md);
+    }
+
+    #task-search {
+        width: 100%;
+    }
+
+    .filter {
+        width: 100%;
+    }
 }

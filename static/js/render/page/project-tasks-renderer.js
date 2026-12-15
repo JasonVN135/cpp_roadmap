@@ -1,5 +1,4 @@
 export function populateTaskTab(manager, project) {
-    console.log("POPULATE TASK TAB");
     const table = document.querySelector(".task-table");
 
     const allTasks = {

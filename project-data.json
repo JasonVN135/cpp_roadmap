@@ -93,12 +93,14 @@
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "Create a `Task` struct.",
+                    "name": "Create a `Task` struct",
+                    "description": "Create a `Task` struct to contain information regarding a specific Task.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR02",
-                    "name": "Create a `TaskManager` struct containing a task vector and ID counter.",
+                    "name": "Create a `TaskManager` struct",
+                    "description": "Create a `TaskManager` struct containing a task vector and ID counter.",
                     "status": "Not Started"
                 },
                 {
@@ -255,7 +257,7 @@
                     "id": "TC01",
                     "name": "Open the program with no tasks.txt file",
                     "status": "Not Started",
-                    "description": "Description: The user must be able to open the program without a tasks.txt file.",
+                    "description": "The user must be able to open the program without a tasks.txt file.",
                     "shared-preconditions": ["SG01"],
                     "preconditions": [
                         "User is in the current project directory.",

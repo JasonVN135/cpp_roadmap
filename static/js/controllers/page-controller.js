@@ -18,23 +18,27 @@ export function initializeProjectPageController(manager, projectId) {
 
 /* SIDEBAR EVENTS */
 function setToggleSidebarButton() {
+    const main = document.querySelector("main");
     const toggleButton = document.getElementById("toggle-sidebar-button");
 
     toggleButton.addEventListener("click", () => {
 
         const sidebar = document.getElementById("sidebar");
-        
         if (!sidebar.classList.contains("hide")) {
-
+            sidebar.classList.add("hide");
+            if (window.innerWidth > 800) {
+                main.classList.add("expand");
+            }
             _changeToggleIcon(toggleButton, false);    
         }
         else {
+            sidebar.classList.remove("hide");
+            if (window.innerWidth > 800) {
+                main.classList.remove("expand");
+            }
             _changeToggleIcon(toggleButton, true);
         }
-        sidebar.classList.toggle("hide");
 
-        const main = document.querySelector("main");
-        main.classList.toggle("expand");
     });
 }
 
@@ -232,7 +236,6 @@ function _applyFilter(project) {
     const taskEntries = document.querySelectorAll(".task-entry");
     taskEntries.forEach(taskElement => {
         const taskId = taskElement.dataset.taskId;
-        console.log(taskId);
         const taskData = project.getTask(taskId);
         _setTaskVisibility(taskData, taskElement, searchValue, taskType, status);
     });

@@ -53,6 +53,8 @@ main.expand {
     flex-direction: column;
     gap: var(--spacing-md);
 
+    background-color: var(--color-background);
+
     scrollbar-color: var(--color-input) var(--color-background);
     scrollbar-width: thin;
 
@@ -195,6 +197,7 @@ main.expand {
 }
 
 .page-header__phase {
+    font-weight: bold;
     flex: 1;
 }
 
@@ -253,4 +256,70 @@ main.expand {
 
 .tab-content.active {
     display: block;
+}
+
+@media (max-width: 900px) {
+    main {
+        margin-left: var(--sidebar-width-small);
+    }
+
+    .project-sidebar {
+        background-color: var(--color-background);
+        width: var(--sidebar-width-small)
+    }
+}
+
+@media (max-width: 850px) {
+    main {
+        margin-left: 0px;
+        padding: var(--spacing-xl) var(--side-padding-full);
+    }
+
+    .project-sidebar {
+        z-index: 100;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    
+    .page-header__title {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    #tabs-section {
+        margin: var(--spacing-md) 0;
+    }
+    
+    .page-tabs {
+        overflow-x: auto;
+        scrollbar-color: var(--color-input) var(--color-background);
+        scrollbar-width: thin;
+    }
+
+    .page-tab.active {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .page-header__subheading {
+        flex-direction: column;
+    }
+
+    .page-header__project-id {
+        width: 100%;
+    }
+
+    .page-header__status {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 500px) {
+    main.expand {
+        padding: 0 var(--side-padding-mobile);
+    }
 }

@@ -20,15 +20,15 @@
     <a id="home-button" href="index.html" title="Return to Dashboard">
       <span class="icon-btn icon-btn--home"></span>
     </a>
-    <a id="toggle-sidebar-button" title="Collapse Sidebar">
-      <span class="icon-btn icon-btn--close-sidebar"></span>
+    <a id="toggle-sidebar-button" title="Open Sidebar">
+      <span class="icon-btn icon-btn--open-sidebar"></span>
     </a>
     </div>
   </nav>
-  <aside id="sidebar" class="project-sidebar">
+  <aside id="sidebar" class="project-sidebar hide">
     <!-- Project Nav Cards Here-->
   </aside>
-  <main>
+  <main class="expand">
     <section id="header-section" class="page-header">
       <div class="page-header__subheading">
         <div class="page-header__project-id status-badge">PROJECT 00</div>
@@ -100,21 +100,25 @@
   
   <script type="module" src="static/js/main.js"></script>
   <script>
-    if (localStorage.getItem("sidebarState") === "closed") {
+
+    if (window.innerWidth <= 850) {
+      localStorage.setItem("sidebarState", "closed"); 
+    }
+    else if (localStorage.getItem("sidebarState") === "open") {
       // Update Sidebar
       const sidebar = document.getElementById("sidebar");
-      sidebar.classList.add("hide");
+      sidebar.classList.remove("hide");
 
       // Update main
       const main = document.querySelector("main");
-      main.classList.add("expand");
+      main.classList.remove("expand");
 
       // Update Collapse Button
       const toggleButton = document.getElementById("toggle-sidebar-button");
       const span = toggleButton.querySelector(".icon-btn");
-      toggleButton.title = "Open Sidebar";
-      span.classList.remove("icon-btn--close-sidebar");
-      span.classList.add("icon-btn--open-sidebar");
+      toggleButton.title = "Collapse Sidebar";
+      span.classList.remove("icon-btn--open-sidebar");
+      span.classList.add("icon-btn--close-sidebar");
     }
 </script>
 </body>

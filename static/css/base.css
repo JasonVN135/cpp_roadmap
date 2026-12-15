@@ -176,6 +176,7 @@
 
     --navbar-height: var(--spacing-3xl);
     --sidebar-width: 350px;
+    --sidebar-width-small: 300px;
 }
 
 html {
@@ -283,4 +284,13 @@ main {
 .status-badge--not-started {
     color: var(--color-project-not-started);
     background-color: hsla(var(--color-project-not-started-hsl), 0.15);
+}
+
+@media (max-width: 1000px) {
+
+    main {
+        margin-top: var(--navbar-height);
+        padding: var(--spacing-2xl) var(--side-padding-mobile);
+        padding-bottom: var(--spacing-4xl);
+    }
 }
