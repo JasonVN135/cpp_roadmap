@@ -1,5 +1,13 @@
+import {
+    populateTaskTab,
+} from "./page/project-tasks-renderer.js";
+
+
 export function renderProjectPageContent(manager, project) {
     _renderHeading(manager, project);
+
+    /* Individual Pages */
+    populateTaskTab(manager, project);
 }
 
 /**
@@ -17,7 +25,6 @@ function _renderHeading(manager, project) {
     // Phase
     const phaseElement = header.querySelector(".page-header__phase");
     const phaseData = manager.getPhase(project.phase);
-    console.log(phaseData);
     phaseElement.innerHTML = phaseData.name;
 
     // Status

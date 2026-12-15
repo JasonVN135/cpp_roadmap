@@ -52,6 +52,7 @@ export default class Project {
             ...this.completionCriteria,
             ...this.projectStandards,
             ...this.stretchGoals,
+            ...this.testCases
         ].filter((entry) => entry.id === taskId);
 
         if (taskList.length === 1) {

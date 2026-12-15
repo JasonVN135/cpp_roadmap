@@ -61,9 +61,10 @@
               <option value="functional">Functional</option>
               <option value="technical">Technical</option>
               <option value="deliverable">Deliverables</option>
-              <option value="completion">Completion Criteria</option>
+              <option value="criteria">Completion Criteria</option>
               <option value="standard">Project Standards</option>
               <option value="stretch">Stretch Goals</option>
+              <option value="test">Test Cases</option>
             </select>
             <button class="filter__clear-button hide" data-filter-target="#task-type-filter">&#10006;</button>
           </div>
@@ -80,48 +81,10 @@
         </div>
 
         <!-- Tasks -->
-        <table id="task-table" class="task-table">
-          <tr>
-            <th class="task-table__work-header">Work</th>
-            <th class="task-table__status-header">Status</th>
-            <th class="task-table__description-header">Description</th>
-            <th class="task-table__updated-header">Updated</th>
-          </tr>
-          <tr class="task-entry">
-            <td class="task-entry__work-cell">
-              <div class="task-entry__type-badge task-entry__type-badge--functional">
-                Functional
-              </div>
-              <p class="task-entry__id">
-                FR01
-              </p>
-              <p class="task-entry__name">
-                Display Main Menu
-              </p>
-            </td>
-            <td class="task-entry__status-cell">
-              <select class="task-entry__select task-entry__select--complete">
-                <option value="complete">Complete</option>
-                <option value="in-progress">In Progress</option>
-                <option value="not-started">Not Started</option>
-              </select>
-            </td>
-            <td class="task-entry__description-cell">
-              <p>
-                Display a main menu with Add, List, Complete, Delete, and Exit options.
-              </p>
-            </td>
-            <td class="task-entry__updated-cell">
-              
-            </td>
-          </tr>
+        <div class="task-table">
+          <!-- Populate Tasks Here -->
+        </div>
 
-        </table>
-
-            <div class="task-entry__info-container">
-              <p class=""></p>
-            </div>
-          </div>
       </div>
       <div id="content-conditions" class="tab-content">
         <p>Shared Preconditions</p>
@@ -136,6 +99,23 @@
   </main>
   
   <script type="module" src="static/js/main.js"></script>
-  
+  <script>
+    if (localStorage.getItem("sidebarState") === "closed") {
+      // Update Sidebar
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.add("hide");
+
+      // Update main
+      const main = document.querySelector("main");
+      main.classList.add("expand");
+
+      // Update Collapse Button
+      const toggleButton = document.getElementById("toggle-sidebar-button");
+      const span = toggleButton.querySelector(".icon-btn");
+      toggleButton.title = "Open Sidebar";
+      span.classList.remove("icon-btn--close-sidebar");
+      span.classList.add("icon-btn--open-sidebar");
+    }
+</script>
 </body>
 </html>

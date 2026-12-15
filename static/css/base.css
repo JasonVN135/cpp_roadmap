@@ -50,13 +50,13 @@
     --color-orange-600: #fa832e;
     --color-orange-500: #fa9247;
 
-    --color-blue: #1D6BC4;
-    --color-pink: #D12670;
-    --color-yellow: #D19B0B;
-    --color-red: #D12A2A;
-    --color-green: #519B29;
-    --color-indigo: #5145C5;
-    --color-slate: #586B82;
+    --color-blue: #287FE0;
+    --color-pink: #E43D85;
+    --color-yellow: #EAB308;
+    --color-red: #EF4444;
+    --color-green: #65B32E;
+    --color-indigo: #635BDB;
+    --color-slate: #6B7F96;
 
 
     /* =====================
@@ -266,7 +266,8 @@ main {
 
     font: var(--typography-body-smallest);
     white-space: nowrap;
-    font-weight: 800;       
+    font-weight: 800;      
+
 }
 
 .status-badge--complete {

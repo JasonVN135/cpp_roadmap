@@ -247,8 +247,11 @@ function _createTasks(project, count) {
 
     const header = document.createElement("h2");
     header.className = "dashboard__section-title";
+
+    const incompleteCount = project.getRemainingTaskCount();
+
     header.innerHTML =
-        project.status === "Complete" ? "All Tasks Completed" : "Upcoming Tasks";
+        incompleteCount === 0 ? "All Tasks Completed" : "Upcoming Tasks";
     section.appendChild(header);
 
     const tasks = project.getNextTask(count);

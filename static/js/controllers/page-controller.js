@@ -1,7 +1,19 @@
-export function initializeProjectPageController(manager, project) {
+export function initializeProjectPageController(manager, projectId) {
+    const project = manager.getProject(projectId);
+    
     setToggleSidebarButton();
     onContentTabsClick();
-    onFilterClickEvent();
+    onFilterClickEvent(project);
+
+    const taskSection = document.querySelector("#content-tasks");
+    const taskSelects = taskSection.querySelectorAll(".task-entry__select");
+
+    taskSelects.forEach(select => {
+        select.addEventListener("change", () => {
+            updateTask(manager, projectId, select);
+        });
+    })
+
 }
 
 /* SIDEBAR EVENTS */
@@ -33,11 +45,13 @@ function _changeToggleIcon(button, opening) {
         button.title = "Collapse Sidebar";
         span.classList.remove("icon-btn--open-sidebar");
         span.classList.add("icon-btn--close-sidebar");
+        localStorage.setItem("sidebarState", "open");
     }
     else {
         button.title = "Open Sidebar";
         span.classList.remove("icon-btn--close-sidebar");
         span.classList.add("icon-btn--open-sidebar");
+        localStorage.setItem("sidebarState", "closed");
     }
 }
 
@@ -66,8 +80,14 @@ function onContentTabsClick() {
 
 /* FILTER EVENTS */
 
-function onFilterClickEvent() {
+function onFilterClickEvent(project) {
     const filterContainer = document.getElementById("task-filters");
+
+    const taskSearch = document.getElementById("task-search");
+    taskSearch.addEventListener("input", () => {
+        _applyFilter(project);
+    });
+
 
     /* Task Type Filter */
     const taskTypeFilter = filterContainer.querySelector("#task-type-filter");
@@ -79,19 +99,21 @@ function onFilterClickEvent() {
         taskTypeFilter.classList.add("selecting");
         const clearButton = filterContainer.querySelector(`[data-filter-target="#task-type-filter"]`);
         clearButton.classList.remove("hide");
+
+        _applyFilter(project);
     })
 
     /* Status Filter */
     const statusFilter = filterContainer.querySelector("#status-filter");
 
     statusFilter.addEventListener("change", () => {
-        console.log(statusFilter);
         if (statusFilter.value === "none") return;
 
         statusFilter.classList.add("selecting");
         const clearButton = filterContainer.querySelector(`[data-filter-target="#status-filter"]`);
-        console.log(clearButton);
         clearButton.classList.remove("hide");
+
+        _applyFilter(project);
     });
 
 
@@ -104,6 +126,176 @@ function onFilterClickEvent() {
             filterTarget.classList.remove("selecting");
             button.classList.add("hide");
             filterTarget.dispatchEvent(new Event("change", { bubbles: true }));
+
+            _applyFilter(project);
         });
     })
+}
+
+/* TASK SELECT EVENTS */
+function updateTask(manager, projectId, select) {
+    const project = manager.getProject(projectId);
+    const taskElement = select.closest(".task-entry");
+    const taskId = taskElement.dataset.taskId;
+
+    // Update the actual project data
+    manager.updateTaskStatus(projectId, taskId, select.value);
+
+    // Update select styling
+    select.classList.remove(
+        "task-entry__select--complete",
+        "task-entry__select--in-progress",
+        "task-entry__select--not-started"
+    );
+
+    select.classList.add(
+        `task-entry__select--${select.value}`
+    );
+
+    _updateHeaderStatus(manager, projectId);
+    _updateProjectNav(manager, projectId);
+    _applyFilter(project);
+
+}
+
+function _updateHeaderStatus(manager, projectId) {
+    // Header Status
+    const project = manager.getProject(projectId);
+    const headerSection = document.getElementById(`header-section`);
+    
+    const statusBadge = headerSection.querySelector(".page-header__status");
+    statusBadge.classList.remove(
+        "status-badge--complete",
+        "status-badge--in-progress",
+        "status-badge--not-started"
+    )
+
+    if (project.status === "Complete") {
+        statusBadge.classList.add("status-badge--complete");
+        statusBadge.innerHTML = "Complete";
+    }
+    else if (project.status === "In Progress") {
+        statusBadge.classList.add("status-badge--in-progress");
+        statusBadge.innerHTML = "In Progress";
+    }
+    else {
+        statusBadge.classList.add("status-badge--not-started");
+        statusBadge.innerHTML = "Not Started";
+    }
+}
+
+function _updateProjectNav(manager, projectId) {
+    
+    const project = manager.getProject(projectId);
+    const navElement = document.getElementById(`project-${projectId}`);
+    
+    // Progress Bar
+    const progressFill = navElement.querySelector(".project-nav-card__progress-bar-fill");
+    progressFill.style.width = ((project.getRequirementsCompleted() / project.getRequirementCount()) * 100) + '%';
+
+    // Progress Count
+    const heading = navElement.querySelector(".project-nav-card__progress-heading");
+    const span = heading.querySelector("span");
+    span.innerHTML = `${project.getRequirementsCompleted()} / ${project.getRequirementCount()}`;
+
+    // Project Status
+    const statusBadge = navElement.querySelector(".project-nav-card__status");
+    statusBadge.classList.remove(
+        "status-badge--complete",
+        "status-badge--in-progress",
+        "status-badge--not-started"
+    )
+
+    if (project.status === "Complete") {
+        statusBadge.classList.add("status-badge--complete");
+        statusBadge.innerHTML = "Complete";
+    }
+    else if (project.status === "In Progress") {
+        statusBadge.classList.add("status-badge--in-progress");
+        statusBadge.innerHTML = "In Progress";
+    }
+    else {
+        statusBadge.classList.add("status-badge--not-started");
+        statusBadge.innerHTML = "Not Started";
+    }
+}
+
+function _applyFilter(project) {
+    const taskSearch = document.getElementById("task-search");
+    const taskTypeFilter = document.querySelector("#task-type-filter");
+    const statusFilter = document.querySelector("#status-filter"); 
+    
+    const searchValue = taskSearch.value;
+    const taskType = taskTypeFilter.value;
+    const status = statusFilter.value;
+
+    const taskEntries = document.querySelectorAll(".task-entry");
+    taskEntries.forEach(taskElement => {
+        const taskId = taskElement.dataset.taskId;
+        console.log(taskId);
+        const taskData = project.getTask(taskId);
+        _setTaskVisibility(taskData, taskElement, searchValue, taskType, status);
+    });
+
+
+
+
+    
+
+}
+
+function _setTaskVisibility(taskData, taskElement, searchValue, filterTaskType, filterStatus) {
+
+    function hasSearchValue(taskData, searchValue) {
+
+        if (!searchValue) {
+            return true;
+        }
+
+        if (taskData.id.toLowerCase().includes(searchValue.toLowerCase())) {
+            return true;
+        }
+        if (taskData.name.toLowerCase().includes(searchValue.toLowerCase())) {
+            return true;
+        }
+
+        if (Object.hasOwn(taskData, "description") && taskData.description.toLowerCase().includes(searchValue.toLowerCase())) {
+            return true;
+        }
+        return false;
+    }
+
+    function isTaskType(taskElement, filterTaskType) {
+        
+        if (filterTaskType === "none") {
+            return true;
+        }
+        
+        const elementTaskType = taskElement.dataset.taskType;
+        return elementTaskType === filterTaskType;
+
+    }
+
+    function isStatus(taskElement, filterStatus) {
+
+        if (filterStatus === "none") {
+            return true;
+        }
+
+        const statusElement = taskElement.querySelector(".task-entry__select");
+        return (statusElement.value === filterStatus);
+    }
+
+
+    if (
+        (hasSearchValue(taskData, searchValue) && 
+        isTaskType(taskElement, filterTaskType) && 
+        isStatus(taskElement, filterStatus))
+    ) {
+        taskElement.classList.remove("hide");
+    }
+    else {
+        taskElement.classList.add("hide");
+    }
+
 }
