@@ -1,0 +1,32 @@
+/* STATUS BADGE */
+
+.status-badge {
+    display: inline-flex;
+    min-width: 90px;
+    min-height: 30px;
+    justify-content: center;
+    align-items: center;
+
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--spacing-xs);
+
+    font: var(--typography-body-smallest);
+    white-space: nowrap;
+    font-weight: 800;      
+
+}
+
+.status-badge--complete {
+    color: var(--color-project-complete);
+    background-color: hsla(var(--color-project-complete-hsl), 0.15);
+}
+
+.status-badge--in-progress {
+    color: var(--color-project-in-progress);
+    background-color: hsla(var(--color-project-in-progress-hsl), 0.15);
+}
+
+.status-badge--not-started {
+    color: var(--color-project-not-started);
+    background-color: hsla(var(--color-project-not-started-hsl), 0.15);
+}

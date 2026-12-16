@@ -19,7 +19,7 @@ export function createTaskElement(task, hide = false) {
 
     // Select element
     const select = document.createElement("select");
-    select.className = "project-card__task-select";
+    select.className = "project-card__task-select task-select";
 
     select.appendChild(createOption("complete", "Complete"));
     select.appendChild(createOption("in-progress", "In Progress"));
@@ -75,12 +75,12 @@ function createOption(value, text) {
 function setSelectValue(select, status) {
     if (status === "Complete") {
         select.value = "complete";
-        select.classList.add("project-card__task-select--complete");
+        select.classList.add("task-select--complete");
     } else if (status === "In Progress") {
         select.value = "in-progress";
-        select.classList.add("project-card__task-select--in-progress");
+        select.classList.add("task-select--in-progress");
     } else {
         select.value = "not-started";
-        select.classList.add("project-card__task-select--not-started");
+        select.classList.add("task-select--not-started");
     }
 }

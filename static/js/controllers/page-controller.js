@@ -24,18 +24,14 @@ function setToggleSidebarButton() {
     toggleButton.addEventListener("click", () => {
 
         const sidebar = document.getElementById("sidebar");
-        if (!sidebar.classList.contains("hide")) {
-            sidebar.classList.add("hide");
-            if (window.innerWidth > 800) {
-                main.classList.add("expand");
-            }
+        if (!sidebar.classList.contains("collapsed")) {
+            sidebar.classList.add("collapsed");
+            main.classList.add("expand");
             _changeToggleIcon(toggleButton, false);    
         }
         else {
-            sidebar.classList.remove("hide");
-            if (window.innerWidth > 800) {
-                main.classList.remove("expand");
-            }
+            sidebar.classList.remove("collapsed");
+            main.classList.remove("expand");
             _changeToggleIcon(toggleButton, true);
         }
 
@@ -147,13 +143,13 @@ function updateTask(manager, projectId, select) {
 
     // Update select styling
     select.classList.remove(
-        "task-entry__select--complete",
-        "task-entry__select--in-progress",
-        "task-entry__select--not-started"
+        "task-select--complete",
+        "task-select--in-progress",
+        "task-select--not-started"
     );
 
     select.classList.add(
-        `task-entry__select--${select.value}`
+        `task-select--${select.value}`
     );
 
     _updateHeaderStatus(manager, projectId);

@@ -33,13 +33,13 @@ function updateTask(manager, select) {
 
     // Update select styling
     select.classList.remove(
-        "project-card__task-select--complete",
-        "project-card__task-select--in-progress",
-        "project-card__task-select--not-started"
+        "task-select--complete",
+        "task-select--in-progress",
+        "task-select--not-started"
     );
 
     select.classList.add(
-        `project-card__task-select--${select.value}`
+        `task-select--${select.value}`
     );
 
     // Only remove completed tasks
@@ -204,13 +204,13 @@ function resetDisplayedTasks(manager, projectElement) {
 
         // Update select styling
         select.classList.remove(
-            "project-card__task-select--complete",
-            "project-card__task-select--in-progress",
-            "project-card__task-select--not-started"
+            "task-select--complete",
+            "task-select--in-progress",
+            "task-select--not-started"
         );
 
         select.classList.add(
-            `project-card__task-select--not-started`
+            `task-select--not-started`
         );
         
         // Begin collapse animation

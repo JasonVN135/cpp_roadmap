@@ -35,13 +35,13 @@ function createEntrySelect(taskData) {
     function setSelectValue(select, status) {
         if (status === "Complete") {
             select.value = "complete";
-            select.classList.add("task-entry__select--complete");
+            select.classList.add("task-select--complete");
         } else if (status === "In Progress") {
             select.value = "in-progress";
-            select.classList.add("task-entry__select--in-progress");
+            select.classList.add("task-select--in-progress");
         } else {
             select.value = "not-started";
-            select.classList.add("task-entry__select--not-started");
+            select.classList.add("task-select--not-started");
         }
     }
 
@@ -56,7 +56,7 @@ function createEntrySelect(taskData) {
     container.className = "task-entry__select-container";
 
     const selectElement = document.createElement("select");
-    selectElement.className = "task-entry__select";
+    selectElement.className = "task-entry__select task-select";
     selectElement.appendChild(createSelectOption("complete", "Complete"));
     selectElement.appendChild(createSelectOption("in-progress", "In Progress"));
     selectElement.appendChild(createSelectOption("not-started", "Not Started"));

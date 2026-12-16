@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Info</title>
   <link rel="stylesheet" href="static/css/base.css">
-  <link rel="stylesheet" href="static/css/page.css">
+  <link rel="stylesheet" href="static/css/components/select.css">
+  <link rel="stylesheet" href="static/css/components/status-badge.css">
   <link rel="stylesheet" href="static/css/icon-btn.css">
   <link rel="stylesheet" href="static/css/tabs/tasks.css">
+  <link rel="stylesheet" href="static/css/page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -25,78 +27,81 @@
     </a>
     </div>
   </nav>
-  <aside id="sidebar" class="project-sidebar hide">
-    <!-- Project Nav Cards Here-->
-  </aside>
-  <main class="expand">
-    <section id="header-section" class="page-header">
-      <div class="page-header__subheading">
-        <div class="page-header__project-id status-badge">PROJECT 00</div>
-        <p class="page-header__phase"></p>
-        <div class="page-header__status status-badge"></div>
-      </div>
-      <p class="page-header__title"></p>
-      <p class="page-header__description"></p>
-    </section>
-    <section id="tabs-section">
-      <ul class="page-tabs">
-        <li class="page-tab" data-tab-target="#content-summary">Summary</li>
-        <li class="page-tab active" data-tab-target="#content-tasks">Tasks</li>
-        <li class="page-tab" data-tab-target="#content-conditions">Shared Preconditions</li>
-        <li class="page-tab" data-tab-target="#content-test-cases">Test Cases</li>
-        <li class="page-tab" data-tab-target="#content-dev-notes">Dev Notes</li>
-      </ul>
-    </section>
-    <section id="content-section" class="page-content">
-      <div id="content-summary" class="tab-content">
-        <p>Summary</p>
-      </div>
-      <div id="content-tasks" class="tab-content active">
-        <!-- Filters -->
-        <div id="task-filters">
-          <input id="task-search" class="search" type="text" placeholder="Search for Task">
-          <div class="filter-container filter-container--task-type">
-            <select id="task-type-filter" name="Task Type" class="filter filter--task">
-              <option value="none" disabled selected hidden>Filter Task Type</option>
-              <option value="functional">Functional</option>
-              <option value="technical">Technical</option>
-              <option value="deliverable">Deliverables</option>
-              <option value="criteria">Completion Criteria</option>
-              <option value="standard">Project Standards</option>
-              <option value="stretch">Stretch Goals</option>
-              <option value="test">Test Cases</option>
-            </select>
-            <button class="filter__clear-button hide" data-filter-target="#task-type-filter">&#10006;</button>
+  <div class="page-layout">
+    <aside id="sidebar" class="project-sidebar collapsed">
+      <!-- Project Nav Cards Here-->
+    </aside>
+    <main class="expand">
+      <section id="header-section" class="page-header">
+        <div class="page-header__subheading">
+          <div class="page-header__project-id status-badge">PROJECT 00</div>
+          <p class="page-header__phase"></p>
+          <div class="page-header__status status-badge"></div>
+        </div>
+        <p class="page-header__title"></p>
+        <p class="page-header__description"></p>
+      </section>
+      <section id="tabs-section">
+        <ul class="page-tabs">
+          <li class="page-tab" data-tab-target="#content-summary">Summary</li>
+          <li class="page-tab active" data-tab-target="#content-tasks">Tasks</li>
+          <li class="page-tab" data-tab-target="#content-conditions">Shared Preconditions</li>
+          <li class="page-tab" data-tab-target="#content-test-cases">Test Cases</li>
+          <li class="page-tab" data-tab-target="#content-dev-notes">Dev Notes</li>
+        </ul>
+      </section>
+      <section id="content-section" class="page-content">
+        <div id="content-summary" class="tab-content">
+          <p>Summary</p>
+        </div>
+        <div id="content-tasks" class="tab-content active">
+          <!-- Filters -->
+          <div id="task-filters">
+            <input id="task-search" class="search" type="text" placeholder="Search for Task">
+            <div class="filter-container filter-container--task-type">
+              <select id="task-type-filter" name="Task Type" class="filter filter--task">
+                <option value="none" disabled selected hidden>Filter Task Type</option>
+                <option value="functional">Functional</option>
+                <option value="technical">Technical</option>
+                <option value="deliverable">Deliverables</option>
+                <option value="criteria">Completion Criteria</option>
+                <option value="standard">Project Standards</option>
+                <option value="stretch">Stretch Goals</option>
+                <option value="test">Test Cases</option>
+              </select>
+              <button class="filter__clear-button hide" data-filter-target="#task-type-filter">&#10006;</button>
+            </div>
+
+            <div class="filter-container filter-container--status">
+              <select id="status-filter" name="Status" class="filter filter--status">
+                <option value="none" disabled selected hidden>All Status</option>
+                <option value="complete">Complete</option>
+                <option value="in-progress">In Progress</option>
+                <option value="not-started">Not Started</option>
+              </select>
+              <button class="filter__clear-button hide" data-filter-target="#status-filter">&#10006;</button>
+            </div>
           </div>
 
-          <div class="filter-container filter-container--status">
-            <select id="status-filter" name="Status" class="filter filter--status">
-              <option value="none" disabled selected hidden>All Status</option>
-              <option value="complete">Complete</option>
-              <option value="in-progress">In Progress</option>
-              <option value="not-started">Not Started</option>
-            </select>
-            <button class="filter__clear-button hide" data-filter-target="#status-filter">&#10006;</button>
+          <!-- Tasks -->
+          <div class="task-table">
+            <!-- Populate Tasks Here -->
           </div>
-        </div>
 
-        <!-- Tasks -->
-        <div class="task-table">
-          <!-- Populate Tasks Here -->
         </div>
+        <div id="content-conditions" class="tab-content">
+          <p>Shared Preconditions</p>
+        </div>
+        <div id="content-test-cases" class="tab-content">
+          <p>Test Cases</p>
+        </div>
+        <div id="content-dev-notes" class="tab-content">
+          <p>Dev Notes</p>
+        </div>
+      </section>
+    </main>
+  </div>
 
-      </div>
-      <div id="content-conditions" class="tab-content">
-        <p>Shared Preconditions</p>
-      </div>
-      <div id="content-test-cases" class="tab-content">
-        <p>Test Cases</p>
-      </div>
-      <div id="content-dev-notes" class="tab-content">
-        <p>Dev Notes</p>
-      </div>
-    </section>
-  </main>
   
   <script type="module" src="static/js/main.js"></script>
   <script>
@@ -107,7 +112,7 @@
     else if (localStorage.getItem("sidebarState") === "open") {
       // Update Sidebar
       const sidebar = document.getElementById("sidebar");
-      sidebar.classList.remove("hide");
+      sidebar.classList.remove("collapsed");
 
       // Update main
       const main = document.querySelector("main");
