@@ -63,21 +63,22 @@ function _createProjectProgress(project) {
 
     const heading = document.createElement("div");
     heading.className = "project-nav-card__progress-heading";
-    const complete = project.getRequirementsCompleted();
-    const count = project.getRequirementCount();
+    const complete = project.getTaskCount("required", "Complete");
+    const count = project.getTaskCount("required");
     heading.innerHTML = `<label>Progress</label><span>${complete} / ${count}`;
 
     section.appendChild(heading);
 
-    const progressBar = document.createElement("div");
-    progressBar.className = "project-nav-card__progress-bar";
-    progressBar.role = "progressBar";
-    progressBar.ariaValueNow = complete;
-    progressBar.ariaValueMin = 0;
-    progressBar.ariaValueMax = count;
+    const progressBar = Object.assign(document.createElement("div"), {
+        className: "progress-bar complete",
+        role: "progressBar",
+        ariaValueNow: complete,
+        ariaValueMin: 0,
+        ariaValueMax: count
+    });
 
     const fill = document.createElement("div");
-    fill.className = "project-nav-card__progress-bar-fill";
+    fill.className = "fill";
     fill.style.width = ((complete / count) * 100) + '%';
     progressBar.appendChild(fill);
 

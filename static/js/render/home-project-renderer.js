@@ -135,15 +135,16 @@ function _createProgress(project) {
     section.appendChild(progressHeading);
 
     /* PROGRESS BAR */
-    const progressBar = document.createElement("div");
-    progressBar.className = "project-card__progress-bar";
-    progressBar.setAttribute("role", "progressbar");
-    progressBar.setAttribute("aria-valuenow", requirementsCompleted);
-    progressBar.setAttribute("aria-valuemin", 0);
-    progressBar.setAttribute("aria-valuemax", requirementCount);
+    const progressBar = Object.assign(document.createElement("div"), {
+        className: "progress-bar completion",
+        role: "progressBar",
+        ariaValueNow: requirementsCompleted,
+        ariaValueMin: 0,
+        ariaValueMax: requirementCount
+    });
 
     const progressFill = document.createElement("div");
-    progressFill.className = "project-card__progress-bar-fill";
+    progressFill.className = "fill";
     progressFill.style.width = ((requirementsCompleted / requirementCount) * 100) + '%';
     progressBar.appendChild(progressFill);
 

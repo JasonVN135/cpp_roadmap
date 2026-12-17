@@ -182,7 +182,7 @@ function setProgressBar(projectElement, completed, total) {
     const requirementSpan = heading.querySelector("span");
     requirementSpan.innerHTML = `${completed} / ${total} Requirements`;
 
-    const projectBarFill = projectElement.querySelector(".project-card__progress-bar-fill");
+    const projectBarFill = projectElement.querySelector(".fill");
     projectBarFill.style.width = ((completed / total) * 100) + '%';
 }
 

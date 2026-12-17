@@ -1,7 +1,5 @@
 body {
-    display: flex; 
-    flex-direction: column; 
-    overflow: hidden;
+    padding-top: var(--navbar-height);
 }
 
 .nav-container {
@@ -137,51 +135,6 @@ body {
 }
 
 
-/* PROJECT PROGRESS BAR */
-
-.project-nav-card__progress-bar {
-    appearance: none;
-    -webkit-appearance: none;
-
-    width: 100%;
-    height: 10px;
-    background-color: var(--color-black-lightest);
-
-    overflow: hidden;
-    border: none;
-    border-radius: 999px;
-}
-
-.project-nav-card__progress-bar-fill {
-    height: 100%;
-    background-color: var(--color-status-success);
-    transition: width 0.4s ease-in-out;
-    width: 0%;
-}
-
-/* Chromium / Safari */
-
-.project-nav-card__progress-bar::-webkit-progress-bar {
-    background-color: var(--color-black-lightest);
-    border-radius: 999px;
-}
-
-.project-nav-card__progress-bar-fill::-webkit-progress-value {
-    background-color: var(--color-status-success);
-    border-radius: 999px;
-}
-
-/* Firefox */
-
-.project-nav-card__progress-bar::-moz-progress-bar {
-    background-color: var(--color-black-lightest);
-    border-radius: 999px;
-}
-
-.project-nav-card__progress-bar-fill::-moz-progress-bar {
-    background-color: var(--color-status-success);
-    border-radius: 999px;
-}
 
 /* MAIN CONTENT */
 
@@ -323,8 +276,7 @@ main.expand {
     }
 
     html, body {
-        height: 1400px;
-        overflow: auto;
+        height: 1200px;
     }
 
     .project-sidebar {
@@ -348,6 +300,7 @@ main.expand {
     }
     
     .page-tabs {
+        padding: var(--spacing-xs) var(--spacing-sm);
         overflow-x: auto;
         scrollbar-color: var(--color-input) var(--color-background);
         scrollbar-width: thin;

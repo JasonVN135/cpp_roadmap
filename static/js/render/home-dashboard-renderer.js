@@ -19,7 +19,7 @@ export function renderDashboard(manager) {
 
     // Project Progress Bar
     const progressBar = document.querySelector("#projects-completed");
-    const progressFill = progressBar.querySelector(".dashboard__progress-bar-fill");
+    const progressFill = progressBar.querySelector(".fill");
     progressFill.style.width = ((completedProjects / totalProjects) * 100) + '%';
 
     // Project Breakdown
@@ -64,6 +64,6 @@ function _updateRequirement(statType, completed, count) {
     const spanElement = requirementElement.querySelector("span");
     spanElement.innerHTML = `${completed} / ${count}`;
 
-    const progressBarFill = requirementElement.querySelector(".dashboard__progress-bar-fill");
+    const progressBarFill = requirementElement.querySelector(".fill");
     progressBarFill.style.width = ((completed / count) * 100) + '%';
 }

@@ -92,22 +92,8 @@ export default class Manager extends EventTarget {
 
         if (!project) return false;
 
-        const statusMap = {
-            "complete": "Complete",
-            "in-progress": "In Progress",
-            "not-started": "Not Started"
-        }
+        project.updateTaskStatus(taskId, status);
 
-        const newStatus = statusMap[status];
-
-        if (!newStatus) return false;
-
-        const task = project.getTask(taskId);
-
-        if (!task) return false;
-
-        task.status = newStatus;
-        project.update();
         this.notifyChange();
 
         return true;

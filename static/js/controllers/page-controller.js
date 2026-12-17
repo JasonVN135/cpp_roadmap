@@ -190,7 +190,7 @@ function _updateProjectNav(manager, projectId) {
     const navElement = document.getElementById(`project-${projectId}`);
     
     // Progress Bar
-    const progressFill = navElement.querySelector(".project-nav-card__progress-bar-fill");
+    const progressFill = navElement.querySelector(".fill");
     progressFill.style.width = ((project.getRequirementsCompleted() / project.getRequirementCount()) * 100) + '%';
 
     // Progress Count

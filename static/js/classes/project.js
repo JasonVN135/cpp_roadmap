@@ -1,3 +1,6 @@
+import Task from './task.js';
+import TestCaseTask from './test-case-task.js';
+
 /**
  * Represents a project in the curriculum
  */
@@ -16,15 +19,25 @@ export default class Project {
         this.phase = data.phase;
         this.objective = data.objective;
         this.technicalConcepts = data.technicalConcepts;
-        this.functionalRequirements = data.functionalRequirements;
-        this.technicalRequirements = data.technicalRequirements;
-        this.deliverables = data.deliverables;
-        this.completionCriteria = data.completionCriteria;
-        this.projectStandards = data.projectStandards;
-        this.stretchGoals = data.stretchGoals;
+        this.functionalRequirements = this.createTasks(data.functionalRequirements, "functional");
+        this.technicalRequirements = this.createTasks(data.technicalRequirements, "technical");
+        this.deliverables = this.createTasks(data.deliverables, "deliverable");
+        this.completionCriteria = this.createTasks(data.completionCriteria, "criteria");
+        this.projectStandards = this.createTasks(data.projectStandards, "standard");
+        this.stretchGoals = this.createTasks(data.stretchGoals, "stretch");
         this.developmentNotes = data.developmentNotes;
         this.sharedPreconditions = data.sharedPreconditions;
-        this.testCases = data.testCases;
+        this.testCases = this.createTestCases(data.testCases);
+
+        this.taskTable = {
+            "functional": this.functionalRequirements,
+            "technical": this.technicalRequirements,
+            "deliverables": this.deliverables,
+            "criteria": this.completionCriteria,
+            "standard": this.projectStandards,
+            "stretch": this.stretchGoals,
+            "test": this.testCases
+        }
     }
 
     update() {
@@ -44,6 +57,46 @@ export default class Project {
         }
     }
 
+    updateTaskStatus(taskId, status) {
+
+        const statusMap = {
+            "complete": "Complete",
+            "in-progress": "In Progress",
+            "not-started": "Not Started"
+        }
+
+        const newStatus = statusMap[status];
+
+        if (!newStatus) return false;
+
+        const task = this.getTask(taskId);
+
+        if (!task) return false;
+
+        task.status = newStatus;
+        this.update();
+
+        return true;
+    }
+
+    createTasks(data, taskType) {
+        const tasks = [];
+        data.forEach(element => {
+            tasks.push(new Task(element, taskType));
+            
+        });
+        return tasks;
+
+    }
+
+    createTestCases(data) {
+        const tasks = [];
+        data.forEach(element => {
+            tasks.push(new TestCaseTask(element));
+        })
+        return tasks;
+    }
+
     getTask(taskId) {
         const taskList = [
             ...this.functionalRequirements,
@@ -59,6 +112,37 @@ export default class Project {
             return taskList[0];
         }
         return null;
+    }
+
+    getTaskCount(taskType = "all", status = null) {
+        const allTasks = Object.values(this.taskTable).flat();
+        const sameTypeList = []
+
+        const taskTypes = {
+            "required": ["functional", "technical", "deliverable", "criteria", "standard"],
+            "core": ["functional", "technical", "deliverable", "criteria"]
+        }
+
+        let filteringTypes = taskType;
+
+        // Create our expected types list
+        if (taskType === "all") {
+            filteringTypes = null;
+        }
+        else if (taskTypes[taskType]) {
+            filteringTypes = taskTypes[taskType];
+        }
+        else if (!Array.isArray(taskType)) {
+            filteringTypes = [taskType];
+        }
+
+        return allTasks.filter((task) => {
+            const matchType = filteringTypes === null || filteringTypes.includes(task.type);
+            const matchStatus = status === null || task.status === status;
+
+            return matchType && matchStatus;
+        }).length;
+
     }
 
     // Method name (no function keyword needed)

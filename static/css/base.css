@@ -229,16 +229,20 @@ main {
    ===================*/
 
 #navbar {
-    flex: 0 0 var(--navbar-height);
-    min-height: var(--navbar-height);
+    padding: 0 var(--spacing-2xl);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    z-index: 500;
 
     display: flex;
     align-items: center;
 
-    padding: 0 var(--spacing-2xl);
-    background: var(--color-card);
-    z-index: 500;
+    background-color: var(--color-card);
 }
+
 
 #navbar .normal {
     display: flex;

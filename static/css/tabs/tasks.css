@@ -275,6 +275,7 @@
     #task-filters {
         flex-direction: column;
         margin-bottom: var(--spacing-md);
+        gap: var(--spacing-sm);
     }
 
     #task-search {

@@ -4,11 +4,12 @@
 export default class Task {
 
 
-    constructor(data = {}) {
-        this.type = data.type;
+    constructor(data = {}, type) {
+        this.type = type;
         this.id = data.id;
         this.name = data.name;
         this.description = data.description;
         this.status = data.status;
     }
+
 }
