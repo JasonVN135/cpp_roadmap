@@ -1,5 +1,4 @@
 import Manager from './classes/manager.js';
-import { renderDashboard } from './render/home-dashboard-renderer.js';
 
 import {
     initializeProjectHomeController,
@@ -26,6 +25,8 @@ document.addEventListener("DOMContentLoaded", function() {
     main();
 })
 
+import DashboardUI from './components/dashboardui.js';
+
 /**
  * Main function. Is called whenever the page is refreshed.
  */
@@ -33,18 +34,24 @@ async function main() {
     const manager = await loadManager();
     const page = document.body.dataset.page;
     if (page === "home") {
+        const dashboardElement = document.querySelector(".dashboard");
+        const dashboardUI = new DashboardUI(manager, dashboardElement);
         renderHomePage(manager);
         manager.addEventListener("change", () => {
-            renderDashboard(manager);
+            dashboardUI.update();
         })
 
         // Initial dashboard render
-        renderDashboard(manager);
+        dashboardUI.update();
 
         // Link Reset Data button
         const resetButton = document.getElementById("reset-button");
-        resetButton.addEventListener("click", resetData);
-        initializeProjectHomeController(manager);
+        resetButton.addEventListener("click", () => {
+            resetData(dashboardUI);
+        });
+        initializeProjectHomeController(manager, dashboardUI);
+
+
     }
     else if (page === "project") {
         const params = new URLSearchParams(window.location.search);
@@ -110,8 +117,8 @@ function setSidebarScrollPosition(projectId) {
         (navCard.clientHeight / 2);
 }
 
-async function resetData() {
+async function resetData(dashboardUI) {
     const manager = Manager.getInstance();
     await manager.resetData();
-    resetDisplays(manager);
+    resetDisplays(manager, dashboardUI);
 }

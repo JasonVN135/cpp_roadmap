@@ -1,8 +1,7 @@
 
 import { createTaskElement } from "../render/home-task-renderer.js";
-import { renderDashboard } from "../render/home-dashboard-renderer.js";
 
-export function initializeProjectHomeController(manager) {
+export function initializeProjectHomeController(manager, dashboardUI) {
     const projects = document.querySelector("#projects");
 
     // Listen for changes anywhere inside the dashboard
@@ -15,7 +14,7 @@ export function initializeProjectHomeController(manager) {
 
         updateTask(manager, select);
         updateProjectCard(manager, select);
-        renderDashboard(manager);
+        dashboardUI.update();
     });
 }
 
@@ -93,6 +92,9 @@ function populateNextTask(manager, projectId, excludeIds = [], count = 1) {
 
         taskList.appendChild(taskElement);
 
+        // Force browser to calculate initial layout
+        taskElement.offsetHeight;
+
         // Expand on next animation frame
         requestAnimationFrame(() => {
             taskElement.classList.remove("project-card__task--hide");
@@ -105,7 +107,7 @@ function populateNextTask(manager, projectId, excludeIds = [], count = 1) {
  * 
  * @param {Manager} manager 
  */
-export function resetDisplays(manager) {
+export function resetDisplays(manager, dashboardUI) {
 
     manager.projects.forEach(project => {
         const projectElement = document.querySelector(`#project-${project.id}`);
@@ -113,12 +115,12 @@ export function resetDisplays(manager) {
         setStatusBadge(projectElement, project.status);
         
         // Reset Breakdowns
-        setBreakdownValue(projectElement, "core", project.getCoreRequirementsCompleted(), project.getCoreRequirementCount());
-        setBreakdownValue(projectElement, "standards", project.getProjectStandardsCompleted(), project.getProjectStandardCount());
-        setBreakdownValue(projectElement, "stretch", project.getStretchGoalsCompleted(), project.getStretchGoalCount());
+        setBreakdownValue(projectElement, "core", project.getTaskCount("core", "Complete"), project.getTaskCount("core"));
+        setBreakdownValue(projectElement, "standards", project.getTaskCount("standard", "Complete"), project.getTaskCount("standard"));
+        setBreakdownValue(projectElement, "stretch", project.getTaskCount("stretch", "Complete"), project.getTaskCount("stretch"));
 
         // Reset Progress Bar
-        setProgressBar(projectElement, project.getRequirementsCompleted(), project.getRequirementCount());
+        setProgressBar(projectElement, project.getTaskCount("required", "Complete"), project.getTaskCount("required"));
 
         // Reset Tasks
         resetDisplayedTasks(manager, projectElement);
@@ -126,7 +128,7 @@ export function resetDisplays(manager) {
     });
 
 
-    renderDashboard(manager);
+    dashboardUI.update();
 }
 
 function updateProjectCard(manager, select) {
@@ -137,17 +139,17 @@ function updateProjectCard(manager, select) {
     const taskId = taskElement.dataset.taskId;
     
     // Overall Progress
-    setProgressBar(projectElement, project.getRequirementsCompleted(), project.getRequirementCount());
+    setProgressBar(projectElement, project.getTaskCount("required", "Complete"), project.getTaskCount("required"));
 
     // Breakdown Stats
     if (taskId.includes("FR") || taskId.includes("TR") || taskId.includes("DE") || taskId.includes("CC")) {
-        setBreakdownValue(projectElement, "core", project.getCoreRequirementsCompleted(), project.getCoreRequirementCount());
+        setBreakdownValue(projectElement, "core", project.getTaskCount("core", "Complete"), project.getTaskCount("core"));
     }
     else if (taskId.includes("PS")) {
-        setBreakdownValue(projectElement, "standards", project.getProjectStandardsCompleted(), project.getProjectStandardCount());
+        setBreakdownValue(projectElement, "standards", project.getTaskCount("standard", "Complete"), project.getTaskCount("standard"));
     }
     else if (taskId.includes("SG")) {
-        setBreakdownValue(projectElement, "stretch", project.getStretchGoalsCompleted(), project.getStretchGoalCount());
+        setBreakdownValue(projectElement, "stretch", project.getTaskCount("stretch", "Complete"), project.getTaskCount("stretch"));
     }
 
     // Project Status Badge
@@ -218,7 +220,6 @@ function resetDisplayedTasks(manager, projectElement) {
     });
     
     populateNextTask(manager, projectId, [], 3);
-    
     taskElements.forEach(taskElement => {
         const handleTransitionEnd = (event) => {
             // Only respond to height transition

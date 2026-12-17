@@ -127,8 +127,8 @@ function _createProgress(project) {
     section.appendChild(progressHeading);
 
     const requirementSpan = document.createElement("span");
-    const requirementCount = project.getRequirementCount();
-    const requirementsCompleted = project.getRequirementsCompleted();
+    const requirementCount = project.getTaskCount("required");
+    const requirementsCompleted = project.getTaskCount("required", "Complete");
     requirementSpan.innerHTML = `${requirementsCompleted} / ${requirementCount} Requirements`;
     progressHeading.appendChild(requirementSpan);
 
@@ -187,8 +187,8 @@ function _createBreakdownStats(project) {
     section.className = "project-card__breakdown-stats";
 
     /* Core Requirements */
-    const coreCompleted = project.getCoreRequirementsCompleted();
-    const coreCount = project.getCoreRequirementCount();
+    const coreCompleted = project.getTaskCount("core", "Complete");
+    const coreCount = project.getTaskCount("core");
     const statsCore = _createStat(
         "core",
         "Core Requirements",
@@ -198,8 +198,8 @@ function _createBreakdownStats(project) {
     section.appendChild(statsCore);
 
     /* Project Standards */
-    const standardsCompleted = project.getProjectStandardsCompleted();
-    const standardsCount = project.getProjectStandardCount();
+    const standardsCompleted = project.getTaskCount("standard", "Complete");
+    const standardsCount = project.getTaskCount("standard");
     const statsStandards = _createStat(
         "standards",
         "Project Standards",
@@ -209,8 +209,8 @@ function _createBreakdownStats(project) {
     section.appendChild(statsStandards);
 
     /* Test Cases */
-    const testsCompleted = project.getTestCasesCompleted();
-    const testsCount = project.getTestCaseCount();
+    const testsCompleted = project.getTaskCount("test", "Complete");
+    const testsCount = project.getTaskCount("test");
     const statsTest = _createStat(
         "test",
         "Test Cases",
@@ -220,8 +220,8 @@ function _createBreakdownStats(project) {
     section.appendChild(statsTest);
 
     /* Stretch Goals */
-    const stretchCompleted = project.getStretchGoalsCompleted();
-    const stretchCount = project.getStretchGoalCount();
+    const stretchCompleted = project.getTaskCount("stretch", "Complete");
+    const stretchCount = project.getTaskCount("stretch");
     const statsStretch = _createStat(
         "stretch",
         "Stretch Goals",

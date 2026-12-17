@@ -188,15 +188,18 @@ function _updateProjectNav(manager, projectId) {
     
     const project = manager.getProject(projectId);
     const navElement = document.getElementById(`project-${projectId}`);
+
+    const requiredComplete = project.getTaskCount("required", "Complete");
+    const requiredCount = project.getTaskCount("required")
     
     // Progress Bar
     const progressFill = navElement.querySelector(".fill");
-    progressFill.style.width = ((project.getRequirementsCompleted() / project.getRequirementCount()) * 100) + '%';
+    progressFill.style.width = ((requiredComplete / requiredCount) * 100) + '%';
 
     // Progress Count
     const heading = navElement.querySelector(".project-nav-card__progress-heading");
     const span = heading.querySelector("span");
-    span.innerHTML = `${project.getRequirementsCompleted()} / ${project.getRequirementCount()}`;
+    span.innerHTML = `${requiredComplete} / ${requiredCount}`;
 
     // Project Status
     const statusBadge = navElement.querySelector(".project-nav-card__status");

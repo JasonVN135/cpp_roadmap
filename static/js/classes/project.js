@@ -41,9 +41,9 @@ export default class Project {
     }
 
     update() {
-        const completeCount = this.getRequirementsCompleted();
-        const reqCount = this.getRequirementCount();
-        const inProgressCount = this.getRequirementInProgressCount();
+        const completeCount = this.getTaskCount("required", "Complete");
+        const reqCount = this.getTaskCount("required");
+        const inProgressCount = this.getTaskCount("required", "In Progress");
 
         if (completeCount == reqCount) {
             this.status = "Complete";
@@ -143,86 +143,6 @@ export default class Project {
             return matchType && matchStatus;
         }).length;
 
-    }
-
-    // Method name (no function keyword needed)
-    getRequirementCount() {
-        const count =
-            this.getCoreRequirementCount() +
-            Object.keys(this.projectStandards).length;
-        return count;
-    }
-
-    getRequirementInProgressCount() {
-        const inProgressCount = [
-            ...this.functionalRequirements,
-            ...this.technicalRequirements,
-            ...this.deliverables,
-            ...this.completionCriteria,
-            ...this.projectStandards,
-        ].filter((entry) => entry.status === "In Progress").length;
-        return inProgressCount;
-    }
-
-    getRequirementsCompleted() {
-        const completedCount = [
-            ...this.functionalRequirements,
-            ...this.technicalRequirements,
-            ...this.deliverables,
-            ...this.completionCriteria,
-            ...this.projectStandards,
-        ].filter((entry) => entry.status === "Complete").length;
-        return completedCount;
-    }
-
-    getCoreRequirementCount() {
-        const count = [
-            ...this.functionalRequirements,
-            ...this.technicalRequirements,
-            ...this.deliverables,
-            ...this.completionCriteria,
-        ].length;
-        return count;
-    }
-
-    getCoreRequirementsCompleted() {
-        const completedCount = [
-            ...this.functionalRequirements,
-            ...this.technicalRequirements,
-            ...this.deliverables,
-            ...this.completionCriteria,
-        ].filter((entry) => entry.status === "Complete").length;
-        return completedCount;
-    }
-
-    getStretchGoalCount() {
-        return this.stretchGoals.length;
-    }
-
-    getStretchGoalsCompleted() {
-        return this.stretchGoals.filter(
-            (entry) => entry.status === "Complete",
-        ).length;
-    }
-
-    getTestCaseCount() {
-        return this.testCases.length;
-    }
-
-    getTestCasesCompleted() {
-        return this.testCases.filter(
-            (entry) => entry.status === "Complete",
-        ).length;
-    }
-
-    getProjectStandardCount() {
-        return this.projectStandards.length;
-    }
-
-    getProjectStandardsCompleted() {
-        return this.projectStandards.filter(
-            (entry) => entry.status === "Complete"
-        ).length;
     }
 
     getNextTask(count, exclude = []) {

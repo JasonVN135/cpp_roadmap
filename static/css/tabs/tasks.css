@@ -216,12 +216,20 @@
     .task-entry {
         min-height: 100px;
     }
+
+    .task-entry.hide {
+        min-height: 0px;
+    }
 }
 
 @media (max-width: 1000px) {
 
     .task-entry {
         min-height: 120px;
+    }
+
+    .task-entry.hide {
+        min-height: 0px;
     }
 }
 
