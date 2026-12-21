@@ -3374,7 +3374,7 @@
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "The engine can be built independently, and a separate demonstration game can use its public interfaces without modifying the engine's internal implementation. The engine should support a second small game with minimal changes to its core code.",
                     "status": "Not Started"
                 }
             ],
