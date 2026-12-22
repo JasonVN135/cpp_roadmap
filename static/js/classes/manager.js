@@ -10,6 +10,7 @@ export default class Manager extends EventTarget {
         );
 
         this.phases = data.phases;
+
     }
 
     // Singleton pattern, retrive the instance of the Manager.

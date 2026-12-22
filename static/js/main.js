@@ -1,8 +1,7 @@
 import Manager from './classes/manager.js';
 
 import {
-    initializeProjectHomeController,
-    resetDisplays
+    initializeProjectHomeController
 } from "./controllers/home-project-controller.js";
 
 import {
@@ -25,7 +24,8 @@ document.addEventListener("DOMContentLoaded", function() {
     main();
 })
 
-import DashboardUI from './components/dashboardui.js';
+import DashboardUI from './components/dashboard-ui.js';
+import ProjectCardUI from './components/project-card-ui.js'
 
 /**
  * Main function. Is called whenever the page is refreshed.
@@ -36,7 +36,8 @@ async function main() {
     if (page === "home") {
         const dashboardElement = document.querySelector(".dashboard");
         const dashboardUI = new DashboardUI(manager, dashboardElement);
-        renderHomePage(manager);
+        const projectCardUIs = loadProjectCards(manager);
+        
         manager.addEventListener("change", () => {
             dashboardUI.update();
         })
@@ -47,9 +48,10 @@ async function main() {
         // Link Reset Data button
         const resetButton = document.getElementById("reset-button");
         resetButton.addEventListener("click", () => {
-            resetData(dashboardUI);
+            resetData(dashboardUI, projectCardUIs);
         });
-        initializeProjectHomeController(manager, dashboardUI);
+        const cardsOnly = Object.values(projectCardUIs);
+        initializeProjectHomeController(dashboardUI, cardsOnly);
 
 
     }
@@ -81,12 +83,18 @@ async function loadManager() {
  * 
  * @param {Manager} manager 
  */
-function renderHomePage(manager) {
-    const projectListDiv = document.querySelector(".projects__list");
-    
-    manager.projects.forEach(project => {
-        projectListDiv.appendChild(createProjectCard(manager, project));
-    });
+function loadProjectCards(manager) {
+    const projectCardUIs = {};
+    const projectCards = document.querySelectorAll(".project-card");
+
+    projectCards.forEach(projectArticle => {
+        const projectId = projectArticle.dataset.projectId;
+        const projectData = manager.getProject(projectId);
+        projectCardUIs[projectId] = new ProjectCardUI(manager, projectData, projectArticle);
+    })
+
+    return projectCardUIs;
+
 }
 
 /**
@@ -117,8 +125,21 @@ function setSidebarScrollPosition(projectId) {
         (navCard.clientHeight / 2);
 }
 
-async function resetData(dashboardUI) {
+async function resetData(dashboardUI, projectCardUIs) {
     const manager = Manager.getInstance();
     await manager.resetData();
-    resetDisplays(manager, dashboardUI);
+
+    manager.projects.forEach(projectData => {
+        const id = projectData.id;
+        const uiElement = projectCardUIs[id];
+        uiElement.project = manager.getProject(id);
+        uiElement.resetDisplayedTasks();
+        uiElement.update();
+    })
+
+    dashboardUI.update();
+
+    manager.save();
+
+
 }

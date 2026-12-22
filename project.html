@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="static/css/components/progress-bar.css">
   <link rel="stylesheet" href="static/css/icon-btn.css">
   <link rel="stylesheet" href="static/css/tabs/tasks.css">
+  <link rel="stylesheet" href="static/css/tabs/notes.css">
   <link rel="stylesheet" href="static/css/page.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,7 +98,23 @@
           <p>Test Cases</p>
         </div>
         <div id="content-dev-notes" class="tab-content">
-          <p>Dev Notes</p>
+          <!-- Filters -->
+          <div id="note-filters">
+            <input id="task-search" class="search" type="text" placeholder="Search for Task">
+            <div class="filter-container filter-container--task-type">
+              <select id="note-type-filter" name="Note Type" class="filter filter--note">
+                <option value="none" disabled selected hidden>Filter Task Type</option>
+                <option value="general">General</option>
+                <option value="technical">Technical</option>
+                <option value="bug">Bug</option>
+                <option value="idea">Idea</option>
+                <option value="Research">Research</option>
+                <option value="snippet">Snippet</option>
+                <option value="todo">TODO</option>
+              </select>
+              <button class="filter__clear-button hide" data-filter-target="#note-type-filter">&#10006;</button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
