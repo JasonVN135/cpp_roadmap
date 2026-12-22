@@ -9,10 +9,6 @@ import {
 } from "./controllers/page-controller.js";
 
 import {
-    createProjectCard
-} from "./render/home-project-renderer.js";
-
-import {
     createProjectNavCard
 } from "./render/project-sidebar-renderer.js";
 
@@ -78,6 +74,8 @@ async function loadManager() {
     return manager;
 }
 
+/** HOME PAGE */
+
 /**
  * Render the home page by populating all of the project cards.
  * 
@@ -96,6 +94,29 @@ function loadProjectCards(manager) {
     return projectCardUIs;
 
 }
+
+
+async function resetData(dashboardUI, projectCardUIs) {
+    const manager = Manager.getInstance();
+    await manager.resetData();
+
+    manager.projects.forEach(projectData => {
+        const id = projectData.id;
+        const uiElement = projectCardUIs[id];
+        uiElement.project = manager.getProject(id);
+        uiElement.resetDisplayedTasks();
+        uiElement.update();
+    })
+
+    dashboardUI.update();
+
+    manager.save();
+
+
+}
+
+
+/** PROJECT PAGES */
 
 /**
  * 
@@ -123,23 +144,4 @@ function setSidebarScrollPosition(projectId) {
         sidebar.offsetTop -
         (sidebar.clientHeight / 2) +
         (navCard.clientHeight / 2);
-}
-
-async function resetData(dashboardUI, projectCardUIs) {
-    const manager = Manager.getInstance();
-    await manager.resetData();
-
-    manager.projects.forEach(projectData => {
-        const id = projectData.id;
-        const uiElement = projectCardUIs[id];
-        uiElement.project = manager.getProject(id);
-        uiElement.resetDisplayedTasks();
-        uiElement.update();
-    })
-
-    dashboardUI.update();
-
-    manager.save();
-
-
 }
