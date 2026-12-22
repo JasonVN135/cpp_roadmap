@@ -163,8 +163,8 @@
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "Complete task management",
-                    "description": "Users can create, view, complete, and delete tasks without restarting the application. Tasks persist between sessions when stretch requirements are implemented.",
+                    "name": "Task Manager Completion",
+                    "description": "Deliver a functional task manager supporting task creation, viewing, completion, and deletion, with persistent local storage.",
                     "status": "Not Started"
                 }
             ],
@@ -256,7 +256,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -311,128 +320,152 @@
             "functionalRequirements": [
                 {
                     "id": "FR01",
-                    "name": "Create contacts with first name, last name, phone number, and email.",
+                    "name": "Create Contacts",
+                    "description": "Allow users to create contacts with a first name, last name, phone number, and email.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR02",
-                    "name": "Assign each contact a unique identifier.",
+                    "name": "Unique Contact IDs",
+                    "description": "Automatically assign a unique ID to each contact.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR03",
-                    "name": "Display all stored contacts.",
+                    "name": "Display Contacts",
+                    "description": "Display all stored contacts, including their ID and contact information.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR04",
-                    "name": "Search contacts by first name or last name.",
+                    "name": "Search by Name",
+                    "description": "Allow users to search for contacts by first or last name.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR05",
-                    "name": "Search contacts using their unique ID.",
+                    "name": "Search by ID",
+                    "description": "Allow users to find a contact by entering its unique ID.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR06",
-                    "name": "Edit an existing contact's information.",
+                    "name": "Edit Contacts",
+                    "description": "Allow users to modify the information associated with an existing contact.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR07",
-                    "name": "Delete a contact.",
+                    "name": "Delete Contacts",
+                    "description": "Allow users to permanently remove an existing contact.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR08",
-                    "name": "Prevent duplicate contact IDs.",
+                    "name": "Prevent Duplicate IDs",
+                    "description": "Prevent multiple contacts from being assigned the same unique identifier.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR09",
-                    "name": "Validate email and phone-number input.",
+                    "name": "Validate Contact Information",
+                    "description": "Validate email addresses and phone numbers during contact creation and editing.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR10",
-                    "name": "Display a message when a search returns no results.",
+                    "name": "Handle Empty Searches",
+                    "description": "Display an appropriate message when a contact search returns no results.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR11",
-                    "name": "Sort contacts alphabetically by last name.",
+                    "name": "Sort Contacts",
+                    "description": "Display contacts alphabetically by last name.",
                     "status": "Not Started"
                 },
                 {
                     "id": "FR12",
-                    "name": "Support multiple contacts with the same name.",
+                    "name": "Support Duplicate Names",
+                    "description": "Allow multiple contacts to share the same name while maintaining unique IDs.",
                     "status": "Not Started"
                 }
             ],
             "technicalRequirements": [
                 {
                     "id": "TR01",
-                    "name": "Create a `Contact` struct.",
+                    "name": "Create a `Contact` struct",
+                    "description": "Create a `Contact` struct to store information about an individual contact.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR02",
-                    "name": "Create a `ContactBook` struct.",
+                    "name": "Create a `ContactBook` struct",
+                    "description": "Create a `ContactBook` struct containing a collection of Contact records.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR03",
-                    "name": "Separate contact-management logic from the user interface.",
+                    "name": "Separate Application Logic",
+                    "description": "Separate contact-management logic from user-interface operations to improve code organization.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR04",
-                    "name": "Implement reusable search functions.",
+                    "name": "Reusable Search Functions",
+                    "description": "Implement reusable functions to search contacts using different criteria.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR05",
-                    "name": "Use file streams to save and retrieve contacts.",
+                    "name": "File Persistence",
+                    "description": "Use file streams to save and retrieve contacts from local storage.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR06",
-                    "name": "Handle missing or malformed contact records.",
+                    "name": "File Error Handling",
+                    "description": "Handle missing or malformed contact records without crashing the application.",
                     "status": "Not Started"
                 },
                 {
                     "id": "TR07",
-                    "name": "Ensure IDs remain stable after deletion.",
+                    "name": "Stable Contact IDs",
+                    "description": "Ensure contact IDs remain unchanged after records are deleted or modified.",
                     "status": "Not Started"
                 }
             ],
             "deliverables": [
                 {
                     "id": "DE01",
-                    "name": "Contact-management application.",
+                    "name": "Contact Management Application",
+                    "description": "A working C++ application that allows users to manage contacts.",
                     "status": "Not Started"
                 },
                 {
                     "id": "DE02",
-                    "name": "Persistent contact-storage file.",
+                    "name": "Contact Storage File",
+                    "description": "A local storage file containing saved contact records.",
                     "status": "Not Started"
                 },
                 {
                     "id": "DE03",
-                    "name": "Unit tests for CRUD operations (Create, Read, Update, Delete).",
+                    "name": "Unit-Test Executable",
+                    "description": "A separate executable for testing contact-management and CRUD operations.",
                     "status": "Not Started"
                 },
                 {
                     "id": "DE04",
-                    "name": "Documentation describing the file format.",
+                    "name": "Storage Format Documentation",
+                    "description": "Documentation describing the structure and format of stored contact records.",
                     "status": "Not Started"
                 }
             ],
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "Users can manage a persistent contact database, search for contacts efficiently, and modify records without corrupting existing data.",
+                    "name": "Contact Manager Completion",
+                    "description": "Deliver a functional contact manager supporting contact creation, viewing, searching, editing, and deletion, with input validation and persistent storage.",
                     "status": "Not Started"
                 }
             ],
@@ -440,80 +473,94 @@
                 {
                     "id": "PS01",
                     "name": "Source Control",
-                    "description": "Git repository with meaningful commits",
+                    "description": "Git repository with meaningful commits.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS02",
-                    "name": "Code organization",
-                    "description": "Separate headers, implementations, and application entry point",
+                    "name": "Code Organization",
+                    "description": "Separate headers, implementations, and application entry point.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS03",
-                    "name": "Build system",
-                    "description": "CMake for projects once dependencies and multiple source files become relevant",
+                    "name": "Build System",
+                    "description": "Use CMake when dependencies and multiple source files become relevant.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS04",
                     "name": "Testing",
-                    "description": "Unit tests for core functionality",
+                    "description": "Unit tests for core functionality.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS05",
-                    "name": "Document",
-                    "description": "README with requirements, build instructions, and usage",
+                    "name": "Documentation",
+                    "description": "README with requirements, build instructions, and usage.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS06",
-                    "name": "Error handling",
-                    "description": "Handle invalid inputs, failed operations, and unexpected conditions",
+                    "name": "Error Handling",
+                    "description": "Handle invalid inputs, failed operations, and unexpected conditions.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS07",
-                    "name": "Code quality",
-                    "description": "Meaningful names, modular functions, clear ownership",
+                    "name": "Code Quality",
+                    "description": "Meaningful names, modular functions, and clear ownership.",
                     "status": "Not Started"
                 },
                 {
                     "id": "PS08",
                     "name": "Completion",
-                    "description": "All functional requirements pass testing",
+                    "description": "All functional requirements pass testing.",
                     "status": "Not Started"
                 }
             ],
             "stretchGoals": [
                 {
                     "id": "SG01",
-                    "name": "Add contact categories (Personal, Work, Family).",
+                    "name": "Contact Categories",
+                    "description": "Allow users to assign Personal, Work, or Family categories to contacts.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG02",
-                    "name": "Allow sorting by first name, last name, or ID.",
+                    "name": "Flexible Contact Sorting",
+                    "description": "Allow users to sort contacts by first name, last name, or ID.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG03",
-                    "name": "Add a favorite-contact feature.",
+                    "name": "Favorite Contacts",
+                    "description": "Allow users to mark contacts as favorites for easier access.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG04",
-                    "name": "Export contacts to CSV.",
+                    "name": "CSV Export",
+                    "description": "Allow users to export stored contacts to a CSV file.",
                     "status": "Not Started"
                 },
                 {
                     "id": "SG05",
-                    "name": "Implement a confirmation step before deleting a contact.",
+                    "name": "Delete Confirmation",
+                    "description": "Require users to confirm before permanently deleting a contact.",
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -775,7 +822,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -1031,7 +1087,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -1304,7 +1369,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -1577,7 +1651,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -1870,7 +1953,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -2153,7 +2245,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -2421,7 +2522,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -2709,7 +2819,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -3012,7 +3131,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
@@ -3246,7 +3374,7 @@
             "completionCriteria": [
                 {
                     "id": "CC01",
-                    "name": "",
+                    "name": "The engine can be built independently, and a separate demonstration game can use its public interfaces without modifying the engine's internal implementation. The engine should support a second small game with minimal changes to its core code.",
                     "status": "Not Started"
                 }
             ],
@@ -3347,7 +3475,16 @@
                     "status": "Not Started"
                 }
             ],
-            "developmentNotes": "Goals here",
+            "developmentNotes": [
+                {
+                    "id": "NO01",
+                    "name": "Database architecture",
+                    "category": "technical",
+                    "content": "Use smth smth",
+                    "createAt": "2026-12-20T10:30:00",
+                    "updatedAt": "2026-12-21T13:45:00"
+                }
+            ],
             "sharedPreconditions": [
                 {
                     "id": "SP01",
