@@ -2,6 +2,7 @@ export function initializeProjectPageController(manager, projectId) {
     const project = manager.getProject(projectId);
     
     setToggleSidebarButton();
+    setToggleNoteCreatorButton();
     onContentTabsClick();
     onFilterClickEvent(project);
 
@@ -23,7 +24,7 @@ function setToggleSidebarButton() {
 
     toggleButton.addEventListener("click", () => {
 
-        const sidebar = document.getElementById("sidebar");
+        const sidebar = document.getElementById("nav-sidebar");
         if (!sidebar.classList.contains("collapsed")) {
             sidebar.classList.add("collapsed");
             main.classList.add("expand");
@@ -33,6 +34,25 @@ function setToggleSidebarButton() {
             sidebar.classList.remove("collapsed");
             main.classList.remove("expand");
             _changeToggleIcon(toggleButton, true);
+        }
+
+    });
+}
+
+function setToggleNoteCreatorButton() {
+    const main = document.querySelector("main");
+    const createButton = document.getElementById("create-note-button");
+
+    createButton.addEventListener("click", () => {
+
+        const sidebar = document.getElementById("note-sidebar");
+        if (!sidebar.classList.contains("collapsed")) {
+            sidebar.classList.add("collapsed");
+            main.classList.add("expand");
+        }
+        else {
+            sidebar.classList.remove("collapsed");
+            main.classList.remove("expand");
         }
 
     });

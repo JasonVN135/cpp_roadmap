@@ -138,7 +138,7 @@ function renderProjectPage(manager, projectId) {
 
 function setSidebarScrollPosition(projectId) {
     const navCard = document.querySelector(`#project-${projectId}`);
-    const sidebar = document.getElementById("sidebar");
+    const sidebar = document.getElementById("nav-sidebar");
     sidebar.scrollTop =
         navCard.offsetTop -
         sidebar.offsetTop -

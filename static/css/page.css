@@ -60,8 +60,8 @@ body {
 
     scrollbar-color: var(--color-input) var(--color-background);
     scrollbar-width: thin;
-
 }
+
 
 .project-sidebar.collapsed {
     flex-basis: 0;

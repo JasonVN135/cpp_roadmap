@@ -1,6 +1,3 @@
-
-import { createTaskElement } from "../render/home-task-renderer.js";
-
 export function initializeProjectHomeController(dashboardUI, projectCardUIs) {
 
     // Listen for changes anywhere inside the dashboard

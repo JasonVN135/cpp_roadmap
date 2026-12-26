@@ -1,8 +1,16 @@
+.toolbar {
+    display: flex;
+
+}
+
+/* FILTERS */
+
 #note-filters {
     display: flex;
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-lg);
     flex-shrink: 0;
+    flex: 1;
 }
 
 .search {
@@ -68,6 +76,18 @@
     background-color: var(--color-highlight);
 }
 
+/* Create New Button */
+
+.create-button {
+    width: 150px;
+    height: 32px;
+    color: var(--color-text-muted);
+    outline: none;
+    border-radius: 4px;
+    background-color: var(--color-input);
+    border: 2px solid var(--color-border);
+    padding: var(--spacing-2xs);
+}
 
 
 @media (max-width: 700px) {
@@ -85,4 +105,14 @@
     .filter {
         width: 100%;
     }
+}
+
+
+
+
+/* NOTE SIDEBAR */
+
+.right {
+    width: 100px;
+    background-color: red;
 }
